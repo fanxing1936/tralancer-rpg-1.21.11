@@ -439,9 +439,9 @@ def town_fns(META):
         out = ["# %s（%s）：positioned 镇中心 y=0；宏参数 sfx、var" % (t["zh"], t.get("sub") or NATIONS[t["nation"]] + " · " + KIND[t["type"]]),
                "$scoreboard players set #var %s $(var)" % O]
         plot_fns(i, rects)
-        out.append("$execute positioned ~ $(h) ~ run function %s/pad/t%d" % (P, i))
+        bq = ["# 放第 #bn 栋房子（positioned 镇中心 y=0；town/q 每刻一栋，放完跑 build/t%d 收尾）" % i]
         if t.get("lm"):
-            out.append('data modify storage rpg:town m.sfx set value ""')      # 地标只有原版材质
+            bq.append('data modify storage rpg:town m.sfx set value ""')      # 地标只有原版材质
         roles = {}
         for n, b in enumerate(placed):
             meta = META[b["key"]]
@@ -449,13 +449,14 @@ def town_fns(META):
             px, pz = pivot(b["rot"], mx, mz, wx, wz)
             used.add((b["key"], b["rot"]))
             samples = [(mx + 2, mz + 2), (mx + wx - 3, mz + 2), (mx + 2, mz + wz - 3), (mx + wx - 3, mz + wz - 3), (mx + wx // 2, mz + wz // 2)]
-            out += ["scoreboard players set #hm %s -999" % O] + [
+            fn("bt/%d/%d" % (i, n), ["scoreboard players set #hm %s -999" % O] + [
                 "execute positioned ~%d 0 ~%d positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ #rpg:town_clear run function %s/s/max" % (x, z, P)
                 for x, z in samples] + [
                 "execute if score #hm %s matches -999 run scoreboard players operation #hm %s = #h0 %s" % (O, O, O),
                 "scoreboard players remove #hm %s %d" % (O, meta["lift"]),
                 "execute store result storage rpg:town m.y int 1 run scoreboard players get #hm %s" % O,
-                "function %s/t/%d/%d with storage rpg:town m" % (P, i, n)]
+                "function %s/t/%d/%d with storage rpg:town m" % (P, i, n)])
+            bq.append("execute if score #bn %s matches %d run return run function %s/bt/%d/%d" % (O, n, P, i, n))
             cx, cz = mx + wx // 2, mz + wz // 2
             sub = ["$execute positioned ~%d $(y) ~%d run function %s/b/%s/%s with storage rpg:town m" % (px, pz, P, b["key"], rot_name(b["rot"]))]
             if b["role"] in ("granary", "church", "tavern", "rent", "elder", "priest", "keep", "center"):
@@ -469,6 +470,8 @@ def town_fns(META):
                            % (dx, dz, b["role"]))
                 roles.setdefault(b["role"], (dx, dz))
             fn("t/%d/%d" % (i, n), sub)
+        bq += ["function %s/build/t%d with storage rpg:town m" % (P, i), "scoreboard players set #qs %s 3" % O]
+        fn("bq/%d" % i, bq)
         c = placed[0]["rect"]
         spawn = (c[0] + c[2] // 2, c[1] + c[3] + 3)
         if t.get("lm"):
@@ -488,9 +491,8 @@ def town_fns(META):
         for role, (x, z) in anchors.items():
             out.append('execute positioned ~%d 0 ~%d positioned over motion_blocking_no_leaves run summon minecraft:marker ~ ~ ~ {Tags:["rpg.tw.a","rpg.tw.at.%s","rpg.tw.new"]}' % (x, z, role))
         out.append("execute positioned ~%d 0 ~%d positioned over motion_blocking_no_leaves run setblock ~ ~ ~ minecraft:soul_campfire[lit=true]" % bench)
-        # 土径
-        for (x, z), m in sorted(cells.items()):
-            out.append("execute positioned ~%d 0 ~%d positioned over motion_blocking_no_leaves run function %s/p/%s" % (x, z, P, m.lower()))
+        # 土径：装进队列 rpg:town q.p（x z 种类），房子放好之后由 town/q/tick 每刻铺一批
+        out.append("data modify storage rpg:town q.p set value " + nbt_list([(x, z, PATH_KINDS.index(m)) for (x, z), m in sorted(cells.items())]))
         out += ['summon minecraft:marker ~ 0 ~ {Tags:["rpg.tw.a","rpg.tw.c","rpg.tw.new"]}',
                 "execute positioned ~%d 0 ~%d positioned over motion_blocking_no_leaves run tp @e[type=minecraft:marker,tag=rpg.tw.c,tag=rpg.tw.new] ~ ~ ~" % spawn,
                 "scoreboard players set @e[type=minecraft:marker,tag=rpg.tw.new] %s_id %d" % (O, i),
@@ -551,7 +553,8 @@ def job(info):
         "scoreboard objectives add %s_ev dummy" % O,
         "execute unless score #init %s matches 1 run function %s/init" % (O, P),
         "execute unless score #campv %s matches 1 run function %s/job/campfix" % (O, P),
-        "scoreboard players set #cur %s 0" % O, "scoreboard players set #2 %s 2" % O,
+        "execute unless score #qs %s matches 1.. run scoreboard players set #cur %s 0" % (O, O), "scoreboard players set #2 %s 2" % O,
+        "execute if score #qs %s matches 1.. run schedule function %s/q/tick 1t" % (O, P),
         "schedule function %s/job/tick 40t" % P,
         "schedule function %s/sec 20t" % P])
     fn("init", ["scoreboard players set #init %s 1" % O] + ["scoreboard players set #s%d %s 0" % (i, O) for i in info] +
@@ -569,7 +572,8 @@ def job(info):
                     "execute if score #ph %s matches 1 run return run function %s/job/eval" % (O, P),
                     "execute if score #ph %s matches 2 run return run function %s/job/wait_build" % (O, P),
                     "execute if score #ph %s matches 3 run return run function %s/job/camp_wait" % (O, P),
-                    "execute if score #ph %s matches 4 run return run function %s/job/re_wait" % (O, P)])
+                    "execute if score #ph %s matches 4 run return run function %s/job/re_wait" % (O, P),
+                    "execute if score #ph %s matches 5 run return 0" % O])
     # 重修（2026-11-28）：旧版 job/camp_at 用 players add 加负数偏移会失败，营地落在了镇中心、压在房子上。
     # 这些镇原地重建：清掉镇上的人与道具、整块重新削平（连同更高处），重放建筑，营地放到约 200 格外。
     import math as M
@@ -707,7 +711,9 @@ def job(info):
                  "scoreboard players operation #mn %s < #s %s" % (O, O), "scoreboard players operation #mx %s > #s %s" % (O, O), "kill @s"])
     fn("s/max", ["execute summon minecraft:marker run function %s/s/max2" % P])
     fn("s/max2", ["execute store result score #s %s run data get entity @s Pos[1]" % O, "scoreboard players operation #hm %s > #s %s" % (O, O), "kill @s"])
+    # 每次选址都要强制加载候选地的区块（没生成过的话主线程卡 2–3 秒）：没人在等故乡、也没人在新手开局时把间隔拉到 8 秒，卡顿没那么密
     fn("job/reject", ["function %s/job/fl_rem with storage rpg:town m" % P, "scoreboard players set #cool %s 3" % O,
+                      "execute unless entity @a[tag=rpg.tw.wait] unless entity @a[tag=rpg.ob] run scoreboard players set #cool %s 8" % O,
                       "scoreboard players add #c %s 1" % O, "scoreboard players set #ph %s 0" % O,
                       "execute if score #c %s matches %d.. run function %s/job/give_up" % (O, len(OFFS), P)])
     fn("job/relax", ["scoreboard players set #relax %s 1" % O, "scoreboard players set #c %s 0" % O, "scoreboard players set #ph %s 0" % O])
@@ -725,7 +731,7 @@ def job(info):
                 "execute if score #cur %s matches %d run scoreboard players operation #z%d %s = #pz %s" % (O, i, i, O, O),
                 "execute if score #cur %s matches %d run scoreboard players operation #v%d %s = #v %s" % (O, i, i, O, O),
                 "execute if score #cur %s matches %d run scoreboard players set #r %s %d" % (O, i, O, info[i]["R"] + 4)]
-    acc += ["function %s/job/bigcoords" % P, "function %s/job/big_add with storage rpg:town m" % P, "scoreboard players set #wt %s 0" % O, "scoreboard players set #ph %s 2" % O,
+    acc += ["function %s/job/bigcoords" % P, "scoreboard players set #bl %s 0" % O, "scoreboard players set #wt %s 0" % O, "scoreboard players set #ph %s 2" % O,
             ] + ["execute if score #cur %s matches %d run scoreboard players set #s%d %s 2" % (O, i, i, O) for i in info]
     fn("job/accept", acc)
     wide = ["# 整块町地（±96）：九点群系都得是危险 I–II，5×5 取样高差不过 %d" % WIDE,
@@ -754,7 +760,11 @@ def job(info):
         "execute if score #c %s matches %d.. run function %s/job/give_up" % (O, len(OFFS), P)])
     fn("job/big_add", ["$execute in minecraft:overworld run forceload add %s" % b for b in bigbox()])
     fn("job/big_rem", ["$execute in minecraft:overworld run forceload remove %s" % b for b in bigbox()])
-    fn("job/wait_build", ["scoreboard players add #wt %s 1" % O,
+    # 整座镇的区块一秒加一块（九块一起加时，没生成过的区块会让主线程一次卡好几秒）
+    fn("job/big_step", ["$execute if score #bl %s matches %d in minecraft:overworld run forceload add %s" % (O, n, b) for n, b in enumerate(bigbox())])
+    fn("job/wait_build", ["execute if score #bl %s matches ..%d run function %s/job/big_step with storage rpg:town m" % (O, len(bigbox()) - 1, P),
+                          "execute if score #bl %s matches ..%d run return run scoreboard players add #bl %s 1" % (O, len(bigbox()) - 1, O),
+                          "scoreboard players add #wt %s 1" % O,
                           "function %s/job/big_loaded with storage rpg:town m" % P,
                           "execute if score #ld %s matches 0 if score #wt %s matches ..90 run return 0" % (O, O),
                           "function %s/job/wide with storage rpg:town m" % P,
@@ -771,7 +781,12 @@ def job(info):
          'execute if score #v %s matches 2 run data modify storage rpg:town m.sfx set value "_desert"' % O]
     for i in info:
         b.append("execute if score #cur %s matches %d run data modify storage rpg:town m.f set value \"t%d\"" % (O, i, i))
-    b.append("function %s/job/build_go with storage rpg:town m" % P)
+    # 削平 → 放房子 → 铺土径，分到好几刻做（town/q），做完再跑 job/build_end
+    b += ["scoreboard players operation #var %s = #v %s" % (O, O)]
+    b += ["execute if score #cur %s matches %d run function %s/pad/t%d" % (O, i, P, i) for i in info]
+    b += ["scoreboard players set #qs %s 1" % O, "scoreboard players set #ph %s 5" % O, "schedule function %s/q/tick 1t" % P]
+    fn("job/build", b)
+    b = ["# 削平、房子、土径都做完了（town/q/tick 调用）"]
     # 镇上的人要趁镇子的区块还加载着就放（营地阶段会放掉这些区块）
     b += ["scoreboard players operation #built %s = #cur %s" % (O, O), "function #rpg:town_built"]
     # 削平、放建筑时被连带打掉的花草、雪、火把会变成掉落物；数千个掉落物第一次载入时会让 rpg:command/index 撞上每刻命令上限
@@ -785,7 +800,8 @@ def job(info):
         b.append("execute if score #cur %s matches %d run function %s/job/camp_at {dx:%d,dz:%d}" % (O, i, P, round(CAMP_R[1] * math.cos(a)), round(CAMP_R[1] * math.sin(a))))
     b += ["function %s/job/coords" % P, "function %s/job/fl_add with storage rpg:town m" % P,
           "scoreboard players set #wt %s 0" % O, "scoreboard players set #ph %s 3" % O]
-    fn("job/build", b)
+    fn("job/build_end", b)
+    queue_fns()
     fn("job/camp_at", ["# 营地的中心：镇中心 + 约 200 格（偏移可能是负数，players add 不收负数）",
                        "$scoreboard players set #t %s $(dx)" % O, "scoreboard players operation #px %s += #t %s" % (O, O),
                        "$scoreboard players set #t %s $(dz)" % O, "scoreboard players operation #pz %s += #t %s" % (O, O)])
@@ -807,11 +823,89 @@ def job(info):
     done += ["scoreboard players operation #built %s = #cur %s" % (O, O), "scoreboard players set #cur %s 0" % O,
              "function %s/home/poll_all" % P]
     fn("job/done", done)
-    fn("job/build_go", ["$execute if score #cur %s matches %d in minecraft:overworld positioned $(x) 0 $(z) run function %s/build/t%d with storage rpg:town m" % (O, i, P, i) for i in info])
+    fn("job/build_go", ["$execute if score #cur %s matches %d in minecraft:overworld positioned $(x) 0 $(z) run function %s/bq/%d" % (O, i, P, i) for i in info])
     hook_tag_custom("town_built", [])
     hook_tag_custom("camp_built", [])          # 营地放好之后（#built = 镇号，营地区块加载着）
+    # 性能（2026-11-28，用户服务器 6G、选址时卡顿）：选址要强制加载还没生成的区块，主线程每次卡 2–3 秒。
+    # 服主可以在没人在线时从控制台把所有镇和地标一次排进队列（先用 Chunky 之类预生成世界，选址就几乎不卡）。
+    fn("admin/prebuild", ["# 管理员：把还没动过的 %d 座镇和地标全部排进建造队列（一次一座，建完自动下一座）" % N] +
+       ["execute if score #s%d %s matches 0 run scoreboard players set #s%d %s 1" % (i, O, i, O) for i in info] +
+       ["function %s/admin/status" % P])
+    st = ["# 管理员：各镇进度（0 未建 1 排队 2 在建 3 建好 4 放弃 5 待重修）",
+          "scoreboard players set #a %s 0" % O, "scoreboard players set #b %s 0" % O, "scoreboard players set #c3 %s 0" % O]
+    for i in info:
+        st += ["execute if score #s%d %s matches 1..2 run scoreboard players add #a %s 1" % (i, O, O),
+               "execute if score #s%d %s matches 3 run scoreboard players add #b %s 1" % (i, O, O),
+               "execute if score #s%d %s matches 4 run scoreboard players add #c3 %s 1" % (i, O, O)]
+    # 控制台看不到函数里命令的回显：从控制台跑时用 say 打一行（宏把数填进去）
+    st += ["execute store result storage rpg:town st.a int 1 run scoreboard players get #a %s" % O,
+           "execute store result storage rpg:town st.b int 1 run scoreboard players get #b %s" % O,
+           "execute store result storage rpg:town st.c int 1 run scoreboard players get #c3 %s" % O,
+           "execute unless entity @s run function %s/admin/status_say with storage rpg:town st" % P]
+    fn("admin/status_say", ["$say 城镇进度：建好 $(b) · 排队或在建 $(a) · 放弃 $(c) · 共 %d" % N])
+    st.append("tellraw @s %s" % J(["", T("〖城镇〗", ui.BROADCAST_NAME, True), T(ui.GAP + "建好 ", ui.BROADCAST_BODY),
+                                   {"score": {"name": "#b", "objective": O}}, T(" · 排队或在建 ", ui.BROADCAST_BODY),
+                                   {"score": {"name": "#a", "objective": O}}, T(" · 放弃 ", ui.BROADCAST_BODY),
+                                   {"score": {"name": "#c3", "objective": O}}, T(" · 共 %d" % N, ui.BROADCAST_BODY)]))
+    fn("admin/status", st)
     fn("req", ["# 请求建一座镇（宏 i）：还没动过就排进队列",
                "$execute if score #s$(i) %s matches 0 run scoreboard players set #s$(i) %s 1" % (O, O)])
+
+
+Q_PAD = 400      # 每刻最多处理几条削平记录（雪原 / 沙漠那几条不适用时只是跳过）
+Q_VOL = 40       # 每刻最多削平多少千格（实测约 1 微秒一格：四万格约 30–40 毫秒；一座镇的町地约 2 千万格，分 25 秒左右做完）
+Q_PATH = 300     # 每刻铺几格土径
+
+
+def queue_fns():
+    """建镇队列（2026-11-28 性能）：#qs 1 削平（q.f）→ 2 放房子（build/t<i>，顺带把土径装进 q.p）→ 3 铺土径 → 4 收尾（job/build_end）。
+    每刻一段，跑的时候才 schedule 自己，平时不占刻。坐标都取 rpg:town m 里的镇中心 x z 与地面 h。"""
+    fn("q/tick", ["# 建镇队列：每刻做一批（#qs 0 空闲）",
+                  "execute unless score #qs %s matches 1.. run return 0" % O,
+                  "schedule function %s/q/tick 1t" % P,
+                  "execute if score #qs %s matches 1 run return run function %s/q/s1 with storage rpg:town m" % (O, P),
+                  "execute if score #qs %s matches 2 run return run function %s/q/s2" % (O, P),
+                  "execute if score #qs %s matches 3 run return run function %s/q/s3 with storage rpg:town m" % (O, P),
+                  "execute if score #qs %s matches 4 run return run function %s/q/s4" % (O, P)])
+    fn("q/s1", ["scoreboard players set #n %s %d" % (O, Q_PAD), "scoreboard players set #nv %s %d" % (O, Q_VOL),
+                "$execute in minecraft:overworld positioned $(x) $(h) $(z) run function %s/q/pad" % P,
+                "execute unless data storage rpg:town q.f[0] run scoreboard players set #bn %s 0" % O,
+                "execute unless data storage rpg:town q.f[0] run scoreboard players set #qs %s 2" % O])
+    # 第 2 段：每刻放一栋（build_go 按 #cur 转到 town/bq/<i>，那里按 #bn 选房子；放完跑 build/t<i> 收尾并把 #qs 设成 3）
+    fn("q/s2", ["function %s/job/build_go with storage rpg:town m" % P, "scoreboard players add #bn %s 1" % O])
+    fn("q/s3", ["scoreboard players set #n %s %d" % (O, Q_PATH),
+                "$execute in minecraft:overworld positioned $(x) 0 $(z) run function %s/q/path" % P,
+                "execute unless data storage rpg:town q.p[0] run scoreboard players set #qs %s 4" % O])
+    fn("q/s4", ["scoreboard players set #qs %s 0" % O, "function %s/job/build_end" % P])
+    pad = ["# 削平队列的一条（positioned 镇中心、y = 地面上一格）：[I; x0 y0 z0 x1 y1 z1 种类]，从末尾取",
+           "execute unless data storage rpg:town q.f[0] run return 0",
+           "execute store result score #k %s run data get storage rpg:town q.f[-1][6]" % O]
+    for n, a in enumerate("abcdef"):
+        pad.append("execute store result storage rpg:town q.e.%s int 1 run data get storage rpg:town q.f[-1][%d]" % (a, n))
+    for k, (block, filt) in enumerate(PAD_KINDS):
+        cond = " if score #var %s matches %d" % (O, k - 4) if k >= 5 else ""
+        pad.append("execute if score #k %s matches %d%s run function %s/q/f%d with storage rpg:town q.e" % (O, k, cond, P, k))
+        fn("q/f%d" % k, ["$fill ~$(a) ~$(b) ~$(c) ~$(d) ~$(e) ~$(f) %s%s" % (block, (" replace " + filt) if filt else "")])
+    pad += ["execute store result score #vv %s run data get storage rpg:town q.f[-1][7]" % O,
+            "execute if score #k %s matches 5 unless score #var %s matches 1 run scoreboard players set #vv %s 0" % (O, O, O),
+            "execute if score #k %s matches 6 unless score #var %s matches 2 run scoreboard players set #vv %s 0" % (O, O, O),
+            "scoreboard players operation #nv %s -= #vv %s" % (O, O),
+            "data remove storage rpg:town q.f[-1]", "scoreboard players remove #n %s 1" % O,
+            "execute if score #n %s matches 1.. if score #nv %s matches 1.. run function %s/q/pad" % (O, O, P)]
+    fn("q/pad", pad)
+    path = ["# 土径队列的一格（positioned 镇中心 y=0）：[I; x z 种类]，从末尾取",
+            "execute unless data storage rpg:town q.p[0] run return 0",
+            "execute store result score #k %s run data get storage rpg:town q.p[-1][2]" % O,
+            "execute store result storage rpg:town q.e.x int 1 run data get storage rpg:town q.p[-1][0]",
+            "execute store result storage rpg:town q.e.z int 1 run data get storage rpg:town q.p[-1][1]"]
+    for k, m in enumerate(PATH_KINDS):
+        path.append("execute if score #k %s matches %d run function %s/q/p%d with storage rpg:town q.e" % (O, k, P, k))
+        fn("q/p%d" % k, ["$execute positioned ~$(x) 0 ~$(z) positioned over motion_blocking_no_leaves run function %s/p/%s" % (P, m.lower())])
+    path += ["data remove storage rpg:town q.p[-1]", "scoreboard players remove #n %s 1" % O,
+             "execute if score #n %s matches 1.. run function %s/q/path" % (O, P)]
+    fn("q/path", path)
+    fn("q/stop", ["# 管理员：卡住的建镇队列清掉（不回滚已经做了的部分）", "scoreboard players set #qs %s 0" % O,
+                  "data remove storage rpg:town q"])
 
 
 def pad_fns():
@@ -905,8 +999,8 @@ def plot_shape(i, rects):
     return [(x0 * G, z0 * G, x1 * G + G - 1, z1 * G + G - 1) for x0, z0, x1, z1 in rects_of(cells)]
 
 
-def plot_fills(rs, y0, y1, block, filt=None, pre=""):
-    """一组长方形、一段高度的 fill；每条不超过 32768 格。"""
+def plot_boxes(rs, y0, y1):
+    """一组长方形、一段高度切成 fill 用的盒子 (x0, y0, z0, x1, y1, z1)；每个不超过 32768 格。"""
     res = []
     for x0, z0, x1, z1 in rs:
         for x in range(x0, x1 + 1, 128):
@@ -914,8 +1008,25 @@ def plot_fills(rs, y0, y1, block, filt=None, pre=""):
                 xa, za = min(x + 127, x1), min(z + 127, z1)
                 h = max(1, 32768 // ((xa - x + 1) * (za - z + 1)))
                 for y in range(y0, y1 + 1, h):
-                    res.append("%sfill ~%d ~%d ~%d ~%d ~%d ~%d %s%s" % (pre, x, y, z, xa, min(y + h - 1, y1), za, block, (" replace " + filt) if filt else ""))
+                    res.append((x, y, z, xa, min(y + h - 1, y1), za))
     return res
+
+
+def plot_fills(rs, y0, y1, block, filt=None, pre=""):
+    """一组长方形、一段高度的 fill；每条不超过 32768 格。"""
+    return ["%sfill ~%d ~%d ~%d ~%d ~%d ~%d %s%s" % ((pre,) + b + (block, (" replace " + filt) if filt else "")) for b in plot_boxes(rs, y0, y1)]
+
+
+# 削平用的 fill 种类（数据表第 7 个数）：方块、过滤；5、6 只在雪原 / 沙漠（#var 1 / 2）做
+PAD_KINDS = [("minecraft:air", None), ("minecraft:dirt", "#rpg:town_soft"), ("minecraft:grass_block", None),
+             ("minecraft:grass_block", "#rpg:town_soft"), ("minecraft:grass_block", "#rpg:town_regrass"),
+             ("minecraft:snow_block", "minecraft:grass_block"), ("minecraft:sand", "minecraft:grass_block")]
+PATH_KINDS = ["P", "C", "G", "M"]
+
+
+def nbt_list(rows):
+    """[[I;..],..]，倒着放：队列从末尾取（取末尾、删末尾都不用挪整张表）。"""
+    return "[" + ",".join("[I;" + ",".join(str(v) for v in r) + "]" for r in reversed(rows)) + "]"
 
 
 def plot_fns(i, rects):
@@ -924,21 +1035,27 @@ def plot_fns(i, rects):
     按层写成 fill，不用逐列 setblock。"""
     base = plot_shape(i, rects)
     D = lambda k: [(x0 - k, z0 - k, x1 + k, z1 + k) for x0, z0, x1, z1 in base]
-    out = ["# 削平町地（不规则轮廓，%d 个长方形）：positioned 镇中心、y = 地面上一格" % len(base)]
-    out += plot_fills(D(EDGE), EDGE, PAD_H, "minecraft:air")
+    rows = []
+
+    def add(rs, y0, y1, kind):
+        rows.extend(b + (kind, -(-(b[3] - b[0] + 1) * (b[4] - b[1] + 1) * (b[5] - b[2] + 1) // 1000)) for b in plot_boxes(rs, y0, y1))
+    add(D(EDGE), EDGE, PAD_H, 0)
     for y in range(0, EDGE):
-        out += plot_fills(D(y), y, y, "minecraft:air")
+        add(D(y), y, y, 0)
     for y in range(-2, -EDGE - 3, -1):
-        out += plot_fills(D(-y - 2), y, y, "minecraft:dirt", "#rpg:town_soft")
-    out += plot_fills(D(0), -1, -1, "minecraft:grass_block")
+        add(D(-y - 2), y, y, 1)
+    add(D(0), -1, -1, 2)
     for k in range(1, EDGE + 1):
-        out += plot_fills(D(k), -k - 1, -k - 1, "minecraft:grass_block", "#rpg:town_soft")
-        out += plot_fills(D(k), k - 1, k - 1, "minecraft:grass_block", "#rpg:town_regrass")
-    out.append("# 地皮随群系：雪原换雪、沙漠换沙")
-    out += plot_fills(D(EDGE), -EDGE - 1, EDGE, "minecraft:snow_block", "minecraft:grass_block", "execute if score #var %s matches 1 run " % O)
-    out += plot_fills(D(EDGE), -EDGE - 1, EDGE, "minecraft:sand", "minecraft:grass_block", "execute if score #var %s matches 2 run " % O)
-    fn("pad/t%d" % i, out)
-    PLOT_LINES.append((i, len(base), len(out)))
+        add(D(k), -k - 1, -k - 1, 3)
+        add(D(k), k - 1, k - 1, 4)
+    # 地皮随群系：雪原换雪、沙漠换沙
+    add(D(EDGE), -EDGE - 1, EDGE, 5)
+    add(D(EDGE), -EDGE - 1, EDGE, 6)
+    # 性能（2026-11-28，服务器 6G 内存）：原来每座镇写成九千多行 fill，24 座镇的这些命令常驻内存约三百兆、建镇那一刻卡一两秒。
+    # 改成一张数据表（x0 y0 z0 x1 y1 z1 种类 千格数），建镇时由 town/q 每刻做一批（按方块量限额）。
+    fn("pad/t%d" % i, ["# 削平町地（不规则轮廓，%d 个长方形，%d 条 fill）：装进队列 rpg:town q.f，由 town/q/tick 每刻做一批（positioned 镇中心、y = 地面上一格）" % (len(base), len(rows)),
+                       "data modify storage rpg:town q.f set value " + nbt_list(rows)])
+    PLOT_LINES.append((i, len(base), len(rows)))
 
 
 PLOT_LINES = []

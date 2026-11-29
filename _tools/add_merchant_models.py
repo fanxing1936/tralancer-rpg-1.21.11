@@ -132,14 +132,19 @@ def write_runtime(mob, kind, first):
     # 仅旋转当前载体拥有的模型乘客，其他乘客由它们自己的逻辑处理。
     wf(os.path.join(mob.func, "follow.mcfunction"), [
         "# 骑乘负责位移，模型部件同步当前村民朝向。",
+        "execute unless predicate %s/invisible run effect give @s minecraft:invisibility infinite 0 true" % fn,
+        "# 性能（2026-11-29）：48 格内没有玩家就不转身、不播待机动画（没人看得见；城镇里几十个模型每刻都在动）",
+        "execute unless entity @a[distance=..%d] run return 0" % ANIM_NEAR,
         "execute on passengers if entity @s[type=minecraft:item_display,tag=%s.part] run rotate @s ~ 0" % tag,
         "function %s/anim/tick" % fn,
-        "execute unless predicate %s/invisible run effect give @s minecraft:invisibility infinite 0 true" % fn,
     ])
     wj(os.path.join(mob.dp, "data", "rpg", "predicate", mob.key, "invisible.json"), {
         "condition": "minecraft:entity_properties", "entity": "this",
         "predicate": {"effects": {"minecraft:invisibility": {}}},
     })
+
+
+ANIM_NEAR = 48     # 这么近有玩家才转身、播待机动画
 
 
 def ensure_tags(dp):

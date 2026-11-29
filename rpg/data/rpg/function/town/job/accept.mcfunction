@@ -100,7 +100,7 @@ execute if score #cur rpg_tw matches 24 run scoreboard players operation #z24 rp
 execute if score #cur rpg_tw matches 24 run scoreboard players operation #v24 rpg_tw = #v rpg_tw
 execute if score #cur rpg_tw matches 24 run scoreboard players set #r rpg_tw 138
 function rpg:town/job/bigcoords
-function rpg:town/job/big_add with storage rpg:town m
+scoreboard players set #bl rpg_tw 0
 scoreboard players set #wt rpg_tw 0
 scoreboard players set #ph rpg_tw 2
 execute if score #cur rpg_tw matches 1 run scoreboard players set #s1 rpg_tw 2

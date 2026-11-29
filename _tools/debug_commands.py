@@ -45,6 +45,9 @@ RESET = [
     command("/function rpg:ritual/life_tree/clear_all", "清除当前维度所有生命之树与展示物。", "不区分玩家和法阵；仅用于测试服收尾。", "整维度", "全局清理"),
     command("/function rpg:prologue/skip", "跳过执行者的序章：排队的出队，正在打的还原背包送回原处；新手开局里的人直接进正式游戏。",
             "记为打过序章（面板不再显示「序章」，不发米迦勒之羽）；跳过别人用 /execute as <玩家> run function rpg:prologue/skip。", "个人档案", "会丢进度"),
+    command("/function rpg:town/admin/prebuild", "把还没建的 20 座城镇和 4 处地标全部排进建造队列，一次建一座、建完自动下一座。",
+            "建议没人在线时从服务器控制台执行；先用 Chunky 等插件预生成半径约 4500 格的主世界，选址时就几乎不卡。进度用 /function rpg:town/admin/status 看。", "主世界地形", "会改地形"),
+    command("/function rpg:town/admin/status", "显示城镇建造进度：建好、排队或在建、放弃的数量。", "无。", "只读", "常规"),
 ]
 
 BOSSES = [

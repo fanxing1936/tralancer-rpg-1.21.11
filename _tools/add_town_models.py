@@ -130,15 +130,20 @@ def write_animation_entries(mob):
         ])
 
 
+ANIM_NEAR = 48     # 这么近有玩家才转身、播动画
+
+
 def write_runtime(mob):
     fn = mob.fn
     dm.write_rig_runtime(mob, [
         f"execute as @e[{mob.carrier_sel}] at @s run function {fn}/follow",
     ])
     follow = [
+        f"execute unless predicate {fn}/invisible run effect give @s minecraft:invisibility infinite 0 true",
+        "# 性能（2026-11-29）：48 格内没有玩家就不转身、不播动画（没人看得见；城镇里几十个模型每刻都在动）",
+        f"execute unless entity @a[distance=..{ANIM_NEAR}] run return 0",
         f"execute on passengers if entity @s[type=minecraft:item_display,tag={mob.tag}.part] run rotate @s ~ 0",
         f"function {fn}/anim/tick",
-        f"execute unless predicate {fn}/invisible run effect give @s minecraft:invisibility infinite 0 true",
     ]
     if mob.clips == COMBAT:
         function(mob, "attack_probe", [
@@ -148,7 +153,7 @@ def write_runtime(mob):
             f"at @s run function {fn}/anim/enter/attack",
             f"tag @s remove {PROBE_TAG}",
         ])
-        follow.insert(2, f"execute unless score @s {mob.clip_score} matches 2 run function {fn}/attack_probe")
+        follow.append(f"execute unless score @s {mob.clip_score} matches 2 run function {fn}/attack_probe")
     function(mob, "follow", follow)
     dm.wj(Path(mob.dp) / "data/rpg/predicate" / mob.key / "invisible.json", {
         "condition": "minecraft:entity_properties", "entity": "this",

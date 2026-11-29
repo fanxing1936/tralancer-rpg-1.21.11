@@ -82,11 +82,23 @@ def model_of(key):
     return "rpg:relic/" + key
 
 
+def strip_relic(node):
+    """去掉以前包上去的残页 / 罪物图层（2026-11-29：每次构建都再包一层，物品定义叠到了 19 层）。"""
+    if isinstance(node, list):
+        return [strip_relic(x) for x in node]
+    if not isinstance(node, dict):
+        return node
+    if (node.get("type") == "minecraft:condition" and node.get("predicate") == "minecraft:custom_data"
+            and str(node.get("on_true", {}).get("model", "")).startswith("rpg:relic/")):
+        return strip_relic(node.get("on_false"))
+    return {k: strip_relic(v) for k, v in node.items()}
+
+
 def main():
     have = want = 0
     for item, lst in rules().items():
         doc = base_model(item)
-        node = doc["model"]
+        doc["model"] = node = strip_relic(doc["model"])
         for data, key in reversed(lst):
             want += 1
             m = model_of(key)

@@ -1,6 +1,6 @@
 # TRALANCER RPG 调试指令手册
 
-> 共 117 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
+> 共 119 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
 
 所有命令默认需要开启作弊或拥有管理员权限。带 `@s` 的入口必须由目标玩家自己执行；命令方块或服务器控制台不会自动获得玩家上下文。
 
@@ -44,6 +44,8 @@
 | `/function rpg:ritual/life_tree/clear` | 清除执行位置 12 格内的生命之树与展示物。 | 站在需要清理的法阵附近执行。 影响：附近实体；标记：清理。 |
 | `/function rpg:ritual/life_tree/clear_all` | 清除当前维度所有生命之树与展示物。 | 不区分玩家和法阵；仅用于测试服收尾。 影响：整维度；标记：全局清理。 |
 | `/function rpg:prologue/skip` | 跳过执行者的序章：排队的出队，正在打的还原背包送回原处；新手开局里的人直接进正式游戏。 | 记为打过序章（面板不再显示「序章」，不发米迦勒之羽）；跳过别人用 /execute as <玩家> run function rpg:prologue/skip。 影响：个人档案；标记：会丢进度。 |
+| `/function rpg:town/admin/prebuild` | 把还没建的 20 座城镇和 4 处地标全部排进建造队列，一次建一座、建完自动下一座。 | 建议没人在线时从服务器控制台执行；先用 Chunky 等插件预生成半径约 4500 格的主世界，选址时就几乎不卡。进度用 /function rpg:town/admin/status 看。 影响：主世界地形；标记：会改地形。 |
+| `/function rpg:town/admin/status` | 显示城镇建造进度：建好、排队或在建、放弃的数量。 | 无。 影响：只读；标记：常规。 |
 
 ## Boss、试炼与军团
 

@@ -66,3 +66,11 @@
   - NPC：六套英雄底子换成各自的原作皮肤（神父 Pake、吟游诗人 Baako、守夜人 Darian、女巫 Hedwig、边缘者 Shikoba、审判官 Warrior，Codex 交付）；
     镇上的人、铁匠、圣卫、营地的人生成时随机朝向；刑台广场改在天使像正面，女巫处刑的刑台朝向天使像。
   - 物品：送的面包、熟牛肉改成 [城镇] 黑麦面包、腌熏肉（原版食物底子，命名、lore、custom_data、图标 rpg:town/rye_bread、smoked_meat）；新人礼包的 6 个铁锭换成一块锻造之石。
+
+## 2026-11-28 深夜：性能（用户服务器 6 GB 卡顿）
+
+- 削平（pad/t<i>）和土径不再写成几千行命令：改成数据表 `rpg:town q.f` / `q.p`，由 `town/q/tick` 每刻做 160 条 fill、铺 300 格土径。
+  流程是 job/build（装队列，#ph 5）→ q 阶段 1 削平 → 2 放房子（build/t<i>）→ 3 铺土径 → 4 job/build_end（原 job/build 的后半）。
+  城镇函数从约 29.7 万行降到约 2.4 万行，空载常驻内存约少 450 MB；建镇不再在一刻里卡一两秒。
+- 选址卡顿的根源：forceload 没生成过的区块时，原版会同步生成（1 个区块约 2 秒，49 个约 3.4 秒）。新增管理员 `rpg:town/admin/prebuild`、`admin/status`；
+  没人在等故乡、也没人在新手开局时，两次选址间隔 8 秒。服务端建议见 docs/SERVER-PERF.md（Chunky 预生成、视距 / 模拟距离、Paper 生成速率）。
