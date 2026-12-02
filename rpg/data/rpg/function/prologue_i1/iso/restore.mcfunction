@@ -1,3 +1,4 @@
+function rpg:arts/exit_if
 # 还原一名玩家（as 玩家）
 execute store result storage rpg:pr_i1 tmp.id int 1 run scoreboard players get @s rpg_pr_id
 execute unless data storage rpg:pr_i1 r.p1 unless data storage rpg:pr_i1 r.p2 unless data storage rpg:pr_i1 r.p3 unless data storage rpg:pr_i1 r.p4 run return run tellraw @s {"text":"[序章] 找不到你的回程记录","color":"red"}

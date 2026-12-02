@@ -34,6 +34,13 @@ def tt(text, colour=T_BODY, bold=False):
 
 NL = tt("\n")
 
+# 冶炼对话框「造什么」的按钮：TYPE_BASE + 类型序号。原来是 20..28，类型加到 11 种后会撞上档次按钮 30..32，
+# 所以整段挪到空着的 110..129（add_world_items 按 TYPE_DO 定位插入点）
+TYPE_BASE = 110
+TYPE_RANGE = "%d..%d" % (TYPE_BASE, TYPE_BASE + len(S.SMELT_TYPES) - 1)
+TYPE_DO = "execute if score #do rpg_fg matches %s run scoreboard players operation" % TYPE_RANGE
+assert len(S.SMELT_TYPES) <= 20
+
 
 def dialog(title, body, actions, exit_label="取消"):
     """body: 组件列表；actions: [(文字, 颜色, trigger 值)]。"""
@@ -415,7 +422,7 @@ def build_smelt(out, make_lines):
         dialog("魂火冶炼 · 造什么", [tt("选择要冶炼的装备。", T_BODY), NL,
                                      tt("下一步选主材，主材决定档次。", T_MUTED), NL,
                                      tt("也可以在这里锻造罪器、转换材料。", T_MUTED)],
-               [(name, T_NAME, 20 + k) for k, (_key, name, _kind, _b) in enumerate(S.SMELT_TYPES)] +
+               [(name, T_NAME, TYPE_BASE + k) for k, (_key, name, _kind, _b) in enumerate(S.SMELT_TYPES)] +
                [("罪器锻造", T_HOLY, 50), ("材料转换", T_HOLY, 60)]),
     ]))
     out.fn("smelt/ray", "\n".join([
@@ -469,13 +476,13 @@ def build_smelt(out, make_lines):
     out.fn("smelt/confirm", "$" + dialog("魂火冶炼 · 确认", conf, [("开炉", T_HOLY, 40)]))
 
     d = [
-        "# 冶炼对话框的三步：20..28 选类型，30..32 选档次，40 开炉。50..59 罪器锻造、60..69 材料转换（add_forge_world.py）。",
+        "# 冶炼对话框的三步：%s 选类型，30..32 选档次，40 开炉。50..59 罪器锻造、60..69 材料转换（add_forge_world.py）。" % TYPE_RANGE,
         "execute if score #do rpg_fg matches 50..59 run return run function rpg:forge/sin/do",
         "execute if score #do rpg_fg matches 60..69 run return run function rpg:forge/conv/do",
-        "execute if score #do rpg_fg matches 20..28 run scoreboard players operation @s rpg_fg_arg = #do rpg_fg",
-        "execute if score #do rpg_fg matches 20..28 run scoreboard players remove @s rpg_fg_arg 20",
-        "execute if score #do rpg_fg matches 20..28 run function rpg:forge/smelt/count",
-        "execute if score #do rpg_fg matches 20..28 run return run function rpg:forge/smelt/tiers with storage rpg:forge d",
+        TYPE_DO + " @s rpg_fg_arg = #do rpg_fg",
+        "execute if score #do rpg_fg matches %s run scoreboard players remove @s rpg_fg_arg %d" % (TYPE_RANGE, TYPE_BASE),
+        "execute if score #do rpg_fg matches %s run function rpg:forge/smelt/count" % TYPE_RANGE,
+        "execute if score #do rpg_fg matches %s run return run function rpg:forge/smelt/tiers with storage rpg:forge d" % TYPE_RANGE,
         "execute if score #do rpg_fg matches 30..32 run scoreboard players operation @s rpg_fg_arg2 = #do rpg_fg",
         "execute if score #do rpg_fg matches 30..32 run scoreboard players remove @s rpg_fg_arg2 30",
         "execute if score #do rpg_fg matches 30..32 run return run function rpg:forge/smelt/check",

@@ -7,6 +7,12 @@ execute if entity @s[tag=rpg.ms.sword2] unless entity @s[tag=rpg.ms.sword3] run 
 execute if entity @s[tag=rpg.ms.sword1] unless entity @s[tag=rpg.ms.sword2] run data modify storage rpg:panel ui.body append value {"text":"1 级","color":"#C9A646","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.ms.sword1] run data modify storage rpg:panel ui.body append value {"text":"未入门","color":"#797979","bold":false,"italic":false}
 $data modify storage rpg:panel ui.body append value {"text":"　命中 $(ms_sword)\n","color":"#9C9A94","bold":false,"italic":false}
+data modify storage rpg:panel ui.body append value {"text":"短刀　","color":"#E6DFCF","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.dagger3] run data modify storage rpg:panel ui.body append value {"text":"3 级","color":"#C9A646","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.dagger2] unless entity @s[tag=rpg.ms.dagger3] run data modify storage rpg:panel ui.body append value {"text":"2 级","color":"#C9A646","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.dagger1] unless entity @s[tag=rpg.ms.dagger2] run data modify storage rpg:panel ui.body append value {"text":"1 级","color":"#C9A646","bold":true,"italic":false}
+execute unless entity @s[tag=rpg.ms.dagger1] run data modify storage rpg:panel ui.body append value {"text":"未入门","color":"#797979","bold":false,"italic":false}
+$data modify storage rpg:panel ui.body append value {"text":"　命中 $(ms_dagger)\n","color":"#9C9A94","bold":false,"italic":false}
 data modify storage rpg:panel ui.body append value {"text":"战斧　","color":"#E6DFCF","bold":true,"italic":false}
 execute if entity @s[tag=rpg.ms.axe3] run data modify storage rpg:panel ui.body append value {"text":"3 级","color":"#C9A646","bold":true,"italic":false}
 execute if entity @s[tag=rpg.ms.axe2] unless entity @s[tag=rpg.ms.axe3] run data modify storage rpg:panel ui.body append value {"text":"2 级","color":"#C9A646","bold":true,"italic":false}
@@ -19,6 +25,12 @@ execute if entity @s[tag=rpg.ms.mace2] unless entity @s[tag=rpg.ms.mace3] run da
 execute if entity @s[tag=rpg.ms.mace1] unless entity @s[tag=rpg.ms.mace2] run data modify storage rpg:panel ui.body append value {"text":"1 级","color":"#C9A646","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.ms.mace1] run data modify storage rpg:panel ui.body append value {"text":"未入门","color":"#797979","bold":false,"italic":false}
 $data modify storage rpg:panel ui.body append value {"text":"　命中 $(ms_mace)　（破甲）\n","color":"#9C9A94","bold":false,"italic":false}
+data modify storage rpg:panel ui.body append value {"text":"长枪　","color":"#E6DFCF","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.spear3] run data modify storage rpg:panel ui.body append value {"text":"3 级","color":"#C9A646","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.spear2] unless entity @s[tag=rpg.ms.spear3] run data modify storage rpg:panel ui.body append value {"text":"2 级","color":"#C9A646","bold":true,"italic":false}
+execute if entity @s[tag=rpg.ms.spear1] unless entity @s[tag=rpg.ms.spear2] run data modify storage rpg:panel ui.body append value {"text":"1 级","color":"#C9A646","bold":true,"italic":false}
+execute unless entity @s[tag=rpg.ms.spear1] run data modify storage rpg:panel ui.body append value {"text":"未入门","color":"#797979","bold":false,"italic":false}
+$data modify storage rpg:panel ui.body append value {"text":"　命中 $(ms_spear)\n","color":"#9C9A94","bold":false,"italic":false}
 data modify storage rpg:panel ui.body append value {"text":"长弓　","color":"#E6DFCF","bold":true,"italic":false}
 execute if entity @s[tag=rpg.ms.bow3] run data modify storage rpg:panel ui.body append value {"text":"3 级","color":"#C9A646","bold":true,"italic":false}
 execute if entity @s[tag=rpg.ms.bow2] unless entity @s[tag=rpg.ms.bow3] run data modify storage rpg:panel ui.body append value {"text":"2 级","color":"#C9A646","bold":true,"italic":false}

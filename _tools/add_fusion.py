@@ -5,7 +5,8 @@
   主件品质升一档（残次 → 普通 → 精良 → 完美）；已经完美的再熔，加一颗淬炼星（每颗基础伤害或护甲 +2%，最多 5 颗，品质名后显示 ★）。
   主件的等级、经验、源、符文、符石、镀金、名字都留下；两把祭品各自经验的一半加给主件，祭品身上的符文、符石、源熔掉（想留就先拆解）。
 - 拆解：主手的装备拆掉，返还一半主材、1 枚残魂，身上的符文、符石、源原样退回。
-- 同类：长剑跟长剑、战斧跟战斧……头盔跟头盔（按物品种类判断，档次可以不同）。
+- 同类：长剑跟长剑、短刀跟短刀、战斧跟战斧、长枪跟长枪……头盔跟头盔（按物品种类判断，档次可以不同）。
+  短刀与长剑同是剑类物品，靠 custom_data 的 rpg_class:"dagger" 分开（CLASS_FILTER）。
 - 每次熔铸或拆解给 rpg_tl_fu 加一（城镇支线「铁匠的学徒」）。
 - 升档熔铸：完美的主件 + 两把同类、同档、完美的祭品，再加下一档主材的一半（无档 → 勇者：钻石 ×2；勇者 → 史诗：下界合金锭 ×1、钻石 ×2），
   熔成上一档的同类装备，品质回到精良；等级、经验、源、符文、符石留下，淬炼星清零。
@@ -30,10 +31,18 @@ EQ = 'item.components."minecraft:custom_data".rpg_eq'
 SOUL = 'minecraft:paper[minecraft:custom_data~{rpg_mat:"soul"}]'
 COUNT = [0]
 CLASSES = {  # 键: (名, 物品)
-    "sword": ("长剑", ["iron_sword", "diamond_sword", "netherite_sword"]), "axe": ("战斧", ["iron_axe", "diamond_axe", "netherite_axe"]),
-    "mace": ("重锤", ["mace"]), "bow": ("长弓", ["bow"]), "crossbow": ("劲弩", ["crossbow"]),
+    "sword": ("长剑", ["iron_sword", "diamond_sword", "netherite_sword"]),
+    "dagger": ("短刀", ["iron_sword", "diamond_sword", "netherite_sword"]),
+    "axe": ("战斧", ["iron_axe", "diamond_axe", "netherite_axe"]),
+    "mace": ("重锤", ["mace"]), "spear": ("长枪", ["iron_spear", "diamond_spear", "netherite_spear"]),
+    "bow": ("长弓", ["bow"]), "crossbow": ("劲弩", ["crossbow"]),
     "head": ("头盔", ["iron_helmet", "diamond_helmet", "netherite_helmet"]), "chest": ("胸甲", ["iron_chestplate", "diamond_chestplate", "netherite_chestplate"]),
     "legs": ("护腿", ["iron_leggings", "diamond_leggings", "netherite_leggings"]), "feet": ("战靴", ["iron_boots", "diamond_boots", "netherite_boots"]),
+}
+# 同一种物品分成两类时，物品谓词里再加一条（以逗号开头，拼在 rpg_eq 那条后面；也经 fu.cf 进宏）
+CLASS_FILTER = {
+    "sword": ',!minecraft:custom_data~{rpg_class:"dagger"}',
+    "dagger": ',minecraft:custom_data~{rpg_class:"dagger"}',
 }
 GRADES = [("残次", -10, -6), ("普通", -5, 5), ("精良", 6, 10), ("完美", 11, 15)]
 COST = [1, 2, 4, 6]
@@ -83,6 +92,11 @@ TIERS = ["plain", "brave", "epic"]
 UP_COST = {0: [("diamond", 2)], 1: [("netherite_ingot", 1), ("diamond", 2)]}
 
 
+def set_cls(k):
+    """把主件类别写进 fu.cls，类别谓词写进 fu.cf（scan / up_scan 的宏要用）。"""
+    return "data modify storage rpg:forge fu merge value {cls:%s,cf:%s}" % (J(k), J(CLASS_FILTER.get(k, "")))
+
+
 def tier_lines(slot_item, dst):
     """档次（0 无档 1 勇者 2 史诗）：剑斧护甲看底材；重锤看耐久附魔；弓弩取「力量/快速装填」与「耐久」两者的较小值（镀金只会抬一条）。"""
     return ["scoreboard players set %s %s 0" % (dst, O),
@@ -96,15 +110,15 @@ def build():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         json.dump({"values": ["minecraft:" + i for i in items]}, io.open(p, "w", encoding="utf-8"), indent=1)
     # 主件是哪一类 → rpg:forge fu.cls
-    cls = ["# 主手是哪一类（as 玩家）", 'data modify storage rpg:forge fu.cls set value ""']
+    cls = ["# 主手是哪一类（as 玩家）", 'data modify storage rpg:forge fu merge value {cls:"",cf:""}']
     for k in CLASSES:
-        cls.append('execute if items entity @s weapon.mainhand #rpg:fuse/%s[minecraft:custom_data~{rpg_eq:{}}] run data modify storage rpg:forge fu.cls set value "%s"' % (k, k))
+        cls.append("execute if items entity @s weapon.mainhand #rpg:fuse/%s[minecraft:custom_data~{rpg_eq:{}}%s] run %s" % (k, CLASS_FILTER.get(k, ""), set_cls(k)))
     fn("cls", cls)
     # 扫背包：同类、带 rpg_eq、不是主手那一格、品质不低于主件低一档 → fu.c 列表（格号）
     scan = ["# 扫祭品（as 玩家；#g 主件档）", "data modify storage rpg:forge fu.c set value []",
             "execute store result score #sel %s run data get entity @s SelectedItemSlot" % O]
     for n in range(36):
-        scan.append("$execute unless score #sel %s matches %d if items entity @s container.%d #rpg:fuse/$(cls)[minecraft:custom_data~{rpg_eq:{},rpg_forged:1b}] run function %s/cand {n:%d}" % (O, n, n, F, n))
+        scan.append("$execute unless score #sel %s matches %d if items entity @s container.%d #rpg:fuse/$(cls)[minecraft:custom_data~{rpg_eq:{},rpg_forged:1b}$(cf)] run function %s/cand {n:%d}" % (O, n, n, F, n))
     fn("scan", scan)
     fn("cand", ["$execute store result score #cq %s run data get entity @s Inventory[{Slot:$(n)b}].components.\"minecraft:custom_data\".rpg_eq.q" % O] +
        grade_of("#cq", "#cg") + ["scoreboard players operation #lo %s = #g %s" % (O, O), "scoreboard players remove #lo %s 1" % O,
@@ -215,7 +229,7 @@ def build():
     up = ["# 升档熔铸（as/at 玩家）", "function %s/pre" % F,
           "execute if data storage rpg:forge fu{cls:\"\"} run return run " + say("主手要拿着魂火冶炼出来的装备", ui.WARN),
           "execute unless score #g %s matches 3 run return run " % O + say("升档要主件已经是完美品质", ui.WARN)]
-    up += ["execute if items entity @s weapon.mainhand #rpg:fuse/%s run data modify storage rpg:forge fu.cls set value \"%s\"" % (k, k) for k in CLASSES]
+    up += ["execute if items entity @s weapon.mainhand #rpg:fuse/%s%s run %s" % (k, ("[%s]" % CLASS_FILTER[k][1:]) if k in CLASS_FILTER else "", set_cls(k)) for k in CLASSES]
     up += ["function %s/up_tier with storage rpg:forge fu" % F,
            "execute if score #tier %s matches 2.. run return run " % O + say("史诗已经是最高一档", ui.WARN),
            "data modify storage rpg:forge fu.c set value []",
@@ -272,7 +286,7 @@ def build():
                      "execute if score #tier %s matches 3.. run scoreboard players set #tier %s 2" % (O, O)])
     us = ["# 升档的祭品：同类、带 rpg_forged、完美、同档（#tier）"]
     for n in range(36):
-        us.append("$execute unless score #sel %s matches %d if items entity @s container.%d #rpg:fuse/$(cls)[minecraft:custom_data~{rpg_eq:{},rpg_forged:1b}] run function %s/up_cand {n:%d}" % (O, n, n, F, n))
+        us.append("$execute unless score #sel %s matches %d if items entity @s container.%d #rpg:fuse/$(cls)[minecraft:custom_data~{rpg_eq:{},rpg_forged:1b}$(cf)] run function %s/up_cand {n:%d}" % (O, n, n, F, n))
     fn("up_scan", us)
     fn("up_cand", ["$execute store result score #cq %s run data get entity @s Inventory[{Slot:$(n)b}].components.\"minecraft:custom_data\".rpg_eq.q" % O,
                    "execute if score #cq %s matches ..10 run return 0" % O,

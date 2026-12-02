@@ -1,0 +1,2 @@
+$execute if data entity @s SelectedItem.components."minecraft:damage" run data modify storage rpg:arts p$(id).main.components."minecraft:damage" set from entity @s SelectedItem.components."minecraft:damage"
+$execute if data entity @s SelectedItem.components."minecraft:custom_data".rpg_eq run data modify storage rpg:arts p$(id).main.components."minecraft:custom_data".rpg_eq set from entity @s SelectedItem.components."minecraft:custom_data".rpg_eq

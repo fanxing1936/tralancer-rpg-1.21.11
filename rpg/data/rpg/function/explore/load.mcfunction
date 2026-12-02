@@ -40,8 +40,10 @@ scoreboard objectives add rpg_kl_hoglin minecraft.killed:minecraft.hoglin
 scoreboard objectives add rpg_kl_guardian minecraft.killed:minecraft.guardian
 scoreboard objectives add rpg_kl_breeze minecraft.killed:minecraft.breeze
 scoreboard objectives add rpg_ms_sword dummy
+scoreboard objectives add rpg_ms_dagger dummy
 scoreboard objectives add rpg_ms_axe dummy
 scoreboard objectives add rpg_ms_mace dummy
+scoreboard objectives add rpg_ms_spear dummy
 scoreboard objectives add rpg_ms_bow dummy
 scoreboard objectives add rpg_ms_crossbow dummy
 schedule function rpg:explore/sec 20t

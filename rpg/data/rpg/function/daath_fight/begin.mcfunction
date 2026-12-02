@@ -1,3 +1,4 @@
+function rpg:arts/exit_if
 # 占一块场地、记下来处、拍快照（as/at 玩家，#slot 场地号）
 scoreboard players operation @s rpg_dt = #slot rpg_dt
 scoreboard players add #sid rpg_dt 1

@@ -57,6 +57,27 @@ def _paths():
             + "<p>和方案书原表不同的地方：</p><ul>%s</ul>" % notes)
 
 
+def _arts():
+    import arts_core as A
+    rows = []
+    for c, key, name, sk, hi, sw, desc, hdesc, sdesc in A.CLASSES:
+        skills = "<br>".join("%d <span class=\"nm\">%s</span>：%s" % (k + 1, sk[k], desc[k]) for k in range(5))
+        high = "正序 <span class=\"nm\">%s</span>：%s<br>逆序 <span class=\"nm\">%s</span>：%s" % (hi[0], hdesc[0], hi[1], hdesc[1])
+        swap = "<br>".join("%s → <span class=\"nm\">%s</span>" % (A.ROLES[r], sw[r]) for r in range(5))
+        rows.append(("<span class=\"nm\">%s</span>" % name, skills, high, swap))
+    return ("<p>主手拿着武器<b>双击 F</b> 进入格斗模式：除了护甲、主手和副手的武器，背包里的东西全部收起来，快捷栏 1–5 格变成主手武器的五个技能，6–9 格空着；"
+            "<b>Shift+F</b> 退出，东西原样放回。模式里捡不起地上的掉落物。</p>"
+            "<p><b>1–5（或滚轮）</b>放技能，各 %d 秒冷却，冷却中的格子不发光。<b>%.1f 秒内</b>接下一招就算连招，每多连一招伤害 +%d%%（最多 +%d%%）。"
+            "按 <b>12345</b> 或 <b>54321</b> 打满五招是<b>高阶连招</b>，之后 %d 秒内不能再出高阶。同一招想再放，按一下空着的 6–9 格再按回来。"
+            "<b>F</b> 换成副手武器，并按你上一招的类型放一个<b>切手技</b>（%d 秒冷却）。跳起来时放技能是空中版本（朝下方出招）。"
+            "近战武器每招出手前都会往前踏一步。</p>"
+            "<p>每类武器第 1 招自带，第 2–5 招在原质页「武技」里按顺序各花 1 点技能点解锁。符文武器（地震、潮汐、暗影）的 4 号招附带符文效果；"
+            "米迦勒肋骨、米迦勒脊骨、路西法的罪器、[教条]、[血痂]、[什一税]、竖琴弩放对应的招时有专属变化。"
+            "倍率是武器面板伤害的倍数；弓弩按一支满弓箭折算。</p>"
+            % (A.COOLDOWN // 20, A.WINDOW / 20, A.COMBO_STEP, A.COMBO_CAP, A.HI_CD // 20, A.SWAP_CD // 20)
+            + _table(["武器", "五个技能", "高阶连招", "切手技（上一招 → 切入这类武器）"], rows))
+
+
 def section():
     p = []
     a = p.append
@@ -115,5 +136,6 @@ def section():
     a(_part("p-legacy", "传承书", "六个 Boss 各一本", "<p>首次击败必得，之后每次 20%。读了就会，不占技能点，两棵树的格子都能放。</p>"
             + _table(["出自", "技能", "效果", "冷却"], [
                 (X.BOSS_NAME[e[7]][0], "<span class=\"nm\">%s</span>" % e[2], e[3], "%d 秒" % e[6]) for e in F.EXTRA if e[7]])))
+    a(_part("p-arts", "武技 · 格斗模式", "七类武器 · 每类五招", _arts()))
     a("</section>")
     return "\n".join(p)

@@ -49,10 +49,14 @@ execute if entity @s[type=minecraft:piglin_brute] if entity @a[tag=rpg.fg.atk,ta
 execute if entity @s[type=minecraft:hoglin] if entity @a[tag=rpg.fg.atk,tag=rpg.in.hoglin] run scoreboard players add #pct rpg_fg 5
 execute if entity @s[type=minecraft:guardian] if entity @a[tag=rpg.fg.atk,tag=rpg.in.guardian] run scoreboard players add #pct rpg_fg 5
 execute if entity @s[type=minecraft:breeze] if entity @a[tag=rpg.fg.atk,tag=rpg.in.breeze] run scoreboard players add #pct rpg_fg 5
-execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords run scoreboard players add @a[tag=rpg.fg.atk] rpg_ms_sword 1
-execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword1] run scoreboard players add #pct rpg_fg 3
-execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword2] run scoreboard players add #pct rpg_fg 3
-execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword3] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords[!minecraft:custom_data~{rpg_class:"dagger"}] run scoreboard players add @a[tag=rpg.fg.atk] rpg_ms_sword 1
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords[!minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword1] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords[!minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword2] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:swords[!minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.sword3] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand *[minecraft:custom_data~{rpg_class:"dagger"}] run scoreboard players add @a[tag=rpg.fg.atk] rpg_ms_dagger 1
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand *[minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.dagger1] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand *[minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.dagger2] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand *[minecraft:custom_data~{rpg_class:"dagger"}] if entity @a[tag=rpg.fg.atk,tag=rpg.ms.dagger3] run scoreboard players add #pct rpg_fg 3
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:axes run scoreboard players add @a[tag=rpg.fg.atk] rpg_ms_axe 1
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:axes if entity @a[tag=rpg.fg.atk,tag=rpg.ms.axe1] run scoreboard players add #pct rpg_fg 3
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:axes if entity @a[tag=rpg.fg.atk,tag=rpg.ms.axe2] run scoreboard players add #pct rpg_fg 3
@@ -62,3 +66,7 @@ execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand minecraft:mac
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand minecraft:mace if entity @a[tag=rpg.fg.atk,tag=rpg.ms.mace2] run scoreboard players add #pct rpg_fg 3
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand minecraft:mace if entity @a[tag=rpg.fg.atk,tag=rpg.ms.mace3] run scoreboard players add #pct rpg_fg 3
 execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand minecraft:mace if entity @a[tag=rpg.fg.atk,tag=rpg.ms.mace1] run attribute @s minecraft:armor modifier add rpg:mastery_mace -3 add_value
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:spears run scoreboard players add @a[tag=rpg.fg.atk] rpg_ms_spear 1
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:spears if entity @a[tag=rpg.fg.atk,tag=rpg.ms.spear1] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:spears if entity @a[tag=rpg.fg.atk,tag=rpg.ms.spear2] run scoreboard players add #pct rpg_fg 3
+execute if items entity @a[tag=rpg.fg.atk,limit=1] weapon.mainhand #minecraft:spears if entity @a[tag=rpg.fg.atk,tag=rpg.ms.spear3] run scoreboard players add #pct rpg_fg 3

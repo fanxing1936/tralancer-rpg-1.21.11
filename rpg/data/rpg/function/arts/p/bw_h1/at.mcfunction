@@ -1,0 +1,16 @@
+particle minecraft:crit ~ ~0.2 ~ 2 0 2 0 24
+playsound minecraft:entity.arrow.shoot player @a[distance=..16] ~ ~ ~ 0.6 0.6
+summon minecraft:item_display ~ ~0.07 ~ {Tags:["rpg.art.fx","rpg.art.fxnew"],item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"rpg:arts_fx/circle","minecraft:custom_model_data":{colors:[15781754]}}},brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:2f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[5f,1f,5f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.art.fxnew] rpg_art_fl 6
+scoreboard players set @e[tag=rpg.art.fxnew] rpg_art_fk 2
+tag @e[tag=rpg.art.fxnew] remove rpg.art.fxnew
+summon minecraft:marker ~ ~ ~ {Tags:["rpg.art.zone","rpg.art.znew"]}
+scoreboard players set @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zl 6
+scoreboard players set @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zp 6
+scoreboard players set @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zt 0
+scoreboard players set @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zm 17
+scoreboard players operation @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zo = @s rpg_fg_id
+scoreboard players operation @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zb = #base rpg_art
+scoreboard players operation @e[type=minecraft:marker,tag=rpg.art.znew] rpg_art_zc = #cb rpg_art
+tag @e[type=minecraft:marker,tag=rpg.art.znew] remove rpg.art.znew
+scoreboard players set #zones rpg_art 1

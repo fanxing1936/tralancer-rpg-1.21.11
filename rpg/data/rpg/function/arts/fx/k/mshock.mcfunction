@@ -1,0 +1,7 @@
+execute if score @s rpg_art_fl matches 14 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_1"
+execute if score @s rpg_art_fl matches 12 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_2"
+execute if score @s rpg_art_fl matches 10 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_3"
+execute if score @s rpg_art_fl matches 8 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_4"
+execute if score @s rpg_art_fl matches 6 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_5"
+execute if score @s rpg_art_fl matches 4 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_6"
+execute if score @s rpg_art_fl matches 2 run data modify entity @s item.components."minecraft:item_model" set value "rpg:michael_vfx/shock_7"

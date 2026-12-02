@@ -140,8 +140,10 @@ SOUL_MAX = 3
 # type, 名字, 种类, 每档的底材
 SMELT_TYPES = [
     ("sword", "长剑", "melee", ("iron_sword", "diamond_sword", "netherite_sword")),
+    ("dagger", "短刀", "melee", ("iron_sword", "diamond_sword", "netherite_sword")),     # 剑做底材，换 item_model
     ("axe", "战斧", "melee", ("iron_axe", "diamond_axe", "netherite_axe")),
     ("mace", "重锤", "melee", ("mace", "mace", "mace")),
+    ("spear", "长枪", "melee", ("iron_spear", "diamond_spear", "netherite_spear")),   # 1.21.11 原版长枪
     ("bow", "长弓", "ranged", ("bow", "bow", "bow")),
     ("crossbow", "劲弩", "ranged", ("crossbow", "crossbow", "crossbow")),
     ("head", "头盔", "armor", ("iron_helmet", "diamond_helmet", "netherite_helmet")),
@@ -154,7 +156,22 @@ MELEE_STATS = {
     "sword": ((6, 1.6), (7, 1.6), (8, 1.6)),
     "axe": ((9, 0.9), (10, 1.0), (11, 1.0)),
     "mace": ((7, 0.6), (8, 0.6), (9, 0.7)),
+    # 短刀：低伤快手，靠出手次数吃符文与连击
+    "dagger": ((4, 2.0), (5, 2.0), (6, 2.0)),
+    # 长枪：原版（数据生成器报告）铁/钻石/下界合金 3/4/5 伤、攻速 1.05/0.95/0.87，戳刺满蓄力才出手
+    # （minimum_attack_charge 1.0），一枪穿一线、够得到 4.5 格。这里照原版攻速曲线，伤害 +2：
+    # 单体输出仍低于长剑战斧，长处是穿刺、距离和冲锋。
+    # 原版长枪的 attribute_modifiers 只有这两条（射程在 attack_range 组件里），整体替换不丢东西；
+    # kinetic_weapon / piercing_weapon / attack_range / minimum_attack_charge 等组件冶炼不碰
+    "spear": ((5, 1.05), (6, 1.0), (7, 0.95)),
 }
+# 换外观、带类别标记的冶炼产物：type -> 每档的 item_model（rpg:forge/<名> 由 add_forge.build_rp 写出）
+SMELT_MODEL = {"dagger": ("rpg:forge/dagger_1", "rpg:forge/dagger_2", "rpg:forge/dagger_3")}
+# custom_data 里的武器类别标记（格斗模式按 rpg_class 认短刀；长剑底材相同，只能靠它区分）
+SMELT_CLASS = {"dagger": "dagger"}
+# 短刀的物品定义：Codex 的图到位前先借包里现成的三把小刀模型；
+# 图放进 _tools/arts_ref/art/dagger_<档>.png 后，add_forge 自动改用自己的贴图与模型
+DAGGER_FALLBACK = ("rpg:item/eternal_knife", "rpg:item/chill_gale_knife", "rpg:item/resolute_tempest_knife")
 RANGED_ENCH = {"bow": "power", "crossbow": "quick_charge"}
 ARMOR_STATS = {
     "head": ((2, 0, 0), (3, 2, 0), (3, 3, 0.1)),

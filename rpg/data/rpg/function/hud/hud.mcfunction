@@ -54,6 +54,7 @@ execute if entity @s[scores={rpg_hud_t=1..,rpg_hud=14}] run function rpg:hud/s14
 execute if entity @s[scores={rpg_hud_t=..0,rpg_hud_mt=1..}] run function rpg:hud/msg
 
 # 提示也没有，才是持续状态行
+execute if entity @s[tag=rpg.art.on,scores={rpg_hud_t=..0,rpg_hud_mt=..0}] run return run function rpg:arts/hud
 execute if entity @s[scores={rpg_hud_t=..0,rpg_hud_mt=..0}] run function rpg:hud/status
 
 execute if entity @s[scores={rpg_hud_t=1..}] run scoreboard players remove @s rpg_hud_t 1

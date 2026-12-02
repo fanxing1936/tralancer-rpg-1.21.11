@@ -37,6 +37,7 @@ LATE = "--late" in sys.argv
 RP_ONLY = "--rp-only" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 ART = os.path.join(HERE, "forge_art", "pixel16")
+ART_WEAPON = os.path.join(HERE, "arts_ref", "art")      # 格斗模式的图（arts_ref/ART-BRIEF.md）：短刀三档
 FUNC = os.path.join(DP, "data/rpg/function")
 LOOT = os.path.join(DP, "data/rpg/loot_table")
 GIVE = os.path.join(FUNC, "command/give")
@@ -69,7 +70,28 @@ def build_rp(items):
     providers = [{"type": "bitmap", "file": "rpg:item/forge/source_%s.png" % s["id"], "height": 8, "ascent": 7,
                   "chars": [S.SOURCE_GLYPH[s["id"]]]} for s in S.SOURCES]
     write(os.path.join(RP, "assets/rpg/font/forge_src.json"), J({"providers": providers}) + "\n")
+    build_rp_models()
     return missing
+
+
+def build_rp_models():
+    """冶炼产物的换外观（S.SMELT_MODEL）：短刀三档。有自己的图就用（手持父模型同长剑类小刀），没有先借现成小刀。"""
+    for key, models in S.SMELT_MODEL.items():
+        for k, ref in enumerate(models):
+            name = ref.split("/", 1)[1]                     # rpg:forge/dagger_1 -> dagger_1
+            src = os.path.join(ART_WEAPON, name + ".png")
+            model = S.DAGGER_FALLBACK[k] if key == "dagger" else None
+            if os.path.isfile(src):
+                tex = os.path.join(RP, "assets/rpg/textures/item/forge/%s.png" % name)
+                if not os.path.isdir(os.path.dirname(tex)):
+                    os.makedirs(os.path.dirname(tex))
+                shutil.copyfile(src, tex)
+                model = "rpg:item/forge/" + name
+                write(os.path.join(RP, "assets/rpg/models/item/forge/%s.json" % name),
+                      J({"parent": "rpg:item/sword_handheld", "textures": {"layer0": model}}) + "\n")
+            assert model, key
+            write(os.path.join(RP, "assets/rpg/items/forge/%s.json" % name),
+                  J({"model": {"type": "minecraft:model", "model": model}}) + "\n")
 
 
 # ---------------------------------------------------------------------------
@@ -390,9 +412,14 @@ def smelt_functions():
             if disp:
                 parts.append(FC.c(ui.tier_tag(disp), ui.tier_colour(disp), True))
             parts.append(FC.c("$(p)" + name, ui.WHITE))
+            cd = "rpg_forged:1b"
+            if key in S.SMELT_CLASS:
+                cd += ',rpg_class:"%s"' % S.SMELT_CLASS[key]
             comps = ["custom_name=" + J(FC.row(*parts)),
                      "lore=" + J([FC.row(FC.c("出自魂火的冶炼", ui.MUTED))]),
-                     "custom_data={rpg_forged:1b}"]
+                     "custom_data={%s}" % cd]
+            if key in S.SMELT_MODEL:
+                comps.append('item_model="%s"' % S.SMELT_MODEL[key][k])
             if kind == "melee":
                 dmg, spd = S.MELEE_STATS[key][k]
                 comps.append("attribute_modifiers=[{type:\"minecraft:attack_damage\",id:\"rpg:forge/base\",amount:%sd,operation:\"add_value\",slot:\"mainhand\"},"

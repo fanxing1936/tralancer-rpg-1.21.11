@@ -1,3 +1,4 @@
+function rpg:arts/exit_if
 # 开局（as/at 玩家，宏 id）：护甲四格、副手、主手有东西就收起来，格子清空
 summon minecraft:item_display ~ ~ ~ {Tags:["rpg.ob.tmp"]}
 # 区块没载入、召不出临时实体：什么都不动（不能先清格子再存，存不进去东西就没了）

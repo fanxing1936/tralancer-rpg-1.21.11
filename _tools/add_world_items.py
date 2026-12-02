@@ -245,7 +245,7 @@ def forge():
     patch("forge/smelt/do.mcfunction", "rpg:forge/bp/do",
           "execute if score #do rpg_fg matches 70..79 run return run function rpg:forge/bp/do\n"
           "execute if score #do rpg_fg matches 80..109 run return run function rpg:forge/bp/frag_do\n",
-          where="execute if score #do rpg_fg matches 20..28 run scoreboard players operation")
+          where=forge_ops.TYPE_DO)
     patch("forge/conv/do.mcfunction", "rpg:forge/bp/frag_open",
           "execute if score #do rpg_fg matches 65 run return run function rpg:forge/bp/frag_open\n")
 

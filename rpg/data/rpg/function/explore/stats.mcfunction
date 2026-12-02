@@ -28,8 +28,10 @@ execute store result storage rpg:explore k.hoglin int 1 run scoreboard players g
 execute store result storage rpg:explore k.guardian int 1 run scoreboard players get @s rpg_kl_guardian
 execute store result storage rpg:explore k.breeze int 1 run scoreboard players get @s rpg_kl_breeze
 execute store result storage rpg:explore k.ms_sword int 1 run scoreboard players get @s rpg_ms_sword
+execute store result storage rpg:explore k.ms_dagger int 1 run scoreboard players get @s rpg_ms_dagger
 execute store result storage rpg:explore k.ms_axe int 1 run scoreboard players get @s rpg_ms_axe
 execute store result storage rpg:explore k.ms_mace int 1 run scoreboard players get @s rpg_ms_mace
+execute store result storage rpg:explore k.ms_spear int 1 run scoreboard players get @s rpg_ms_spear
 execute store result storage rpg:explore k.ms_bow int 1 run scoreboard players get @s rpg_ms_bow
 execute store result storage rpg:explore k.ms_crossbow int 1 run scoreboard players get @s rpg_ms_crossbow
 data modify storage rpg:explore k.nx set value "都拿到了"

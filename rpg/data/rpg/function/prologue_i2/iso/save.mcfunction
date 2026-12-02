@@ -1,3 +1,4 @@
+function rpg:arts/exit_if
 # 记下回程位置、游戏模式、经验，存背包（as 玩家，宏参数 id）
 $data modify storage rpg:pr_i2 r.p$(id).dim set from entity @s Dimension
 $execute store result storage rpg:pr_i2 r.p$(id).x double 0.01 run data get entity @s Pos[0] 100

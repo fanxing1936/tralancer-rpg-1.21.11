@@ -300,6 +300,10 @@ python add_relic_art.py ../resourcepack
 # 主世界重做（add_overworld.py → overworld_world.py / overworld_trees.py）：19 个群系的破碎大陆、
 # 无原版结构、无矿洞矿物、高度上限 1024、世界边界 12000；覆盖老存档的主世界（用户 2026-11-26 决定）
 python add_overworld.py ../rpg ../resourcepack
+# 武技 · 格斗模式（用户 2026-12-01「照默认动工」）：双击 F 进入、1–5 放技能、F 换手放切手技、Shift+F 退出。
+# 要在 add_forge / add_sephira / add_force 之后（补锻造符石的 F、原质页按钮、HUD），在 prologue_multi 之前（序章原树的 iso/save 补退出）
+python add_arts_fx_art.py ../resourcepack
+python add_arts.py ../rpg
 # 序章多开（用户 2026-11-28）：序章与它借用的米迦勒战复制成 4 个战场（各占一个维度），原树换成调度。
 # 必须是最后一个改数据包的步骤：前面所有往序章、米迦勒战里接钩子的生成器（新手开局、原质、友军、特效收口……）都要先跑完。
 python prologue_multi.py ../rpg

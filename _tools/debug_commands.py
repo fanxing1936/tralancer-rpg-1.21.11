@@ -47,6 +47,8 @@ RESET = [
             "记为打过序章（面板不再显示「序章」，不发米迦勒之羽）；跳过别人用 /execute as <玩家> run function rpg:prologue/skip。", "个人档案", "会丢进度"),
     command("/function rpg:town/admin/prebuild", "把还没建的 20 座城镇和 4 处地标全部排进建造队列，一次建一座、建完自动下一座。",
             "建议没人在线时从服务器控制台执行；先用 Chunky 等插件预生成半径约 4500 格的主世界，选址时就几乎不卡。进度用 /function rpg:town/admin/status 看。", "主世界地形", "会改地形"),
+    command("/function rpg:arts/enter", "执行者直接进入格斗模式（主手要拿着武器）。", "平时用双击 F 进入；这条用来测试。", "背包暂存", "常规"),
+    command("/function rpg:arts/exit_if", "执行者在格斗模式里就退出，暂存的东西原样还回。", "玩家卡在格斗模式里时：/execute as <玩家> at <玩家> run function rpg:arts/exit_if。", "背包暂存", "常规"),
     command("/function rpg:town/admin/status", "显示城镇建造进度：建好、排队或在建、放弃的数量。", "无。", "只读", "常规"),
 ]
 

@@ -2,15 +2,17 @@
 function rpg:forge/fuse/pre
 execute if data storage rpg:forge fu{cls:""} run return run tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"主手要拿着魂火冶炼出来的装备","color":"#FF6B5E","bold":false,"italic":false}]
 execute unless score #g rpg_fg matches 3 run return run tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"升档要主件已经是完美品质","color":"#FF6B5E","bold":false,"italic":false}]
-execute if items entity @s weapon.mainhand #rpg:fuse/sword run data modify storage rpg:forge fu.cls set value "sword"
-execute if items entity @s weapon.mainhand #rpg:fuse/axe run data modify storage rpg:forge fu.cls set value "axe"
-execute if items entity @s weapon.mainhand #rpg:fuse/mace run data modify storage rpg:forge fu.cls set value "mace"
-execute if items entity @s weapon.mainhand #rpg:fuse/bow run data modify storage rpg:forge fu.cls set value "bow"
-execute if items entity @s weapon.mainhand #rpg:fuse/crossbow run data modify storage rpg:forge fu.cls set value "crossbow"
-execute if items entity @s weapon.mainhand #rpg:fuse/head run data modify storage rpg:forge fu.cls set value "head"
-execute if items entity @s weapon.mainhand #rpg:fuse/chest run data modify storage rpg:forge fu.cls set value "chest"
-execute if items entity @s weapon.mainhand #rpg:fuse/legs run data modify storage rpg:forge fu.cls set value "legs"
-execute if items entity @s weapon.mainhand #rpg:fuse/feet run data modify storage rpg:forge fu.cls set value "feet"
+execute if items entity @s weapon.mainhand #rpg:fuse/sword[!minecraft:custom_data~{rpg_class:"dagger"}] run data modify storage rpg:forge fu merge value {cls:"sword",cf:",!minecraft:custom_data~{rpg_class:\"dagger\"}"}
+execute if items entity @s weapon.mainhand #rpg:fuse/dagger[minecraft:custom_data~{rpg_class:"dagger"}] run data modify storage rpg:forge fu merge value {cls:"dagger",cf:",minecraft:custom_data~{rpg_class:\"dagger\"}"}
+execute if items entity @s weapon.mainhand #rpg:fuse/axe run data modify storage rpg:forge fu merge value {cls:"axe",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/mace run data modify storage rpg:forge fu merge value {cls:"mace",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/spear run data modify storage rpg:forge fu merge value {cls:"spear",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/bow run data modify storage rpg:forge fu merge value {cls:"bow",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/crossbow run data modify storage rpg:forge fu merge value {cls:"crossbow",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/head run data modify storage rpg:forge fu merge value {cls:"head",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/chest run data modify storage rpg:forge fu merge value {cls:"chest",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/legs run data modify storage rpg:forge fu merge value {cls:"legs",cf:""}
+execute if items entity @s weapon.mainhand #rpg:fuse/feet run data modify storage rpg:forge fu merge value {cls:"feet",cf:""}
 function rpg:forge/fuse/up_tier with storage rpg:forge fu
 execute if score #tier rpg_fg matches 2.. run return run tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"史诗已经是最高一档","color":"#FF6B5E","bold":false,"italic":false}]
 data modify storage rpg:forge fu.c set value []
@@ -39,8 +41,10 @@ execute store result score #r rpg_fg run random value 0..7
 execute store result storage rpg:forge nm.r int 1 run scoreboard players get #r rpg_fg
 function rpg:forge/smelt/prefix with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"sword"} run function rpg:forge/smelt/m/sword_brave with storage rpg:forge nm
+execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"dagger"} run function rpg:forge/smelt/m/dagger_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"axe"} run function rpg:forge/smelt/m/axe_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"mace"} run function rpg:forge/smelt/m/mace_brave with storage rpg:forge nm
+execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"spear"} run function rpg:forge/smelt/m/spear_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"bow"} run function rpg:forge/smelt/m/bow_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"crossbow"} run function rpg:forge/smelt/m/crossbow_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"head"} run function rpg:forge/smelt/m/head_brave with storage rpg:forge nm
@@ -48,8 +52,10 @@ execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"chest"
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"legs"} run function rpg:forge/smelt/m/legs_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 0 if data storage rpg:forge fu{cls:"feet"} run function rpg:forge/smelt/m/feet_brave with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"sword"} run function rpg:forge/smelt/m/sword_epic with storage rpg:forge nm
+execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"dagger"} run function rpg:forge/smelt/m/dagger_epic with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"axe"} run function rpg:forge/smelt/m/axe_epic with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"mace"} run function rpg:forge/smelt/m/mace_epic with storage rpg:forge nm
+execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"spear"} run function rpg:forge/smelt/m/spear_epic with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"bow"} run function rpg:forge/smelt/m/bow_epic with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"crossbow"} run function rpg:forge/smelt/m/crossbow_epic with storage rpg:forge nm
 execute if score #tier rpg_fg matches 1 if data storage rpg:forge fu{cls:"head"} run function rpg:forge/smelt/m/head_epic with storage rpg:forge nm

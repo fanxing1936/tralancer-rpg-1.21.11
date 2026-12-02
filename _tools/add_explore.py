@@ -7,7 +7,7 @@
 - 里程：每走一千格（步行、疾跑、骑马、坐船、游泳、滑翔都算）给探索点和阅历。
 - 探索点到 50 / 150 / 300 / 500 / 800 / 1200 各给一份奖励（图纸碎片、符文、史诗图纸、符石、传说图纸……），和打怪的掉落同一档次。
 - 怪物情报：同一种怪杀满 25 只，解锁它的弱点和掉落；之后打它 +5%。
-- 武器熟练：长剑、战斧、重锤、长弓、劲弩各自记命中次数，200 / 800 / 2000 三级，每级 +3%；重锤一级起破甲（目标护甲 −3）。
+- 武器熟练：长剑、短刀、战斧、重锤、长枪、长弓、劲弩各自记命中次数，200 / 800 / 2000 三级，每级 +3%；重锤一级起破甲（目标护甲 −3）。
 - 见闻录：面板「旅程」页的按钮，三页：群系与城镇、怪物情报、武器熟练。
 
 python add_explore.py ../rpg
@@ -68,7 +68,11 @@ MOBS = [  # (类型, 名, 弱点, 掉落)
 ]
 INTEL_AT = 25
 CLASSES = [  # (键, 名, 判定, 近战/远程)
-    ("sword", "长剑", "#minecraft:swords", "melee"), ("axe", "战斧", "#minecraft:axes", "melee"), ("mace", "重锤", "minecraft:mace", "melee"),
+    # 短刀是剑类物品，靠 custom_data 的 rpg_class:"dagger" 与长剑分开
+    ("sword", "长剑", '#minecraft:swords[!minecraft:custom_data~{rpg_class:"dagger"}]', "melee"),
+    ("dagger", "短刀", '*[minecraft:custom_data~{rpg_class:"dagger"}]', "melee"),
+    ("axe", "战斧", "#minecraft:axes", "melee"), ("mace", "重锤", "minecraft:mace", "melee"),
+    ("spear", "长枪", "#minecraft:spears", "melee"),
     ("bow", "长弓", "minecraft:bow", "ranged"), ("crossbow", "劲弩", "minecraft:crossbow", "ranged"),
 ]
 MASTERY = (200, 800, 2000)

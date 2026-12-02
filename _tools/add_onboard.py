@@ -83,7 +83,7 @@ MUSIC = {1: "onboard_intro", 2: "onboard_flow"}
 # 按钮音效：对话框每次按下都响一声（用户 2026-11-23「点按钮的时候需要有音效反馈」）
 CLICK = "playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.55 1.2"
 
-WEAPONS = [t for t in FS.SMELT_TYPES if t[2] != "armor"]          # 长剑 战斧 重锤 长弓 劲弩
+WEAPONS = [t for t in FS.SMELT_TYPES if t[2] != "armor"]          # 长剑 短刀 战斧 重锤 长枪 长弓 劲弩
 ARMOR = [t for t in FS.SMELT_TYPES if t[2] == "armor"]
 TIER = FS.TIERS[0][0]                                              # 教学用无档（铁）
 

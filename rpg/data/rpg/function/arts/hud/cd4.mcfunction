@@ -1,0 +1,2 @@
+data modify storage rpg:arts hud append value {text:"4",color:"#5A5852",bold:1b,italic:0b}
+data modify storage rpg:arts hud append value {text:"",color:"#9C9A94",italic:0b,extra:[{text:"("},{score:{name:"@s",objective:"rpg_art_s4"}},{text:") "}]}
