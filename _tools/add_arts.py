@@ -2,8 +2,9 @@
 """武技 · 格斗模式（策划书「武器武技 · 策划书」Claude Docs Jgv7ovdPqYmBjEdA4cb3BH，用户 2026-12-01「照默认动工」）。
 
   * 双击 F 进入、Shift+F 退出。进入时除护甲外全部暂存（rpg:arts p<id>），主手 / 副手武器的「本体」存进 storage，
-    快捷栏 1–9 放主武器的镜像（1–5 带技能名，6–9 普攻），副手放副武器的镜像。镜像带 rpg_art:{sid,k}，退出即作废。
-  * 1–5（或滚轮）放主手武器的五个技能，各 5 秒冷却；1.5 秒内接下一招算连招（每多一招 +15%）；
+    快捷栏 1–5 放主武器的技能镜像（物品栏里显示技能图标，拿在手里还是武器），第 9 格放主武器本体的镜像（右键用武器原本的主动技），
+    6–8 空着；副手放副武器的镜像。镜像带 rpg_art:{sid,k}，退出即作废。
+  * 选中 1–5 格再右键放技能（用户 2026-12-02「1-5 任务栏技能使用改成右键使用」），各 5 秒冷却；1.5 秒内接下一招算连招（每多一招 +15%）；
     12345 / 54321 打出高阶连招（8 秒内置冷却）；出招硬直 0.4 秒，期间的输入缓存一个。
   * F：主副武器互换，放切手技（切入的武器 × 上一招的定位，5 秒冷却）。离地时放空中版本（视线压到向下 35°）。
   * 技能 1 一开始就有，2–5 各花 1 点原质技能点（原质页「武技」）。
@@ -24,6 +25,7 @@ FUNC = os.path.join(DP, "data", "rpg", "function")
 A.OUT = os.path.join(FUNC, "arts")
 TMP = "@e[type=minecraft:item_display,tag=rpg.art.tmp,distance=..3,limit=1]"
 MIRROR = "*[minecraft:custom_data~{rpg_art:{}}]"
+NL = chr(10)
 
 
 def wj(rel, doc):
@@ -62,7 +64,7 @@ def load():
             "rpg_art_lk", "rpg_art_last", "rpg_art_hi", "rpg_art_sw", "rpg_art_rep", "rpg_art_rept", "rpg_art_repi", "rpg_art_repm",
             "rpg_art_rb", "rpg_art_rc", "rpg_art_zl", "rpg_art_zp", "rpg_art_zt", "rpg_art_zm", "rpg_art_zo", "rpg_art_zb",
             "rpg_art_zc", "rpg_art_hn", "rpg_art_ht", "rpg_art_msg", "rpg_art_s1", "rpg_art_s2", "rpg_art_s3", "rpg_art_s4",
-            "rpg_art_s5", "rpg_art_s6", "rpg_art_s7", "rpg_art_fl", "rpg_art_fk", "rpg_art_g1", "rpg_art_g2", "rpg_art_g3", "rpg_art_g4", "rpg_art_g5"]
+            "rpg_art_s5", "rpg_art_s6", "rpg_art_s7", "rpg_art_fl", "rpg_art_fk", "rpg_art_g1", "rpg_art_g2", "rpg_art_g3", "rpg_art_g4", "rpg_art_g5", "rpg_art_ut"]
     objs += [ac(c, k) for c in A.CL for k in range(1, 6)] + [au(c) for c in A.CL]
     lines = ["scoreboard objectives add %s dummy" % o for o in objs]
     lines += ["scoreboard objectives add %s trigger" % A.DO,
@@ -169,7 +171,7 @@ def tick():
     # ---------------------------------------------------------------- 模式中
     k_lines = ["scoreboard players set #k %s 0" % O] + [
         "execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:%d}}] run scoreboard players set #k %s %d" % (k, O, k)
-        for k in range(1, 6)]
+        for k in (1, 2, 3, 4, 5, 9)]
     fn("on/tick", [
         "execute if score @s rpg_art_dead matches 1.. run return run function %s/exit" % P,
         "execute if score @s rpg_art_left matches 1.. run return run function %s/exit" % P,
@@ -191,15 +193,28 @@ def tick():
         "execute if score #t10 %s matches 0 run function %s/sync" % (O, P),
     ])
     fn("empty", [
-        "# 手里没有镜像：第 6–9 格是空的（用户 2026-12-01「后面那几个栏空着就行」）；第 1–5 格空了就补",
+        "# 手里没有镜像：第 6–8 格是空的（用户 2026-12-01「后面那几个栏空着就行」）；第 1–5、9 格空了就补",
         "execute if score @s rpg_art_k matches 0 run return 0",
         "execute store result score #sl %s run data get entity @s SelectedItemSlot" % O,
         "execute if score #sl %s matches 0..4 run return run function %s/mirror/all" % (O, P),
+        "execute if score #sl %s matches 8 run return run function %s/mirror/all" % (O, P),
         "scoreboard players set @s rpg_art_k 0",
     ])
     fn("sel", [
         "scoreboard players operation @s rpg_art_k = #k %s" % O,
         "function %s/mirror/one" % P,
+    ])
+    # 右键放技能（用户 2026-12-02）：技能镜像带 consumable（近战）/ 换成无原生用法的底材（弓弩），按下右键 using_item 就响。
+    # 按住期间每刻都响：只认按下的那一刻（和圣徽 rpg:force/use 同一写法）。第 9 格不归这里管，是武器本体自己的主动技。
+    fn("use", [
+        "advancement revoke @s only rpg:arts/use",
+        "execute unless entity @s[tag=rpg.art.on] run return 0",
+        "execute store result score #now %s run time query gametime" % O,
+        "scoreboard players operation #g %s = #now %s" % (O, O),
+        "scoreboard players remove #g %s 1" % O,
+        "execute if score @s rpg_art_ut >= #g %s run return run scoreboard players operation @s rpg_art_ut = #now %s" % (O, O),
+        "scoreboard players operation @s rpg_art_ut = #now %s" % O,
+    ] + k_lines[:6] + [
         "execute if score #k %s matches 1..5 run function %s/req" % (O, P),
     ])
     fn("req", [
@@ -280,7 +295,7 @@ def enter_exit():
         A.sound("minecraft:item.armor.equip_netherite", 1.0, 0.8),
         A.sound("minecraft:block.anvil.land", 0.4, 1.6),
         "particle minecraft:crit ~ ~1 ~ 0.4 0.6 0.4 0.2 20",
-        "function %s/say {m:\"进入格斗模式：1–5 放技能，F 换手，Shift+F 退出\"}" % P,
+        "function %s/say {m:\"进入格斗模式：选 1–5 格右键放技能，第 9 格右键用武器主动技，F 换手，Shift+F 退出\"}" % P,
     ])
     fn("enter_m", [
         "$data remove storage rpg:arts p$(id)",
@@ -346,11 +361,27 @@ def enter_exit():
     fn("dim", ["advancement revoke @s only rpg:arts/dim", "function %s/exit_if" % P])
 
     # 镜像
+    comp = "item.components.\"minecraft:%s\""
+    use_c = "{consume_seconds:100000f,animation:\"none\",sound:\"minecraft:intentionally_empty\",has_consume_particles:0b}"
+
     def build(k):
         L = ["$data modify entity %s item set from storage rpg:arts p$(id).main" % TMP,
-             "$data modify entity %s item.components.\"minecraft:custom_data\".rpg_art set value {sid:$(sid),k:%d}" % (TMP, k)]
+             "$data modify entity %s %s.rpg_art set value {sid:$(sid),k:%d}" % (TMP, comp % "custom_data", k)]
         if k <= 5:
-            L.append("$data modify entity %s item.components.\"minecraft:custom_name\" set from storage rpg:arts names.c$(c)k%d" % (TMP, k))
+            L += [
+                "$data modify entity %s %s set from storage rpg:arts names.c$(c)k%d" % (TMP, comp % "custom_name", k),
+                "# 物品栏里显示技能图标（资源包 add_arts_icons：武器的物品模型在 gui 里按这串字选图标，手持照旧）",
+                "$data modify entity %s %s.strings set value [\"arts_c$(c)k%d\"]" % (TMP, comp % "custom_model_data", k),
+                "# 右键：近战（剑 / 短刀 / 斧 / 锤）加一个吃不完的 consumable；长枪本身能右键蓄力",
+                "execute if score @s rpg_art_cls matches 1..4 run data modify entity %s %s set value %s" % (TMP, comp % "consumable", use_c),
+                "execute if score @s rpg_art_cls matches 5 unless items entity %s contents #minecraft:spears run data modify entity %s %s set value %s" % (TMP, TMP, comp % "consumable", use_c),
+                "# 弓弩的技能格换成没有原生用法的底材（不然右键会真的拉弓 / 射出装好的箭），外观照旧",
+                "execute if score @s rpg_art_cls matches 6..7 run data modify entity %s item.id set value \"minecraft:stick\"" % TMP,
+                "execute if score @s rpg_art_cls matches 6 unless data entity %s %s run data modify entity %s %s set value \"minecraft:bow\"" % (TMP, comp % "item_model", TMP, comp % "item_model"),
+                "execute if score @s rpg_art_cls matches 7 unless data entity %s %s run data modify entity %s %s set value \"minecraft:crossbow\"" % (TMP, comp % "item_model", TMP, comp % "item_model"),
+                "execute if score @s rpg_art_cls matches 6..7 run data modify entity %s %s set value 1" % (TMP, comp % "max_stack_size"),
+                "execute if score @s rpg_art_cls matches 6..7 run data modify entity %s %s set value %s" % (TMP, comp % "consumable", use_c),
+            ]
         L.append("item replace entity @s hotbar.%d from entity %s contents" % (k - 1, TMP))
         return L
     head = ["execute store result storage rpg:arts tmp.id int 1 run scoreboard players get @s rpg_fg_id",
@@ -361,9 +392,9 @@ def enter_exit():
     fn("mirror/all", head + ["function %s/mirror/all_m with storage rpg:arts tmp" % P, "kill %s" % TMP,
                              "function %s/glint/refresh" % P])
     allm = []
-    for k in range(1, 6):
+    for k in (1, 2, 3, 4, 5, 9):
         allm += build(k)
-    allm += ["execute if items entity @s hotbar.%d %s run item replace entity @s hotbar.%d with minecraft:air" % (n, MIRROR, n) for n in range(5, 9)]
+    allm += ["execute if items entity @s hotbar.%d %s run item replace entity @s hotbar.%d with minecraft:air" % (n, MIRROR, n) for n in range(5, 8)]
     allm += ["$execute if score @s rpg_art_cl2 matches 1.. run data modify entity %s item set from storage rpg:arts p$(id).off" % TMP,
              "$execute if score @s rpg_art_cl2 matches 1.. run data modify entity %s item.components.\"minecraft:custom_data\".rpg_art set value {sid:$(sid),k:0,o:1b}" % TMP,
              "execute if score @s rpg_art_cl2 matches 1.. run item replace entity @s weapon.offhand from entity %s contents" % TMP,
@@ -372,10 +403,16 @@ def enter_exit():
     fn("mirror/one", head + ["function %s/mirror/one_m with storage rpg:arts tmp" % P, "kill %s" % TMP,
                              "function %s/glint/refresh" % P])
     one = []
-    for k in range(1, 6):
+    for k in (1, 2, 3, 4, 5, 9):
         for l in build(k):
-            one.append(l.replace("$data", "$execute if score #k %s matches %d run data" % (O, k), 1)
-                        .replace("item replace", "execute if score #k %s matches %d run item replace" % (O, k), 1))
+            if l.startswith("#"):
+                continue
+            if l.startswith("$data"):
+                one.append(l.replace("$data", "$execute if score #k %s matches %d run data" % (O, k), 1))
+            elif l.startswith("execute "):
+                one.append(l.replace("execute ", "execute if score #k %s matches %d " % (O, k), 1))
+            else:
+                one.append(l.replace("item replace", "execute if score #k %s matches %d run item replace" % (O, k), 1))
     fn("mirror/one_m", one)
     fn("sync", ["execute unless items entity @s weapon.mainhand %s run return 0" % MIRROR,
                 "execute store result storage rpg:arts tmp.id int 1 run scoreboard players get @s rpg_fg_id",
@@ -518,7 +555,34 @@ def cast():
         "function %s/seq" % P,
         "scoreboard players operation @s rpg_art_lk = #k %s" % O,
         "execute if score @s rpg_art_sq matches 5.. run function %s/seq/done" % P,
+        "# 连击用标题打在屏幕中间（用户 2026-12-02「连击直接用标题展现出来，增加打击感」）",
+        "execute if score #hi %s matches 1.. run return run function %s/ctitle/hi" % (O, P),
+        "execute if score @s rpg_art_cnt matches 2.. run function %s/ctitle/n" % P,
     ])
+    # 连击标题：瞬间弹出、停 0.7 秒、0.3 秒淡出；数字越连越烫（亮金 → 金 → 橙 → 红），音高跟着往上走
+    heat = [(2, "#FFF2A8", 0.9), (3, "#FFD85A", 1.05), (4, "#FFA040", 1.2), (5, "#FF5A3C", 1.35)]
+    ct = ["title @s times 0 14 6",
+          "title @s subtitle %s" % J(["", {"text": "伤害 +", "color": A.C_MUTED, "bold": False, "italic": False},
+                                       {"score": {"name": "#cb", "objective": O}, "color": A.C_BODY, "bold": True, "italic": False},
+                                       {"text": "%", "color": A.C_BODY, "bold": True, "italic": False}])]
+    for n, col, pitch in heat:
+        rng = "%d" % n if n < 5 else "%d.." % n
+        ct += ["execute if score @s rpg_art_cnt matches %s run title @s title %s" % (rng, J(["", {"score": {"name": "@s", "objective": "rpg_art_cnt"}, "color": col, "bold": True, "italic": False},
+                                                                                         {"text": " 连击", "color": col, "bold": True, "italic": False}])),
+               "execute if score @s rpg_art_cnt matches %s run playsound minecraft:entity.player.attack.strong player @s ~ ~ ~ 0.7 %.2f" % (rng, pitch)]
+    fn("ctitle/n", ct)
+    hi = ["title @s times 0 26 10"]
+    for c, key, name, sk, hname, *_ in A.CLASSES:
+        for w in (1, 2):
+            hi += ["execute if score #hi %s matches %d if score @s rpg_art_cls matches %d run title @s subtitle %s"
+                   % (O, w, c, J(["", {"text": "高阶连招 · %s · " % ("正序" if w == 1 else "逆序"), "color": A.C_TAG, "bold": True, "italic": False},
+                                   {"score": {"name": "@s", "objective": "rpg_art_cnt"}, "color": "#FFD85A", "bold": True, "italic": False},
+                                   {"text": " 连击", "color": "#FFD85A", "bold": True, "italic": False}])),
+                   "execute if score #hi %s matches %d if score @s rpg_art_cls matches %d run title @s title %s"
+                   % (O, w, c, J(["", {"text": hname[w - 1], "color": "#FFD85A", "bold": True, "italic": False}]))]
+    hi += ["playsound minecraft:entity.player.attack.knockback player @s ~ ~ ~ 1 0.7",
+           "playsound minecraft:block.bell.use player @s ~ ~ ~ 0.6 1.6"]
+    fn("ctitle/hi", hi)
     fn("seq", [
         "execute if score @s rpg_art_cnt matches 1 run return run function %s/seq/one" % P,
         "execute if score @s rpg_art_sd matches 0 run return run function %s/seq/fresh" % P,
@@ -640,8 +704,10 @@ def placeholder(key, mult):
 def hud():
     L = ["data modify storage rpg:arts hud set value []"]
     for c, key, name, *_ in A.CLASSES:
+        # 类别图标 + 名字（图标是 Codex 画的 HUD 字形，A.HUD）
         L.append("execute if score @s rpg_art_cls matches %d run data modify storage rpg:arts hud append value %s"
-                 % (c, snbt({"text": "〔%s〕 " % name, "color": A.C_TAG, "bold": True, "italic": False})))
+                 % (c, snbt({"text": "", "italic": False, "extra": [A.hud_glyph("class_" + key),
+                                                                     {"text": " %s  " % name, "color": A.C_TAG, "bold": True}]})))
     for c in A.CL:
         for k in range(1, 6):
             L += ["execute if score @s rpg_art_cls matches %d run scoreboard players operation @s rpg_art_s%d = @s %s" % (c, k, ac(c, k))]
@@ -655,44 +721,41 @@ def hud():
             "scoreboard players set #lk %s 0" % O] + [
             "execute if score @s rpg_art_cls matches %d unless score @s %s matches %d.. run scoreboard players set #lk %s 1" % (c, au(c), k - 1, O)
             for c in A.CL if k > 1] + [
-            "execute if score #lk %s matches 1 run return run data modify storage rpg:arts hud append value %s" % (O, snbt({"text": "%d· " % k, "color": A.C_DIM, "italic": False})),
+            "execute if score #lk %s matches 1 run return run data modify storage rpg:arts hud append value %s"
+            % (O, snbt({"text": "", "italic": False, "extra": [A.hud_glyph("slot_%d_lock" % k), {"text": " "}]})),
             "execute if score @s rpg_art_s%d matches 1.. run return run function %s/hud/cd%d" % (k, P, k),
-            "data modify storage rpg:arts hud append value %s" % snbt({"text": "%d " % k, "color": "#FFD85A", "bold": True, "italic": False})])
-        fn("hud/cd%d" % k, ["data modify storage rpg:arts hud append value %s" % snbt({"text": "%d" % k, "color": A.C_DIM, "bold": True, "italic": False}),
-                            "data modify storage rpg:arts hud append value %s" % snbt({"text": "", "color": A.C_MUTED, "italic": False, "extra": [
-                                {"text": "("}, {"score": {"name": "@s", "objective": "rpg_art_s%d" % k}}, {"text": ") "}]})])
+            "data modify storage rpg:arts hud append value %s" % snbt({"text": "", "italic": False, "extra": [A.hud_glyph("slot_%d_ready" % k), {"text": " "}]})])
+        # 冷却：灰框 + 剩余秒数
+        fn("hud/cd%d" % k, ["data modify storage rpg:arts hud append value %s" % snbt({"text": "", "color": A.C_MUTED, "italic": False, "extra": [
+                                A.hud_glyph("slot_%d_cd" % k), {"score": {"name": "@s", "objective": "rpg_art_s%d" % k}}, {"text": " "}]})])
     # 连击 / 高阶 / 切手
     L += [
-        "execute if score @s rpg_art_cnt matches 2.. if score @s rpg_art_win >= #now %s run data modify storage rpg:arts hud append value %s"
-        % (O, snbt({"text": "", "color": A.C_BODY, "italic": False, "extra": [{"text": " 连击×", "color": A.C_MUTED},
-                                                                             {"score": {"name": "@s", "objective": "rpg_art_cnt"}, "color": "#FFD85A", "bold": True}]})),
         "scoreboard players operation @s rpg_art_s6 = @s rpg_art_hi",
         "scoreboard players operation @s rpg_art_s6 -= #now %s" % O,
         "scoreboard players add @s rpg_art_s6 19",
         "scoreboard players operation @s rpg_art_s6 /= #20 %s" % O,
         "execute if score @s rpg_art_s6 matches 1.. run data modify storage rpg:arts hud append value %s"
-        % snbt({"text": "", "color": A.C_MUTED, "italic": False, "extra": [{"text": "  高阶 "}, {"score": {"name": "@s", "objective": "rpg_art_s6"}}]}),
+        % snbt({"text": " ", "color": A.C_MUTED, "italic": False, "extra": [A.hud_glyph("combo_high", "#6A6A6A"), {"text": "高阶 "},
+                                                                          {"score": {"name": "@s", "objective": "rpg_art_s6"}}]}),
         "execute unless score @s rpg_art_s6 matches 1.. run data modify storage rpg:arts hud append value %s"
-        % snbt({"text": "  高阶", "color": A.C_READY, "italic": False}),
+        % snbt({"text": " ", "color": A.C_READY, "italic": False, "extra": [A.hud_glyph("combo_high"), {"text": "高阶"}]}),
         "scoreboard players operation @s rpg_art_s7 = @s rpg_art_sw",
         "scoreboard players operation @s rpg_art_s7 -= #now %s" % O,
         "scoreboard players add @s rpg_art_s7 19",
         "scoreboard players operation @s rpg_art_s7 /= #20 %s" % O,
         "execute if score @s rpg_art_cl2 matches 1.. if score @s rpg_art_s7 matches 1.. run data modify storage rpg:arts hud append value %s"
-        % snbt({"text": "", "color": A.C_MUTED, "italic": False, "extra": [{"text": "  切手 "}, {"score": {"name": "@s", "objective": "rpg_art_s7"}}]}),
+        % snbt({"text": "  ", "color": A.C_MUTED, "italic": False, "extra": [A.hud_glyph("swap", "#6A6A6A"), {"text": "切手 "},
+                                                                           {"score": {"name": "@s", "objective": "rpg_art_s7"}}]}),
         "execute if score @s rpg_art_cl2 matches 1.. unless score @s rpg_art_s7 matches 1.. run data modify storage rpg:arts hud append value %s"
-        % snbt({"text": "  切手", "color": A.C_READY, "italic": False}),
+        % snbt({"text": "  ", "color": A.C_READY, "italic": False, "extra": [A.hud_glyph("swap"), {"text": "切手"}]}),
         "execute if score @s rpg_art_ht >= #now %s run function %s/hud/flash" % (O, P),
         'title @s actionbar {storage:"rpg:arts",nbt:"hud[]",interpret:true,separator:""}',
     ]
     fn("hud", L)
+    # 高阶连招改成标题（combo → ctitle/hi），这里只剩切手技的提示
     fl = []
-    for c, key, name, sk, hi, sw, *_ in A.CLASSES:
-        for w in (1, 2):
-            fl.append("execute if score @s rpg_art_cls matches %d if score @s rpg_art_hn matches %d run data modify storage rpg:arts hud append value %s"
-                      % (c, w, snbt({"text": "  ◆ " + hi[w - 1], "color": "#FFD85A", "bold": True, "italic": False})))
     fl.append("execute if score @s rpg_art_hn matches 3 run data modify storage rpg:arts hud append value %s"
-              % snbt({"text": "  ◇ 切手", "color": A.C_TAG, "bold": True, "italic": False}))
+              % snbt({"text": "  ", "color": A.C_TAG, "bold": True, "italic": False, "extra": [A.hud_glyph("swap"), {"text": "切手"}]}))
     fn("hud/flash", fl)
 
 
@@ -706,7 +769,7 @@ def pages():
                  "execute store result storage rpg:arts pg.c%d int 1 run scoreboard players get @s %s" % (c, au(c))]
     fn("page/fill", fill)
     body = [t("技能点 ", A.C_MUTED), t("$(sp)", "#C9A646", True), t("\n"),
-            t("拿着武器双击 F 进入格斗模式，Shift+F 退出。1–5 放主手武器的技能（各 5 秒冷却），F 换成副手武器并放切手技。"
+            t("拿着武器双击 F 进入格斗模式，Shift+F 退出。选中 1–5 格再右键放主手武器的技能（各 5 秒冷却），第 9 格右键用武器原本的主动技，F 换成副手武器并放切手技。"
               "1.5 秒内接下一招算连招；按 12345 或 54321 打满五招是高阶连招（之后 8 秒内置冷却）。", A.C_BODY), t("\n"),
             t("每类武器第 1 招自带，第 2–5 招按顺序各花 1 点技能点解锁。按钮上的数是已解锁的额外招数（满 4）。", "#797979")]
     actions = []
@@ -752,6 +815,8 @@ def data():
     wj("rpg/tags/block/arts/pass.json", {"values": vals})
     wj("rpg/predicate/arts/air.json", {"condition": "minecraft:entity_properties", "entity": "this",
                                        "predicate": {"flags": {"is_on_ground": False}}})
+    wj("rpg/advancement/arts/use.json", {"criteria": {"use": {"trigger": "minecraft:using_item", "conditions": {
+        "item": {"predicates": {"minecraft:custom_data": "{rpg_art:{}}"}}}}}, "rewards": {"function": P + "/use"}})
     wj("rpg/advancement/arts/dim.json", {"criteria": {"d": {"trigger": "minecraft:changed_dimension"}},
                                          "rewards": {"function": P + "/dim"}})
     for name, entry in (("tick", P + "/tick"), ("load", P + "/load")):
@@ -779,6 +844,41 @@ def patches():
         assert "scoreboard players set #cast rpg_fg 1" in s
         s = guard + "\n" + s.replace("scoreboard players set #cast rpg_fg 1", "function rpg:arts/fstone")
         write("forge/stone/swap.mcfunction", s)
+    # 武器原本的右键主动技：格斗模式里只在第 9 格（武器本体的镜像）生效，技能格的右键归武技
+    # 插在各奖励函数撤销进度那一行之后（先撤销，不然进度一直挂着、以后再也不响）
+    guard9 = ("execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand "
+              "*[minecraft:custom_data~{rpg_art:{k:9}}] run return 0")
+    adir = os.path.join(DP, "data", "rpg", "advancement")
+    n_g, miss = 0, []
+    for root, _ds, fs in os.walk(adir):
+        for f in fs:
+            if not f.endswith(".json"):
+                continue
+            ap = os.path.join(root, f)
+            doc = json.load(io.open(ap, encoding="utf-8"))
+            trig = {c.get("trigger") for c in doc.get("criteria", {}).values()}
+            if not trig & {"minecraft:using_item", "minecraft:shot_crossbow"}:
+                continue
+            reward = doc.get("rewards", {}).get("function", "")
+            aid = "rpg:" + os.path.relpath(ap, adir).replace(os.sep, "/")[:-5]
+            if not reward.startswith("rpg:") or reward == P + "/use":
+                continue
+            rel = reward[4:] + ".mcfunction"
+            if not os.path.exists(os.path.join(FUNC, rel)):
+                continue
+            body = read(rel)
+            if guard9 in body:
+                n_g += 1
+                continue
+            lines = body.split(NL)
+            at = next((i for i, l in enumerate(lines) if l.strip() == "advancement revoke @s only " + aid), None)
+            if at is None:
+                miss.append(rel)
+                continue
+            lines.insert(at + 1, guard9)
+            write(rel, NL.join(lines))
+            n_g += 1
+    print("arts: 第 9 格主动技守卫 %d 处%s" % (n_g, ("，没找到撤销行：" + ", ".join(miss)) if miss else ""))
     # 进出别的「收背包」玩法前先退出格斗模式
     # 序章：构建时 prologue_multi 在后面才把原树复制成四个战场；单独重跑时原树已经换成调度，补到四个副本上
     rels = ["onboard/stash/put.mcfunction", "daath_fight/begin.mcfunction"]

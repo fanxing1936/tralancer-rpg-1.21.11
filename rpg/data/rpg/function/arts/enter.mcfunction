@@ -76,4 +76,4 @@ function rpg:arts/mirror/all
 playsound minecraft:item.armor.equip_netherite player @a[distance=..16] ~ ~ ~ 1.0 0.8
 playsound minecraft:block.anvil.land player @a[distance=..16] ~ ~ ~ 0.4 1.6
 particle minecraft:crit ~ ~1 ~ 0.4 0.6 0.4 0.2 20
-function rpg:arts/say {m:"进入格斗模式：1–5 放技能，F 换手，Shift+F 退出"}
+function rpg:arts/say {m:"进入格斗模式：选 1–5 格右键放技能，第 9 格右键用武器主动技，F 换手，Shift+F 退出"}

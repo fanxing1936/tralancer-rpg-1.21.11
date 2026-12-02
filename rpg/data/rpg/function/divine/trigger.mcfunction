@@ -1,4 +1,5 @@
 advancement revoke @s only rpg:divine/covenant
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 execute if score @s rpg_lt_div_t matches 1.. run return 0
 scoreboard players set @s rpg_lt_div_t 8
 execute if score @s rpg_lt_divine matches 0 run return run function rpg:divine/sign

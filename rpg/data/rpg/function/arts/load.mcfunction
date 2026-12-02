@@ -48,6 +48,7 @@ scoreboard objectives add rpg_art_g2 dummy
 scoreboard objectives add rpg_art_g3 dummy
 scoreboard objectives add rpg_art_g4 dummy
 scoreboard objectives add rpg_art_g5 dummy
+scoreboard objectives add rpg_art_ut dummy
 scoreboard objectives add rpg_ac11 dummy
 scoreboard objectives add rpg_ac12 dummy
 scoreboard objectives add rpg_ac13 dummy

@@ -1,5 +1,6 @@
 
 advancement revoke @s only rpg:item/sea
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{sea_tag:1b}] run scoreboard players reset @s sea_step
 execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{sea_tag:1b}] run return 0
 scoreboard players add @s sea_step 1

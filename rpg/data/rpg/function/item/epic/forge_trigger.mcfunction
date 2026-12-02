@@ -4,6 +4,7 @@
 # 注意用的是无条件 `add`：选择器里的 scores 判定要求记分项**已经有值**，
 # 第一次使用时它并不存在，条件恒假，计数器就永远起不来。
 advancement revoke @s only rpg:item/forge
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 scoreboard players set @s rpg_forge_hold 3
 scoreboard players add @s rpg_forge_chg 1
 

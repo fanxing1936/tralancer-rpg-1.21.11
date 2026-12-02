@@ -3049,579 +3049,39 @@
   ],
   "subtitle": "rpg.prologue.X02.en_full"
  },
- "vo.town.bd01": {
-  "category": "voice",
+ "watchling.death": {
+  "subtitle": "subtitles.rpg.watchling.death",
   "sounds": [
    {
-    "name": "rpg:vo/town/bd01",
-    "stream": true
+    "type": "event",
+    "name": "minecraft:entity.enderman.death"
    }
   ]
  },
- "vo.town.bd02": {
-  "category": "voice",
+ "watchling.hurt": {
+  "subtitle": "subtitles.rpg.watchling.hurt",
   "sounds": [
    {
-    "name": "rpg:vo/town/bd02",
-    "stream": true
+    "type": "event",
+    "name": "minecraft:entity.enderman.hurt"
    }
   ]
  },
- "vo.town.bd03": {
-  "category": "voice",
+ "watchling.swing": {
+  "subtitle": "subtitles.rpg.watchling.swing",
   "sounds": [
    {
-    "name": "rpg:vo/town/bd03",
-    "stream": true
+    "type": "event",
+    "name": "minecraft:entity.enderman.scream"
    }
   ]
  },
- "vo.town.ch01": {
-  "category": "voice",
+ "watchling.tp": {
+  "subtitle": "subtitles.rpg.watchling.tp",
   "sounds": [
    {
-    "name": "rpg:vo/town/ch01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ch02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ch02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ch03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ch03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ch04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ch04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el01": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el05": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el05",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el06": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el06",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el07": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el07",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el08": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el08",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el09": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el09",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el10": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el10",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el11": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el11",
-    "stream": true
-   }
-  ]
- },
- "vo.town.el12": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/el12",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew01": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew05": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew05",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew06": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew06",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew07": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew07",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew08": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew08",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew09": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew09",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew10": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew10",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew11": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew11",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew12": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew12",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew13": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew13",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ew14": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ew14",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex01": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex05": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex05",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex06": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex06",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex07": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex07",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex08": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex08",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex09": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex09",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex10": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex10",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex11": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex11",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex12": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex12",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex13": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex13",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex14": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex14",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex15": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex15",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex16": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex16",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex17": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex17",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex18": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex18",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ex19": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ex19",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ho01": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ho01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ho02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ho02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ho03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ho03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.ho04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/ho04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq01": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq01",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq02": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq02",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq03": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq03",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq04": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq04",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq05": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq05",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq06": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq06",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq07": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq07",
-    "stream": true
-   }
-  ]
- },
- "vo.town.iq08": {
-  "category": "voice",
-  "sounds": [
-   {
-    "name": "rpg:vo/town/iq08",
-    "stream": true
+    "type": "event",
+    "name": "minecraft:entity.enderman.teleport"
    }
   ]
  },
@@ -3841,218 +3301,308 @@
    }
   ]
  },
- "vo.town.rb01": {
+ "vo.town.el01": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rb01",
+    "name": "rpg:vo/town/el01",
     "stream": true
    }
   ]
  },
- "vo.town.rb02": {
+ "vo.town.el02": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rb02",
+    "name": "rpg:vo/town/el02",
     "stream": true
    }
   ]
  },
- "vo.town.rb03": {
+ "vo.town.el03": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rb03",
+    "name": "rpg:vo/town/el03",
     "stream": true
    }
   ]
  },
- "vo.town.rb04": {
+ "vo.town.el04": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rb04",
+    "name": "rpg:vo/town/el04",
     "stream": true
    }
   ]
  },
- "vo.town.rh01": {
+ "vo.town.el05": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rh01",
+    "name": "rpg:vo/town/el05",
     "stream": true
    }
   ]
  },
- "vo.town.rh02": {
+ "vo.town.el06": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rh02",
+    "name": "rpg:vo/town/el06",
     "stream": true
    }
   ]
  },
- "vo.town.rh03": {
+ "vo.town.el07": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rh03",
+    "name": "rpg:vo/town/el07",
     "stream": true
    }
   ]
  },
- "vo.town.rh04": {
+ "vo.town.el08": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rh04",
+    "name": "rpg:vo/town/el08",
     "stream": true
    }
   ]
  },
- "vo.town.rw01": {
+ "vo.town.el09": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rw01",
+    "name": "rpg:vo/town/el09",
     "stream": true
    }
   ]
  },
- "vo.town.rw02": {
+ "vo.town.el10": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rw02",
+    "name": "rpg:vo/town/el10",
     "stream": true
    }
   ]
  },
- "vo.town.rw03": {
+ "vo.town.el11": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rw03",
+    "name": "rpg:vo/town/el11",
     "stream": true
    }
   ]
  },
- "vo.town.rw04": {
+ "vo.town.el12": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/rw04",
+    "name": "rpg:vo/town/el12",
     "stream": true
    }
   ]
  },
- "vo.town.sv01": {
+ "vo.town.iq01": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv01",
+    "name": "rpg:vo/town/iq01",
     "stream": true
    }
   ]
  },
- "vo.town.sv02": {
+ "vo.town.iq02": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv02",
+    "name": "rpg:vo/town/iq02",
     "stream": true
    }
   ]
  },
- "vo.town.sv03": {
+ "vo.town.iq03": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv03",
+    "name": "rpg:vo/town/iq03",
     "stream": true
    }
   ]
  },
- "vo.town.sv04": {
+ "vo.town.iq04": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv04",
+    "name": "rpg:vo/town/iq04",
     "stream": true
    }
   ]
  },
- "vo.town.sv05": {
+ "vo.town.iq05": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv05",
+    "name": "rpg:vo/town/iq05",
     "stream": true
    }
   ]
  },
- "vo.town.sv06": {
+ "vo.town.iq06": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/sv06",
+    "name": "rpg:vo/town/iq06",
     "stream": true
    }
   ]
  },
- "vo.town.th01": {
+ "vo.town.iq07": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th01",
+    "name": "rpg:vo/town/iq07",
     "stream": true
    }
   ]
  },
- "vo.town.th02": {
+ "vo.town.iq08": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th02",
+    "name": "rpg:vo/town/iq08",
     "stream": true
    }
   ]
  },
- "vo.town.th03": {
+ "vo.town.ew01": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th03",
+    "name": "rpg:vo/town/ew01",
     "stream": true
    }
   ]
  },
- "vo.town.th04": {
+ "vo.town.ew02": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th04",
+    "name": "rpg:vo/town/ew02",
     "stream": true
    }
   ]
  },
- "vo.town.th05": {
+ "vo.town.ew03": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th05",
+    "name": "rpg:vo/town/ew03",
     "stream": true
    }
   ]
  },
- "vo.town.th06": {
+ "vo.town.ew04": {
   "category": "voice",
   "sounds": [
    {
-    "name": "rpg:vo/town/th06",
+    "name": "rpg:vo/town/ew04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew05": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew05",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew06": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew06",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew07": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew07",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew08": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew08",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew09": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew09",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew10": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew10",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew11": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew11",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew12": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew12",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew13": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew13",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ew14": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ew14",
     "stream": true
    }
   ]
@@ -4165,6 +3715,195 @@
    }
   ]
  },
+ "vo.town.rb01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rb01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rb02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rb02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rb03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rb03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rb04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rb04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rh01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rh01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rh02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rh02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rh03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rh03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rh04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rh04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rw01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rw01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rw02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rw02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rw03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rw03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.rw04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/rw04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th05": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th05",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.th06": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/th06",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.bd01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/bd01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.bd02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/bd02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.bd03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/bd03",
+    "stream": true
+   }
+  ]
+ },
  "vo.town.wt01": {
   "category": "voice",
   "sounds": [
@@ -4201,39 +3940,300 @@
    }
   ]
  },
- "watchling.death": {
-  "subtitle": "subtitles.rpg.watchling.death",
+ "vo.town.ch01": {
+  "category": "voice",
   "sounds": [
    {
-    "type": "event",
-    "name": "minecraft:entity.enderman.death"
+    "name": "rpg:vo/town/ch01",
+    "stream": true
    }
   ]
  },
- "watchling.hurt": {
-  "subtitle": "subtitles.rpg.watchling.hurt",
+ "vo.town.ch02": {
+  "category": "voice",
   "sounds": [
    {
-    "type": "event",
-    "name": "minecraft:entity.enderman.hurt"
+    "name": "rpg:vo/town/ch02",
+    "stream": true
    }
   ]
  },
- "watchling.swing": {
-  "subtitle": "subtitles.rpg.watchling.swing",
+ "vo.town.ch03": {
+  "category": "voice",
   "sounds": [
    {
-    "type": "event",
-    "name": "minecraft:entity.enderman.scream"
+    "name": "rpg:vo/town/ch03",
+    "stream": true
    }
   ]
  },
- "watchling.tp": {
-  "subtitle": "subtitles.rpg.watchling.tp",
+ "vo.town.ch04": {
+  "category": "voice",
   "sounds": [
    {
-    "type": "event",
-    "name": "minecraft:entity.enderman.teleport"
+    "name": "rpg:vo/town/ch04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv05": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv05",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.sv06": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/sv06",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ho01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ho01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ho02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ho02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ho03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ho03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ho04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ho04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex01": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex01",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex02": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex02",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex03": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex03",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex04": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex04",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex05": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex05",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex06": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex06",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex07": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex07",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex08": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex08",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex09": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex09",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex10": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex10",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex11": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex11",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex12": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex12",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex13": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex13",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex14": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex14",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex15": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex15",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex16": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex16",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex17": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex17",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex18": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex18",
+    "stream": true
+   }
+  ]
+ },
+ "vo.town.ex19": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "rpg:vo/town/ex19",
+    "stream": true
    }
   ]
  }

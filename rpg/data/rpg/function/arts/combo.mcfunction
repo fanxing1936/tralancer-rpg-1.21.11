@@ -15,3 +15,6 @@ scoreboard players operation #d rpg_art -= @s rpg_art_lk
 function rpg:arts/seq
 scoreboard players operation @s rpg_art_lk = #k rpg_art
 execute if score @s rpg_art_sq matches 5.. run function rpg:arts/seq/done
+# 连击用标题打在屏幕中间（用户 2026-12-02「连击直接用标题展现出来，增加打击感」）
+execute if score #hi rpg_art matches 1.. run return run function rpg:arts/ctitle/hi
+execute if score @s rpg_art_cnt matches 2.. run function rpg:arts/ctitle/n

@@ -82,6 +82,18 @@ CL = {c[0]: c for c in CLASSES}
 ROLES = ["突进", "连斩", "控制", "范围", "远程"]
 RANGED = (6, 7)
 
+# HUD 图标（Codex 按 arts_ref/ART-BRIEF.md 组 2、组 3 画；add_arts_icons 生成字体）：独立字体，不占 default 的码位
+HUD_FONT = "rpg:arts_hud"
+HUD_NAMES = (["class_" + c[1] for c in CLASSES] +
+             ["slot_%d_%s" % (n, s) for n in range(1, 6) for s in ("ready", "cd", "lock")] +
+             ["combo_high", "swap"])
+HUD = {n: chr(0xE200 + i) for i, n in enumerate(HUD_NAMES)}
+
+
+def hud_glyph(name, color="#FFFFFF"):
+    """一个 HUD 图标的文字组件（位图字形会乘上文字颜色：白色 = 原色，灰色 = 压暗）"""
+    return {"text": HUD[name], "font": HUD_FONT, "color": color, "bold": False, "italic": False}
+
 COOLDOWN = 100        # 每招 5 秒
 SWAP_CD = 100         # 切手技 5 秒
 HI_CD = 160           # 高阶连招 8 秒内置冷却

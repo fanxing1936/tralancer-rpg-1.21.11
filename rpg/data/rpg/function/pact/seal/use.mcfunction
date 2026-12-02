@@ -1,4 +1,5 @@
 advancement revoke @s only rpg:pact/seal
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 execute if entity @s[scores={rpg_pact_t=1..}] run return 0
 scoreboard players set @s rpg_pact_t 8
 execute unless entity @s[tag=rpg.pact] run return run function rpg:pact/say/seal_nopact

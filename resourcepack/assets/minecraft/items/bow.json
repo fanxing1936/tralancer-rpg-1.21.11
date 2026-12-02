@@ -1,150 +1,559 @@
 {
   "model": {
-    "type": "minecraft:range_dispatch",
-    "property": "minecraft:custom_model_data",
-    "index": 0,
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "cases": [
+            {
+              "when": "arts_c1k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k1"
+              }
+            },
+            {
+              "when": "arts_c1k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k2"
+              }
+            },
+            {
+              "when": "arts_c1k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k3"
+              }
+            },
+            {
+              "when": "arts_c1k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k4"
+              }
+            },
+            {
+              "when": "arts_c1k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k5"
+              }
+            },
+            {
+              "when": "arts_c2k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k1"
+              }
+            },
+            {
+              "when": "arts_c2k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k2"
+              }
+            },
+            {
+              "when": "arts_c2k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k3"
+              }
+            },
+            {
+              "when": "arts_c2k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k4"
+              }
+            },
+            {
+              "when": "arts_c2k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k5"
+              }
+            },
+            {
+              "when": "arts_c3k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k1"
+              }
+            },
+            {
+              "when": "arts_c3k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k2"
+              }
+            },
+            {
+              "when": "arts_c3k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k3"
+              }
+            },
+            {
+              "when": "arts_c3k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k4"
+              }
+            },
+            {
+              "when": "arts_c3k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k5"
+              }
+            },
+            {
+              "when": "arts_c4k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k1"
+              }
+            },
+            {
+              "when": "arts_c4k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k2"
+              }
+            },
+            {
+              "when": "arts_c4k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k3"
+              }
+            },
+            {
+              "when": "arts_c4k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k4"
+              }
+            },
+            {
+              "when": "arts_c4k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k5"
+              }
+            },
+            {
+              "when": "arts_c5k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k1"
+              }
+            },
+            {
+              "when": "arts_c5k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k2"
+              }
+            },
+            {
+              "when": "arts_c5k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k3"
+              }
+            },
+            {
+              "when": "arts_c5k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k4"
+              }
+            },
+            {
+              "when": "arts_c5k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k5"
+              }
+            },
+            {
+              "when": "arts_c6k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k1"
+              }
+            },
+            {
+              "when": "arts_c6k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k2"
+              }
+            },
+            {
+              "when": "arts_c6k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k3"
+              }
+            },
+            {
+              "when": "arts_c6k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k4"
+              }
+            },
+            {
+              "when": "arts_c6k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k5"
+              }
+            },
+            {
+              "when": "arts_c7k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k1"
+              }
+            },
+            {
+              "when": "arts_c7k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k2"
+              }
+            },
+            {
+              "when": "arts_c7k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k3"
+              }
+            },
+            {
+              "when": "arts_c7k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k4"
+              }
+            },
+            {
+              "when": "arts_c7k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:range_dispatch",
+            "property": "minecraft:custom_model_data",
+            "index": 0,
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/bow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:use_duration",
+                "scale": 0.05,
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "minecraft:item/bow_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.65,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "minecraft:item/bow_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 0.9,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "minecraft:item/bow_pulling_2"
+                    }
+                  }
+                ]
+              }
+            },
+            "entries": [
+              {
+                "threshold": 1110001,
+                "model": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:using_item",
+                  "on_false": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/bubble_bow"
+                  },
+                  "on_true": {
+                    "type": "minecraft:range_dispatch",
+                    "property": "minecraft:use_duration",
+                    "scale": 0.05,
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/bubble_bow_pulling_0"
+                    },
+                    "entries": [
+                      {
+                        "threshold": 0.65,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/bubble_bow_pulling_1"
+                        }
+                      },
+                      {
+                        "threshold": 0.9,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/bubble_bow_pulling_2"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "threshold": 1110002,
+                "model": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:using_item",
+                  "on_false": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/burst_gale_bow"
+                  },
+                  "on_true": {
+                    "type": "minecraft:range_dispatch",
+                    "property": "minecraft:use_duration",
+                    "scale": 0.05,
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/burst_gale_bow_pulling_0"
+                    },
+                    "entries": [
+                      {
+                        "threshold": 0.65,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/burst_gale_bow_pulling_1"
+                        }
+                      },
+                      {
+                        "threshold": 0.9,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/burst_gale_bow_pulling_2"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "threshold": 1110003,
+                "model": {
+                  "type": "minecraft:condition",
+                  "property": "minecraft:using_item",
+                  "on_false": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/mammon_bow"
+                  },
+                  "on_true": {
+                    "type": "minecraft:range_dispatch",
+                    "property": "minecraft:use_duration",
+                    "scale": 0.05,
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/mammon_bow_pulling_0"
+                    },
+                    "entries": [
+                      {
+                        "threshold": 0.65,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/mammon_bow_pulling_1"
+                        }
+                      },
+                      {
+                        "threshold": 0.9,
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "rpg:item/mammon_bow_pulling_2"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
     "fallback": {
-      "type": "minecraft:condition",
-      "property": "minecraft:using_item",
-      "on_false": {
-        "type": "minecraft:model",
-        "model": "minecraft:item/bow"
-      },
-      "on_true": {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:use_duration",
-        "scale": 0.05,
-        "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "fallback": {
+        "type": "minecraft:condition",
+        "property": "minecraft:using_item",
+        "on_false": {
           "type": "minecraft:model",
-          "model": "minecraft:item/bow_pulling_0"
+          "model": "minecraft:item/bow"
         },
-        "entries": [
-          {
-            "threshold": 0.65,
-            "model": {
-              "type": "minecraft:model",
-              "model": "minecraft:item/bow_pulling_1"
-            }
-          },
-          {
-            "threshold": 0.9,
-            "model": {
-              "type": "minecraft:model",
-              "model": "minecraft:item/bow_pulling_2"
-            }
-          }
-        ]
-      }
-    },
-    "entries": [
-      {
-        "threshold": 1110001,
-        "model": {
-          "type": "minecraft:condition",
-          "property": "minecraft:using_item",
-          "on_false": {
+        "on_true": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:use_duration",
+          "scale": 0.05,
+          "fallback": {
             "type": "minecraft:model",
-            "model": "rpg:item/bubble_bow"
+            "model": "minecraft:item/bow_pulling_0"
           },
-          "on_true": {
-            "type": "minecraft:range_dispatch",
-            "property": "minecraft:use_duration",
-            "scale": 0.05,
-            "fallback": {
-              "type": "minecraft:model",
-              "model": "rpg:item/bubble_bow_pulling_0"
-            },
-            "entries": [
-              {
-                "threshold": 0.65,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/bubble_bow_pulling_1"
-                }
-              },
-              {
-                "threshold": 0.9,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/bubble_bow_pulling_2"
-                }
+          "entries": [
+            {
+              "threshold": 0.65,
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/bow_pulling_1"
               }
-            ]
-          }
+            },
+            {
+              "threshold": 0.9,
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/bow_pulling_2"
+              }
+            }
+          ]
         }
       },
-      {
-        "threshold": 1110002,
-        "model": {
-          "type": "minecraft:condition",
-          "property": "minecraft:using_item",
-          "on_false": {
-            "type": "minecraft:model",
-            "model": "rpg:item/burst_gale_bow"
-          },
-          "on_true": {
-            "type": "minecraft:range_dispatch",
-            "property": "minecraft:use_duration",
-            "scale": 0.05,
-            "fallback": {
+      "entries": [
+        {
+          "threshold": 1110001,
+          "model": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
               "type": "minecraft:model",
-              "model": "rpg:item/burst_gale_bow_pulling_0"
+              "model": "rpg:item/bubble_bow"
             },
-            "entries": [
-              {
-                "threshold": 0.65,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/burst_gale_bow_pulling_1"
-                }
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:use_duration",
+              "scale": 0.05,
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "rpg:item/bubble_bow_pulling_0"
               },
-              {
-                "threshold": 0.9,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/burst_gale_bow_pulling_2"
+              "entries": [
+                {
+                  "threshold": 0.65,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/bubble_bow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 0.9,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/bubble_bow_pulling_2"
+                  }
                 }
-              }
-            ]
+              ]
+            }
+          }
+        },
+        {
+          "threshold": 1110002,
+          "model": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "rpg:item/burst_gale_bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:use_duration",
+              "scale": 0.05,
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "rpg:item/burst_gale_bow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.65,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/burst_gale_bow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 0.9,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/burst_gale_bow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "threshold": 1110003,
+          "model": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "rpg:item/mammon_bow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:use_duration",
+              "scale": 0.05,
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "rpg:item/mammon_bow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.65,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/mammon_bow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 0.9,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/mammon_bow_pulling_2"
+                  }
+                }
+              ]
+            }
           }
         }
-      },
-      {
-        "threshold": 1110003,
-        "model": {
-          "type": "minecraft:condition",
-          "property": "minecraft:using_item",
-          "on_false": {
-            "type": "minecraft:model",
-            "model": "rpg:item/mammon_bow"
-          },
-          "on_true": {
-            "type": "minecraft:range_dispatch",
-            "property": "minecraft:use_duration",
-            "scale": 0.05,
-            "fallback": {
-              "type": "minecraft:model",
-              "model": "rpg:item/mammon_bow_pulling_0"
-            },
-            "entries": [
-              {
-                "threshold": 0.65,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/mammon_bow_pulling_1"
-                }
-              },
-              {
-                "threshold": 0.9,
-                "model": {
-                  "type": "minecraft:model",
-                  "model": "rpg:item/mammon_bow_pulling_2"
-                }
-              }
-            ]
-          }
-        }
-      }
-    ]
+      ]
+    }
   }
 }

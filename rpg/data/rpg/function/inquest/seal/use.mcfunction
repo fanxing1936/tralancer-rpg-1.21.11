@@ -1,4 +1,5 @@
 advancement revoke @s only rpg:inquest/seal_use
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 function rpg:inquest/seal/reindex
 scoreboard players set @s rpg_rel_gap 3
 scoreboard players add @s rpg_rel_hold 1

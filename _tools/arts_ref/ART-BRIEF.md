@@ -71,6 +71,16 @@
 - 中间 10×10 的深底不要放任何花纹，数字由我们叠上去。
 - 我们会用脚本把 Unifont 的 1～5 叠进槽框，得到 `slot_<n>_ready` / `slot_<n>_cd` 十个字形。你只交两张空框。
 
+## 组 4：技能格物品栏图标（`raw/skills.png`，输出 `icons/c<类>k<招>.png`，共 35 张）
+
+用户 2026-12-02：格斗模式里快捷栏 1–5 格在**物品栏里显示技能图标**，拿在手里仍是武器本身。现在是占位图（武技特效帧缩成 16 格 + 深色底框，按武器类别着色）。请交正式图：
+
+- 规格：16×16，自带颜色（我们不再着色），透明底。七类 × 五招，文件名 `c<类编号>k<招编号>.png`。类编号 1 长剑、2 短刀、3 战斧、4 重锤、5 长枪、6 长弓、7 劲弩。招名和说明见 `arts_core.py` 的 `CLASSES`，图鉴「武技 · 格斗模式」一节也有整表。
+- 同一招号在七类里是同一个**定位**，画面要能看出来：1 突进（向前的冲势）、2 连斩（多道刃痕）、3 控制（锁、钉、缠）、4 范围（一圈冲击）、5 远程（飞出去的东西）。
+- 底框：35 张共用同一个外形。深底 `#16141A`，外圈 1 格暗金 `#6E5C32`，和组 3 的槽框同一家族。框里的图案按武器类别取色，主色和组 2 的类别图标保持一致。
+- 冷却时我们会关掉附魔光泽，所以图本身不要画「发光」效果。
+- 直接输出到 `_tools/arts_ref/icons/`，`add_arts_icons.py` 会自动换掉占位图，缺哪张就那张继续用占位。
+
 ## 我们这边怎么用（供参考，你不用做）
 
 - **HUD 字形：** 16×16 原图放进位图字体，`height 8`、`ascent 7`，与锻造源图标（`rpg:forge_src`）、世界词缀图标同一规格。这样正好是 2 texel / GUI 单位，与 Actionbar 下层的原版字形同一像素密度。
@@ -85,6 +95,7 @@
 _tools/arts_ref/raw/daggers.png            第一步造型（组 1）
 _tools/arts_ref/raw/classes.png            第一步造型（组 2）
 _tools/arts_ref/raw/slots.png              第一步造型（组 3）
+_tools/arts_ref/raw/skills.png             第一步造型（组 4）
 _tools/arts_ref/raw/REPORT.md              提示词
 _tools/arts_ref/art/draw.py                逐像素重画脚本
 _tools/arts_ref/art/hud/class_sword.png    16×16
@@ -98,12 +109,13 @@ _tools/arts_ref/art/hud/slot_ready.png     16×16
 _tools/arts_ref/art/hud/slot_cd.png        16×16
 _tools/arts_ref/art/hud/combo_high.png     16×16
 _tools/arts_ref/art/hud/swap.png           16×16
+_tools/arts_ref/icons/c1k1.png … c7k5.png  16×16，35 张（组 4）
 _tools/arts_ref/art/preview.png            预览
 _tools/arts_ref/art/validation.json        自检数据
 _tools/arts_ref/art/REPORT.md              说明
 ```
 
-- **`art/preview.png`：** 三组各占一行，6 倍最近邻放大，图标之间留 2 个图标宽的透明空隙。
+- **`art/preview.png`：** 每组各占一行（组 4 排成 7 行 × 5 列），6 倍最近邻放大，图标之间留 2 个图标宽的透明空隙。
   - 第一行三把短刀的左边，并排放 `ref/ref_blades.png` 里对应的三把原版剑。
   - 第二、三行另出一份 1 倍原大、垫深灰底 `#3A3A40` 的版本，看在 Actionbar 上的实际观感。
 - **`art/validation.json`：** 每张的尺寸、色数、Alpha 取值、包围盒、SHA-256。另外写一项 `slot_ready` 与 `slot_cd` 的 Alpha 通道是否逐格相同。
@@ -111,5 +123,6 @@ _tools/arts_ref/art/REPORT.md              说明
   1. 三把短刀是否同剪影，能否和同档原版剑配成一对；
   2. 七个类别图标在原大下是否分得清；
   3. 两张槽框的外形是否一致；
-  4. 是否比参考图更平。
+  4. 组 4 同一招号的五个定位在七类里是否一眼认得出，35 张底框外形是否一致；
+  5. 是否比参考图更平。
 - **`art/REPORT.md`：** 写每组用了几档明暗、色数、做过哪些自检，以及没做到的地方。做完一组在 `art/DONE.txt` 写一行。

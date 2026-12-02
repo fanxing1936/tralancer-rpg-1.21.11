@@ -1,5 +1,6 @@
 # 正在拉弓。`using_item` 在按住期间每刻都响，所以这里就是逐刻的蓄力。
 advancement revoke @s only rpg:item/mammon
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 
 # 这是新的一次拉弓吗？rpg_mam_dw 只活 2 刻，所以「上一刻还在拉」等价于它 >=1。
 # 是新的一次就先清零 —— 蓄力**不跨箭累积**。

@@ -12,6 +12,7 @@
 # 松手怎么判？trigger 每刻把 hold 顶回 3，每刻函数里递减它 ——
 # 一旦停手，hold 会在 3 刻内归零，蓄力随之清空。
 advancement revoke @s only rpg:item/leviathan
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 scoreboard players set @s rpg_levi_hold 3
 scoreboard players add @s rpg_levi_charge 1
 

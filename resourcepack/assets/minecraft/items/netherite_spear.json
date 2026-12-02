@@ -1,131 +1,520 @@
 {
   "model": {
-    "type": "minecraft:range_dispatch",
-    "property": "minecraft:custom_model_data",
-    "fallback": {
-      "type": "minecraft:select",
-      "cases": [
-        {
-          "model": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/netherite_spear"
-          },
-          "when": [
-            "gui",
-            "ground",
-            "fixed",
-            "on_shelf"
-          ]
-        }
-      ],
-      "fallback": {
-        "type": "minecraft:model",
-        "model": "minecraft:item/netherite_spear_in_hand"
-      },
-      "property": "minecraft:display_context"
-    },
-    "entries": [
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
       {
-        "threshold": 1110003,
+        "when": "gui",
         "model": {
           "type": "minecraft:select",
-          "property": "minecraft:display_context",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
           "cases": [
             {
-              "when": [
-                "gui",
-                "ground",
-                "fixed",
-                "on_shelf"
-              ],
+              "when": "arts_c1k1",
               "model": {
                 "type": "minecraft:model",
-                "model": "rpg:item/king_sword"
+                "model": "rpg:item/arts_icon/c1k1"
+              }
+            },
+            {
+              "when": "arts_c1k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k2"
+              }
+            },
+            {
+              "when": "arts_c1k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k3"
+              }
+            },
+            {
+              "when": "arts_c1k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k4"
+              }
+            },
+            {
+              "when": "arts_c1k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k5"
+              }
+            },
+            {
+              "when": "arts_c2k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k1"
+              }
+            },
+            {
+              "when": "arts_c2k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k2"
+              }
+            },
+            {
+              "when": "arts_c2k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k3"
+              }
+            },
+            {
+              "when": "arts_c2k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k4"
+              }
+            },
+            {
+              "when": "arts_c2k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k5"
+              }
+            },
+            {
+              "when": "arts_c3k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k1"
+              }
+            },
+            {
+              "when": "arts_c3k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k2"
+              }
+            },
+            {
+              "when": "arts_c3k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k3"
+              }
+            },
+            {
+              "when": "arts_c3k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k4"
+              }
+            },
+            {
+              "when": "arts_c3k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k5"
+              }
+            },
+            {
+              "when": "arts_c4k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k1"
+              }
+            },
+            {
+              "when": "arts_c4k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k2"
+              }
+            },
+            {
+              "when": "arts_c4k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k3"
+              }
+            },
+            {
+              "when": "arts_c4k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k4"
+              }
+            },
+            {
+              "when": "arts_c4k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k5"
+              }
+            },
+            {
+              "when": "arts_c5k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k1"
+              }
+            },
+            {
+              "when": "arts_c5k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k2"
+              }
+            },
+            {
+              "when": "arts_c5k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k3"
+              }
+            },
+            {
+              "when": "arts_c5k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k4"
+              }
+            },
+            {
+              "when": "arts_c5k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k5"
+              }
+            },
+            {
+              "when": "arts_c6k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k1"
+              }
+            },
+            {
+              "when": "arts_c6k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k2"
+              }
+            },
+            {
+              "when": "arts_c6k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k3"
+              }
+            },
+            {
+              "when": "arts_c6k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k4"
+              }
+            },
+            {
+              "when": "arts_c6k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k5"
+              }
+            },
+            {
+              "when": "arts_c7k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k1"
+              }
+            },
+            {
+              "when": "arts_c7k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k2"
+              }
+            },
+            {
+              "when": "arts_c7k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k3"
+              }
+            },
+            {
+              "when": "arts_c7k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k4"
+              }
+            },
+            {
+              "when": "arts_c7k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k5"
               }
             }
           ],
           "fallback": {
-            "type": "minecraft:model",
-            "model": "rpg:item/king_sword_in_hand"
-          }
-        }
-      },
-      {
-        "threshold": 1110004,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:display_context",
-          "cases": [
-            {
-              "when": [
-                "gui",
-                "ground",
-                "fixed",
-                "on_shelf"
+            "type": "minecraft:range_dispatch",
+            "property": "minecraft:custom_model_data",
+            "fallback": {
+              "type": "minecraft:select",
+              "cases": [
+                {
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/netherite_spear"
+                  },
+                  "when": [
+                    "gui",
+                    "ground",
+                    "fixed",
+                    "on_shelf"
+                  ]
+                }
               ],
-              "model": {
+              "fallback": {
                 "type": "minecraft:model",
-                "model": "rpg:item/long_stick"
+                "model": "minecraft:item/netherite_spear_in_hand"
+              },
+              "property": "minecraft:display_context"
+            },
+            "entries": [
+              {
+                "threshold": 1110003,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:display_context",
+                  "cases": [
+                    {
+                      "when": [
+                        "gui",
+                        "ground",
+                        "fixed",
+                        "on_shelf"
+                      ],
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/king_sword"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/king_sword_in_hand"
+                  }
+                }
+              },
+              {
+                "threshold": 1110004,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:display_context",
+                  "cases": [
+                    {
+                      "when": [
+                        "gui",
+                        "ground",
+                        "fixed",
+                        "on_shelf"
+                      ],
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/long_stick"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/long_stick_in_hand"
+                  }
+                }
+              },
+              {
+                "threshold": 1110014,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:display_context",
+                  "cases": [
+                    {
+                      "when": [
+                        "gui",
+                        "ground",
+                        "fixed",
+                        "on_shelf"
+                      ],
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/lucifer"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/lucifer_in_hand"
+                  }
+                }
+              },
+              {
+                "threshold": 1110040,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:display_context",
+                  "cases": [
+                    {
+                      "when": [
+                        "gui",
+                        "ground",
+                        "fixed",
+                        "on_shelf"
+                      ],
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/michael_spine"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "rpg:item/michael_spine_in_hand"
+                  }
+                }
               }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "rpg:item/long_stick_in_hand"
-          }
-        }
-      },
-      {
-        "threshold": 1110014,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:display_context",
-          "cases": [
-            {
-              "when": [
-                "gui",
-                "ground",
-                "fixed",
-                "on_shelf"
-              ],
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/lucifer"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "rpg:item/lucifer_in_hand"
-          }
-        }
-      },
-      {
-        "threshold": 1110040,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:display_context",
-          "cases": [
-            {
-              "when": [
-                "gui",
-                "ground",
-                "fixed",
-                "on_shelf"
-              ],
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/michael_spine"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "rpg:item/michael_spine_in_hand"
+            ]
           }
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:custom_model_data",
+      "fallback": {
+        "type": "minecraft:select",
+        "cases": [
+          {
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_spear"
+            },
+            "when": [
+              "gui",
+              "ground",
+              "fixed",
+              "on_shelf"
+            ]
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/netherite_spear_in_hand"
+        },
+        "property": "minecraft:display_context"
+      },
+      "entries": [
+        {
+          "threshold": 1110003,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:display_context",
+            "cases": [
+              {
+                "when": [
+                  "gui",
+                  "ground",
+                  "fixed",
+                  "on_shelf"
+                ],
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/king_sword"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "rpg:item/king_sword_in_hand"
+            }
+          }
+        },
+        {
+          "threshold": 1110004,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:display_context",
+            "cases": [
+              {
+                "when": [
+                  "gui",
+                  "ground",
+                  "fixed",
+                  "on_shelf"
+                ],
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/long_stick"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "rpg:item/long_stick_in_hand"
+            }
+          }
+        },
+        {
+          "threshold": 1110014,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:display_context",
+            "cases": [
+              {
+                "when": [
+                  "gui",
+                  "ground",
+                  "fixed",
+                  "on_shelf"
+                ],
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/lucifer"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "rpg:item/lucifer_in_hand"
+            }
+          }
+        },
+        {
+          "threshold": 1110040,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:display_context",
+            "cases": [
+              {
+                "when": [
+                  "gui",
+                  "ground",
+                  "fixed",
+                  "on_shelf"
+                ],
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/michael_spine"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "rpg:item/michael_spine_in_hand"
+            }
+          }
+        }
+      ]
+    }
   },
   "swap_animation_scale": 1.95
 }

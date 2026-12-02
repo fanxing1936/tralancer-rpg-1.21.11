@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_art:{}}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "rpg:arts/use"
+  }
+}

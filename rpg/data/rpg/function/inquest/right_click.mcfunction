@@ -1,4 +1,5 @@
 advancement revoke @s only rpg:inquest/right_click
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 scoreboard players add @s rpg_ex_usecd 0
 execute if score @s rpg_ex_usecd matches 1.. run return 0
 scoreboard players set @s rpg_ex_usecd 8

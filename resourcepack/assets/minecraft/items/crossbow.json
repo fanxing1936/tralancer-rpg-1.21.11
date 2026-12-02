@@ -1,336 +1,931 @@
 {
   "model": {
-    "type": "minecraft:range_dispatch",
-    "property": "minecraft:custom_model_data",
-    "index": 0,
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "cases": [
+            {
+              "when": "arts_c1k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k1"
+              }
+            },
+            {
+              "when": "arts_c1k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k2"
+              }
+            },
+            {
+              "when": "arts_c1k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k3"
+              }
+            },
+            {
+              "when": "arts_c1k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k4"
+              }
+            },
+            {
+              "when": "arts_c1k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c1k5"
+              }
+            },
+            {
+              "when": "arts_c2k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k1"
+              }
+            },
+            {
+              "when": "arts_c2k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k2"
+              }
+            },
+            {
+              "when": "arts_c2k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k3"
+              }
+            },
+            {
+              "when": "arts_c2k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k4"
+              }
+            },
+            {
+              "when": "arts_c2k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c2k5"
+              }
+            },
+            {
+              "when": "arts_c3k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k1"
+              }
+            },
+            {
+              "when": "arts_c3k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k2"
+              }
+            },
+            {
+              "when": "arts_c3k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k3"
+              }
+            },
+            {
+              "when": "arts_c3k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k4"
+              }
+            },
+            {
+              "when": "arts_c3k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c3k5"
+              }
+            },
+            {
+              "when": "arts_c4k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k1"
+              }
+            },
+            {
+              "when": "arts_c4k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k2"
+              }
+            },
+            {
+              "when": "arts_c4k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k3"
+              }
+            },
+            {
+              "when": "arts_c4k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k4"
+              }
+            },
+            {
+              "when": "arts_c4k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c4k5"
+              }
+            },
+            {
+              "when": "arts_c5k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k1"
+              }
+            },
+            {
+              "when": "arts_c5k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k2"
+              }
+            },
+            {
+              "when": "arts_c5k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k3"
+              }
+            },
+            {
+              "when": "arts_c5k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k4"
+              }
+            },
+            {
+              "when": "arts_c5k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c5k5"
+              }
+            },
+            {
+              "when": "arts_c6k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k1"
+              }
+            },
+            {
+              "when": "arts_c6k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k2"
+              }
+            },
+            {
+              "when": "arts_c6k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k3"
+              }
+            },
+            {
+              "when": "arts_c6k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k4"
+              }
+            },
+            {
+              "when": "arts_c6k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c6k5"
+              }
+            },
+            {
+              "when": "arts_c7k1",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k1"
+              }
+            },
+            {
+              "when": "arts_c7k2",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k2"
+              }
+            },
+            {
+              "when": "arts_c7k3",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k3"
+              }
+            },
+            {
+              "when": "arts_c7k4",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k4"
+              }
+            },
+            {
+              "when": "arts_c7k5",
+              "model": {
+                "type": "minecraft:model",
+                "model": "rpg:item/arts_icon/c7k5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:range_dispatch",
+            "property": "minecraft:custom_model_data",
+            "index": 0,
+            "fallback": {
+              "type": "minecraft:select",
+              "property": "minecraft:charge_type",
+              "cases": [
+                {
+                  "when": "arrow",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crossbow_arrow"
+                  }
+                },
+                {
+                  "when": "rocket",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crossbow_firework"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:condition",
+                "property": "minecraft:using_item",
+                "on_false": {
+                  "type": "minecraft:model",
+                  "model": "minecraft:item/crossbow"
+                },
+                "on_true": {
+                  "type": "minecraft:range_dispatch",
+                  "property": "minecraft:crossbow/pull",
+                  "fallback": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crossbow_pulling_0"
+                  },
+                  "entries": [
+                    {
+                      "threshold": 0.58,
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "minecraft:item/crossbow_pulling_1"
+                      }
+                    },
+                    {
+                      "threshold": 1.0,
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "minecraft:item/crossbow_pulling_2"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "entries": [
+              {
+                "threshold": 1110001,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:charge_type",
+                  "cases": [
+                    {
+                      "when": "arrow",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/crossbow_arrow"
+                      }
+                    },
+                    {
+                      "when": "rocket",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/crossbow_firework"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/crossbow_standby"
+                    },
+                    "on_true": {
+                      "type": "minecraft:range_dispatch",
+                      "property": "minecraft:crossbow/pull",
+                      "fallback": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/crossbow_pulling_0"
+                      },
+                      "entries": [
+                        {
+                          "threshold": 0.58,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/crossbow_pulling_1"
+                          }
+                        },
+                        {
+                          "threshold": 1.0,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/crossbow_pulling_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "threshold": 1110002,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:charge_type",
+                  "cases": [
+                    {
+                      "when": "arrow",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/soul_hunter/crossbow_arrow"
+                      }
+                    },
+                    {
+                      "when": "rocket",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/soul_hunter/crossbow_firework"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/soul_hunter/crossbow_standby"
+                    },
+                    "on_true": {
+                      "type": "minecraft:range_dispatch",
+                      "property": "minecraft:crossbow/pull",
+                      "fallback": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/soul_hunter/crossbow_pulling_0"
+                      },
+                      "entries": [
+                        {
+                          "threshold": 0.58,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/soul_hunter/crossbow_pulling_1"
+                          }
+                        },
+                        {
+                          "threshold": 1.0,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/soul_hunter/crossbow_pulling_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "threshold": 1110003,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:charge_type",
+                  "cases": [
+                    {
+                      "when": "arrow",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/azure_seeker_arrow"
+                      }
+                    },
+                    {
+                      "when": "rocket",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/azure_seeker_firework"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/azure_seeker"
+                    },
+                    "on_true": {
+                      "type": "minecraft:range_dispatch",
+                      "property": "minecraft:crossbow/pull",
+                      "fallback": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/azure_seeker_pulling_0"
+                      },
+                      "entries": [
+                        {
+                          "threshold": 0.58,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/azure_seeker_pulling_1"
+                          }
+                        },
+                        {
+                          "threshold": 1.0,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/azure_seeker_pulling_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "threshold": 1110004,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:charge_type",
+                  "cases": [
+                    {
+                      "when": "arrow",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/baby_crossbow_arrow"
+                      }
+                    },
+                    {
+                      "when": "rocket",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/baby_crossbow_firework"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/baby_crossbow"
+                    },
+                    "on_true": {
+                      "type": "minecraft:range_dispatch",
+                      "property": "minecraft:crossbow/pull",
+                      "fallback": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/baby_crossbow_pulling_0"
+                      },
+                      "entries": [
+                        {
+                          "threshold": 0.58,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/baby_crossbow_pulling_1"
+                          }
+                        },
+                        {
+                          "threshold": 1.0,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/baby_crossbow_pulling_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "threshold": 1110043,
+                "model": {
+                  "type": "minecraft:select",
+                  "property": "minecraft:charge_type",
+                  "cases": [
+                    {
+                      "when": "arrow",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/harp_crossbow_arrow"
+                      }
+                    },
+                    {
+                      "when": "rocket",
+                      "model": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/harp_crossbow_arrow"
+                      }
+                    }
+                  ],
+                  "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_false": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/harp_crossbow_standby"
+                    },
+                    "on_true": {
+                      "type": "minecraft:range_dispatch",
+                      "property": "minecraft:crossbow/pull",
+                      "fallback": {
+                        "type": "minecraft:model",
+                        "model": "rpg:item/harp_crossbow_pulling_0"
+                      },
+                      "entries": [
+                        {
+                          "threshold": 0.58,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/harp_crossbow_pulling_1"
+                          }
+                        },
+                        {
+                          "threshold": 1.0,
+                          "model": {
+                            "type": "minecraft:model",
+                            "model": "rpg:item/harp_crossbow_pulling_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
     "fallback": {
-      "type": "minecraft:select",
-      "property": "minecraft:charge_type",
-      "cases": [
-        {
-          "when": "arrow",
-          "model": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/crossbow_arrow"
-          }
-        },
-        {
-          "when": "rocket",
-          "model": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/crossbow_firework"
-          }
-        }
-      ],
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
       "fallback": {
-        "type": "minecraft:condition",
-        "property": "minecraft:using_item",
-        "on_false": {
-          "type": "minecraft:model",
-          "model": "minecraft:item/crossbow"
-        },
-        "on_true": {
-          "type": "minecraft:range_dispatch",
-          "property": "minecraft:crossbow/pull",
-          "fallback": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/crossbow_pulling_0"
+        "type": "minecraft:select",
+        "property": "minecraft:charge_type",
+        "cases": [
+          {
+            "when": "arrow",
+            "model": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_arrow"
+            }
           },
-          "entries": [
-            {
-              "threshold": 0.58,
-              "model": {
-                "type": "minecraft:model",
-                "model": "minecraft:item/crossbow_pulling_1"
-              }
-            },
-            {
-              "threshold": 1.0,
-              "model": {
-                "type": "minecraft:model",
-                "model": "minecraft:item/crossbow_pulling_2"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "entries": [
-      {
-        "threshold": 1110001,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:charge_type",
-          "cases": [
-            {
-              "when": "arrow",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/crossbow_arrow"
-              }
-            },
-            {
-              "when": "rocket",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/crossbow_firework"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:condition",
-            "property": "minecraft:using_item",
-            "on_false": {
+          {
+            "when": "rocket",
+            "model": {
               "type": "minecraft:model",
-              "model": "rpg:item/crossbow_standby"
-            },
-            "on_true": {
-              "type": "minecraft:range_dispatch",
-              "property": "minecraft:crossbow/pull",
-              "fallback": {
-                "type": "minecraft:model",
-                "model": "rpg:item/crossbow_pulling_0"
-              },
-              "entries": [
-                {
-                  "threshold": 0.58,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/crossbow_pulling_1"
-                  }
-                },
-                {
-                  "threshold": 1.0,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/crossbow_pulling_2"
-                  }
-                }
-              ]
+              "model": "minecraft:item/crossbow_firework"
             }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:condition",
+          "property": "minecraft:using_item",
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/crossbow"
+          },
+          "on_true": {
+            "type": "minecraft:range_dispatch",
+            "property": "minecraft:crossbow/pull",
+            "fallback": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/crossbow_pulling_0"
+            },
+            "entries": [
+              {
+                "threshold": 0.58,
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "minecraft:item/crossbow_pulling_1"
+                }
+              },
+              {
+                "threshold": 1.0,
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "minecraft:item/crossbow_pulling_2"
+                }
+              }
+            ]
           }
         }
       },
-      {
-        "threshold": 1110002,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:charge_type",
-          "cases": [
-            {
-              "when": "arrow",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/soul_hunter/crossbow_arrow"
+      "entries": [
+        {
+          "threshold": 1110001,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:charge_type",
+            "cases": [
+              {
+                "when": "arrow",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/crossbow_arrow"
+                }
+              },
+              {
+                "when": "rocket",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/crossbow_firework"
+                }
               }
-            },
-            {
-              "when": "rocket",
-              "model": {
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
                 "type": "minecraft:model",
-                "model": "rpg:item/soul_hunter/crossbow_firework"
+                "model": "rpg:item/crossbow_standby"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:crossbow/pull",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/crossbow_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.58,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/crossbow_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 1.0,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/crossbow_pulling_2"
+                    }
+                  }
+                ]
               }
             }
-          ],
-          "fallback": {
-            "type": "minecraft:condition",
-            "property": "minecraft:using_item",
-            "on_false": {
-              "type": "minecraft:model",
-              "model": "rpg:item/soul_hunter/crossbow_standby"
-            },
-            "on_true": {
-              "type": "minecraft:range_dispatch",
-              "property": "minecraft:crossbow/pull",
-              "fallback": {
-                "type": "minecraft:model",
-                "model": "rpg:item/soul_hunter/crossbow_pulling_0"
-              },
-              "entries": [
-                {
-                  "threshold": 0.58,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/soul_hunter/crossbow_pulling_1"
-                  }
-                },
-                {
-                  "threshold": 1.0,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/soul_hunter/crossbow_pulling_2"
-                  }
+          }
+        },
+        {
+          "threshold": 1110002,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:charge_type",
+            "cases": [
+              {
+                "when": "arrow",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/soul_hunter/crossbow_arrow"
                 }
-              ]
+              },
+              {
+                "when": "rocket",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/soul_hunter/crossbow_firework"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "rpg:item/soul_hunter/crossbow_standby"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:crossbow/pull",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/soul_hunter/crossbow_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.58,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/soul_hunter/crossbow_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 1.0,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/soul_hunter/crossbow_pulling_2"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "threshold": 1110003,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:charge_type",
+            "cases": [
+              {
+                "when": "arrow",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/azure_seeker_arrow"
+                }
+              },
+              {
+                "when": "rocket",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/azure_seeker_firework"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "rpg:item/azure_seeker"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:crossbow/pull",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/azure_seeker_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.58,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/azure_seeker_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 1.0,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/azure_seeker_pulling_2"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "threshold": 1110004,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:charge_type",
+            "cases": [
+              {
+                "when": "arrow",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/baby_crossbow_arrow"
+                }
+              },
+              {
+                "when": "rocket",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/baby_crossbow_firework"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "rpg:item/baby_crossbow"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:crossbow/pull",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/baby_crossbow_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.58,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/baby_crossbow_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 1.0,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/baby_crossbow_pulling_2"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "threshold": 1110043,
+          "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:charge_type",
+            "cases": [
+              {
+                "when": "arrow",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/harp_crossbow_arrow"
+                }
+              },
+              {
+                "when": "rocket",
+                "model": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/harp_crossbow_arrow"
+                }
+              }
+            ],
+            "fallback": {
+              "type": "minecraft:condition",
+              "property": "minecraft:using_item",
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "rpg:item/harp_crossbow_standby"
+              },
+              "on_true": {
+                "type": "minecraft:range_dispatch",
+                "property": "minecraft:crossbow/pull",
+                "fallback": {
+                  "type": "minecraft:model",
+                  "model": "rpg:item/harp_crossbow_pulling_0"
+                },
+                "entries": [
+                  {
+                    "threshold": 0.58,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/harp_crossbow_pulling_1"
+                    }
+                  },
+                  {
+                    "threshold": 1.0,
+                    "model": {
+                      "type": "minecraft:model",
+                      "model": "rpg:item/harp_crossbow_pulling_2"
+                    }
+                  }
+                ]
+              }
             }
           }
         }
-      },
-      {
-        "threshold": 1110003,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:charge_type",
-          "cases": [
-            {
-              "when": "arrow",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/azure_seeker_arrow"
-              }
-            },
-            {
-              "when": "rocket",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/azure_seeker_firework"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:condition",
-            "property": "minecraft:using_item",
-            "on_false": {
-              "type": "minecraft:model",
-              "model": "rpg:item/azure_seeker"
-            },
-            "on_true": {
-              "type": "minecraft:range_dispatch",
-              "property": "minecraft:crossbow/pull",
-              "fallback": {
-                "type": "minecraft:model",
-                "model": "rpg:item/azure_seeker_pulling_0"
-              },
-              "entries": [
-                {
-                  "threshold": 0.58,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/azure_seeker_pulling_1"
-                  }
-                },
-                {
-                  "threshold": 1.0,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/azure_seeker_pulling_2"
-                  }
-                }
-              ]
-            }
-          }
-        }
-      },
-      {
-        "threshold": 1110004,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:charge_type",
-          "cases": [
-            {
-              "when": "arrow",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/baby_crossbow_arrow"
-              }
-            },
-            {
-              "when": "rocket",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/baby_crossbow_firework"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:condition",
-            "property": "minecraft:using_item",
-            "on_false": {
-              "type": "minecraft:model",
-              "model": "rpg:item/baby_crossbow"
-            },
-            "on_true": {
-              "type": "minecraft:range_dispatch",
-              "property": "minecraft:crossbow/pull",
-              "fallback": {
-                "type": "minecraft:model",
-                "model": "rpg:item/baby_crossbow_pulling_0"
-              },
-              "entries": [
-                {
-                  "threshold": 0.58,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/baby_crossbow_pulling_1"
-                  }
-                },
-                {
-                  "threshold": 1.0,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/baby_crossbow_pulling_2"
-                  }
-                }
-              ]
-            }
-          }
-        }
-      },
-      {
-        "threshold": 1110043,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:charge_type",
-          "cases": [
-            {
-              "when": "arrow",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/harp_crossbow_arrow"
-              }
-            },
-            {
-              "when": "rocket",
-              "model": {
-                "type": "minecraft:model",
-                "model": "rpg:item/harp_crossbow_arrow"
-              }
-            }
-          ],
-          "fallback": {
-            "type": "minecraft:condition",
-            "property": "minecraft:using_item",
-            "on_false": {
-              "type": "minecraft:model",
-              "model": "rpg:item/harp_crossbow_standby"
-            },
-            "on_true": {
-              "type": "minecraft:range_dispatch",
-              "property": "minecraft:crossbow/pull",
-              "fallback": {
-                "type": "minecraft:model",
-                "model": "rpg:item/harp_crossbow_pulling_0"
-              },
-              "entries": [
-                {
-                  "threshold": 0.58,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/harp_crossbow_pulling_1"
-                  }
-                },
-                {
-                  "threshold": 1.0,
-                  "model": {
-                    "type": "minecraft:model",
-                    "model": "rpg:item/harp_crossbow_pulling_2"
-                  }
-                }
-              ]
-            }
-          }
-        }
-      }
-    ]
+      ]
+    }
   }
 }

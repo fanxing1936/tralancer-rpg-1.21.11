@@ -2,6 +2,7 @@
 # using_item 在按住期间每刻都响：断了两刻以上就算重新起手，蓄满 20 刻出手。
 # 蓄力与冷却都对着 gametime 量，不依赖每刻倒数。
 advancement revoke @s only rpg:item/michael_spine
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 execute store result score #now rpg_mi_tmp run time query gametime
 scoreboard players operation #gap rpg_mi_tmp = #now rpg_mi_tmp
 scoreboard players operation #gap rpg_mi_tmp -= @s rpg_mi_last

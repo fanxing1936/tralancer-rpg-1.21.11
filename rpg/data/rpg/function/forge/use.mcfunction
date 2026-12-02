@@ -1,5 +1,6 @@
 # 主手材料右键。长按期间进度每刻都会触发，用锁挡住重复弹窗。
 advancement revoke @s only rpg:forge/use
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 scoreboard players set @s rpg_fg_lk 4
 execute if entity @s[tag=rpg.fg.ui] run return 0
 tag @s add rpg.fg.ui

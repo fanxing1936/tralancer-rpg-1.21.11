@@ -15,6 +15,7 @@ execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:2
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:3}}] run scoreboard players set #k rpg_art 3
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:4}}] run scoreboard players set #k rpg_art 4
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:5}}] run scoreboard players set #k rpg_art 5
+execute if items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run scoreboard players set #k rpg_art 9
 execute if score #k rpg_art matches 0 run function rpg:arts/empty
 execute if score #k rpg_art matches 1.. unless score #k rpg_art = @s rpg_art_k run function rpg:arts/sel
 execute if score @s rpg_art_buf matches 1.. if score @s rpg_art_lock <= #now rpg_art run function rpg:arts/buf

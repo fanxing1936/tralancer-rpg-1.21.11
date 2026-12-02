@@ -304,6 +304,8 @@ python add_overworld.py ../rpg ../resourcepack
 # 要在 add_forge / add_sephira / add_force 之后（补锻造符石的 F、原质页按钮、HUD），在 prologue_multi 之前（序章原树的 iso/save 补退出）
 python add_arts_fx_art.py ../resourcepack
 python add_arts.py ../rpg
+# 技能格的物品栏图标：给武器模型包一层 gui 选择（要等别的生成器把武器模型写完）
+python add_arts_icons.py ../resourcepack ../rpg
 # 序章多开（用户 2026-11-28）：序章与它借用的米迦勒战复制成 4 个战场（各占一个维度），原树换成调度。
 # 必须是最后一个改数据包的步骤：前面所有往序章、米迦勒战里接钩子的生成器（新手开局、原质、友军、特效收口……）都要先跑完。
 python prologue_multi.py ../rpg

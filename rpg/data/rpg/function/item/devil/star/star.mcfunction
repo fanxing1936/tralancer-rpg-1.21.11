@@ -1,4 +1,5 @@
 advancement revoke @s only rpg:devil/star
+execute if entity @s[tag=rpg.art.on] unless items entity @s weapon.mainhand *[minecraft:custom_data~{rpg_art:{k:9}}] run return 0
 execute as @e[tag=devil,distance=..7] at @s run particle ominous_spawning ~0.2 ~1.2 ~0.2 -0.4 -0.4 -0.4 3 80 normal
 execute as @e[tag=devil,distance=..7] at @s run effect give @s minecraft:glowing 5 1 true
 execute as @e[tag=devil,distance=..7] at @s run effect give @s minecraft:slowness 5 255 true
