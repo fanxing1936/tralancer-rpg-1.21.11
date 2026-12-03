@@ -1,0 +1,72 @@
+{
+ "parent": "rpg:guide/onboard",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:feather"
+  },
+  "title": {
+   "text": "见证坠落",
+   "color": "#E6DFCF",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "（可选）打一场序章：天上的那场战争。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "去哪：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "面板「旅程」页「序章」\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "拿什么：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "四人一组，也可以一个人\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "怎么做：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "排上队就会传送",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

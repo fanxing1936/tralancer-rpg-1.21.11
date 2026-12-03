@@ -2,6 +2,8 @@
 # Rebuild the upgraded resource pack from the pristine 1.21 copy in _orig_rp/.
 set -e
 cd "$(dirname "$0")"
+# 让 sitecustomize.py（文件读写遇到 Windows 扫描时重试）对每个生成器生效；Windows 的 Python 要 D:/… 路径
+export PYTHONPATH="$(pwd -W 2>/dev/null || pwd)"
 echo "== 1. resource pack migration 1.21 -> 1.21.11 =="
 python rp_migrate.py  ../_orig_rp ../resourcepack
 echo

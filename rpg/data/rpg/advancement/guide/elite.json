@@ -1,0 +1,72 @@
+{
+ "parent": "rpg:guide/biomes",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_sword"
+  },
+  "title": {
+   "text": "不寻常的敌人",
+   "color": "#E6DFCF",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "打倒一只精英怪。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "去哪：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "野外，越远越多\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "拿什么：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "一件洗炼过的武器\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "怎么做：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "看清它的词缀再打",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

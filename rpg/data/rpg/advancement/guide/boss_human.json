@@ -1,0 +1,72 @@
+{
+ "parent": "rpg:guide/daath",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_helmet"
+  },
+  "title": {
+   "text": "人的罪",
+   "color": "#E6DFCF",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "击败扫罗、雅克、教皇或篡夺者中的一位。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "去哪：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "战线、孤堡、圣城大教堂\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "拿什么：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "原质 4 阶以上、锻造过的整套装备\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "怎么做：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "预兆出现时可以走开避开",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

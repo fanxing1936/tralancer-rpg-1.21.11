@@ -1,0 +1,72 @@
+{
+ "parent": "rpg:guide/ch2",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:red_bed"
+  },
+  "title": {
+   "text": "回到故乡",
+   "color": "#E6DFCF",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "到出生的镇子，找神父报到。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "去哪：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "你出生的那座镇子，教堂门口\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "拿什么：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "不用带东西\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "怎么做：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "右键神父，点「报到」",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

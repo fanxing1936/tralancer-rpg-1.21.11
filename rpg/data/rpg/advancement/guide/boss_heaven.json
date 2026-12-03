@@ -1,0 +1,72 @@
+{
+ "parent": "rpg:guide/boss_human",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:elytra"
+  },
+  "title": {
+   "text": "天上的战争",
+   "color": "#E6DFCF",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "击败米迦勒或最终的路西法。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "去哪：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "坠星之夜、高山、火山口\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "拿什么：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "原质 8 阶以上\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "怎么做：",
+    "color": "#C9A646",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "带上你最好的一切",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

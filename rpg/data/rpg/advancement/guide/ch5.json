@@ -1,0 +1,48 @@
+{
+ "parent": "rpg:guide/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:nether_star"
+  },
+  "title": {
+   "text": "第五章 · 深渊与王冠",
+   "color": "#C9A646",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "𝔄𝔟𝔶𝔰𝔰 & ℭ𝔯𝔬𝔴𝔫\n",
+    "color": "#8F7430",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "达阿特、BOSS，一路走到王冠。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "本章节点全部做到时点亮。",
+    "color": "#797979",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

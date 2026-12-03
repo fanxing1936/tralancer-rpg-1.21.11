@@ -1,6 +1,6 @@
 # TRALANCER RPG 调试指令手册
 
-> 共 121 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
+> 共 133 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
 
 所有命令默认需要开启作弊或拥有管理员权限。带 `@s` 的入口必须由目标玩家自己执行；命令方块或服务器控制台不会自动获得玩家上下文。
 
@@ -48,6 +48,18 @@
 | `/function rpg:arts/enter` | 执行者直接进入格斗模式（主手要拿着武器）。 | 平时用双击 F 进入；这条用来测试。 影响：背包暂存；标记：常规。 |
 | `/function rpg:arts/exit_if` | 执行者在格斗模式里就退出，暂存的东西原样还回。 | 玩家卡在格斗模式里时：/execute as <玩家> at <玩家> run function rpg:arts/exit_if。 影响：背包暂存；标记：常规。 |
 | `/function rpg:town/admin/status` | 显示城镇建造进度：建好、排队或在建、放弃的数量。 | 无。 影响：只读；标记：常规。 |
+| `/function rpg:locate/help` | 查找结构的总入口：运行时建的城镇、地标、林中营地、失乐园各点，以及世界生成结构的 /locate 写法。 | 必须由玩家执行；坐标点一下会把传送指令填进聊天框。 影响：只读；标记：常规。 |
+| `/function rpg:locate/town` | 离执行者最近的一座建好的城镇或地标（名字、坐标、直线距离，附带它的林中营地）。 | 必须由玩家在主世界执行；城镇在有人走近时才建，没建好的不算。 影响：只读；标记：常规。 |
+| `/function rpg:locate/list` | 列出全部 20 座城镇（连林中营地）和 4 处地标的坐标或建造状态。 | 必须由玩家执行。 影响：只读；标记：常规。 |
+| `/function rpg:locate/landmark` | 只列 4 处地标（孤堡、尼古拉城堡、湖畔庄园）。 | 必须由玩家执行。 影响：只读；标记：常规。 |
+| `/function rpg:locate/paradise` | 失乐园的伊甸之门与四座河庭坐标，以及找黑石堡垒的 /locate。 | 必须由玩家执行。 影响：只读；标记：常规。 |
+| `/function rpg:guide/keys` | 弹出按键速查对话框（设置页「操作速查」同一个）。 | 必须由玩家执行。 影响：只读；标记：常规。 |
+| `/function rpg:guide/how` | 弹出执行者当前「下一步」的「怎么做？」对话框。 | 必须由玩家执行；眼下没有要做的事时只在聊天栏说一句。 影响：只读；标记：常规。 |
+| `/function rpg:guide/done/smelt` | 把执行者的旅途节点「魂火初炼」记为做到（弹进度 toast）。其他节点把 smelt 换成 guide_spec.NODES 里的键。 | 必须由玩家执行；撤回用 /advancement revoke @s from rpg:guide/root。 影响：个人进度；标记：常规。 |
+| `/function rpg:guide/tip/blank` | 对执行者说一次情境提示「器胚」（说过就不再说）。其他提示把 blank 换成 guide_spec.TIPS 里的键。 | 必须由玩家执行；重看要先 /tag @s remove rpg.gd.t.blank。 影响：聊天栏；标记：常规。 |
+| `/function rpg:bossgen_fx/debug/saul` | 在身前 8 格预演扫罗自然出现的画面：征兆 → 宣告 → 登场 → 退场压缩成约 13 秒，不召唤 BOSS。 | 必须由玩家执行。其他 BOSS 把 saul 换成 jacques、pope、usurper、michael、lucifer、hunt、lord1…lord7。 影响：附近画面；标记：常规。 |
+| `/function rpg:bossgen_fx/debug/clear` | 清掉所有 BOSS 生成的预兆画面。 | 预演或测试卡住时使用。 影响：全部画面；标记：清理。 |
+| `/locate structure #rpg:groves` | 找最近的树丛；#rpg:paradise 找失乐园结构，#rpg:remains 找遗骸，#rpg:all 找本包任意结构。 | 原版指令，要在结构所在的维度执行。 影响：只读；标记：常规。 |
 
 ## Boss、试炼与军团
 

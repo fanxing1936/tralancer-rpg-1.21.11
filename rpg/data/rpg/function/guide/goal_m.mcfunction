@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"〖旅途〗","color":"#C9A646","bold":true,"italic":false},{"text":"  下一步　","color":"#C9A646","bold":true,"italic":false},{"text":"$(nx)  ","color":"#E6DFCF","bold":false,"italic":false},{"text":"［怎么做？］","color":"#8F7430","bold":false,"italic":false,"click_event":{"action":"run_command","command":"/trigger rpg_gd_do set 200"}}]

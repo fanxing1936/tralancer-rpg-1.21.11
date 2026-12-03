@@ -1,0 +1,48 @@
+{
+ "parent": "rpg:guide/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:bell"
+  },
+  "title": {
+   "text": "第二章 · 故乡",
+   "color": "#C9A646",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "ℌ𝔬𝔪𝔢𝔱𝔬𝔴𝔫\n",
+    "color": "#8F7430",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "回到出生的镇子，认识神父、商人与营火工作台。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "本章节点全部做到时点亮。",
+    "color": "#797979",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

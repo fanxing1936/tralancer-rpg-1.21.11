@@ -1,0 +1,48 @@
+{
+ "parent": "rpg:guide/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:enchanted_book"
+  },
+  "title": {
+   "text": "第四章 · 契约与驱魔",
+   "color": "#C9A646",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "𝔓𝔞𝔠𝔱 & ℜ𝔦𝔱𝔢\n",
+    "color": "#8F7430",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "觉醒圣力或魔力，学会对付恶魔。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "本章节点全部做到时点亮。",
+    "color": "#797979",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

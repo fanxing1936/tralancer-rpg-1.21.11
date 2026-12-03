@@ -1,0 +1,48 @@
+{
+ "parent": "rpg:guide/root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:filled_map"
+  },
+  "title": {
+   "text": "第三章 · 野外",
+   "color": "#C9A646",
+   "bold": true,
+   "italic": false
+  },
+  "description": [
+   "",
+   {
+    "text": "𝔗𝔥𝔢 𝔚𝔦𝔩𝔡𝔰\n",
+    "color": "#8F7430",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "出门：群系、精英、世界事件、失乐园。\n",
+    "color": "#9C9A94",
+    "bold": false,
+    "italic": false
+   },
+   {
+    "text": "本章节点全部做到时点亮。",
+    "color": "#797979",
+    "bold": false,
+    "italic": false
+   }
+  ],
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "done"
+  ]
+ ]
+}

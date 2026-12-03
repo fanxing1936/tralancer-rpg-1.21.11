@@ -47,8 +47,10 @@ import os
 import sys
 import time
 
-# 退避序列（秒）。总共不到 3 秒，够躲过一次扫描窗口，又不至于让真故障拖很久。
-_BACKOFF = (0.05, 0.1, 0.2, 0.4, 0.8, 1.2)
+# 退避序列（秒）。原来总共不到 3 秒；2026-12-04 Antigravity 的 IDE 打开这个仓库之后，它的文件监视
+# 也会跟在写入后面读同一个文件，resourcepack/assets/rpg/sounds.json 连续三次整包构建都超过 3 秒没放开。
+# 末尾加了 2、3、5 秒三档，总共约 12 秒；真故障最多多拖这么久。
+_BACKOFF = (0.05, 0.1, 0.2, 0.4, 0.8, 1.2, 2.0, 3.0, 5.0)
 
 # 只有这些才值得重试。ENOENT / ENOSPC 之类重试多少次都是同一个结果。
 _TRANSIENT = frozenset((errno.EINVAL, errno.EACCES, errno.EBUSY))

@@ -1,0 +1,32 @@
+{
+ "criteria": {
+  "t": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "display": {
+  "icon": {
+   "id": "minecraft:compass"
+  },
+  "title": {
+   "text": "破碎大陆 · 旅途",
+   "color": "#C9A646",
+   "bold": true,
+   "italic": false
+  },
+  "description": {
+   "text": "整个游戏的流程：五章，按顺序走，也可以跳着走。做到的会亮起来。",
+   "color": "#9C9A94",
+   "bold": false,
+   "italic": false
+  },
+  "background": "minecraft:block/deepslate_tiles",
+  "show_toast": false,
+  "announce_to_chat": false
+ },
+ "requirements": [
+  [
+   "t"
+  ]
+ ]
+}

@@ -7,7 +7,8 @@ cd "$(dirname "$0")"
 # 它给所有生成器的**写**操作套了一层有上限的重试 —— 这台机器上
 # 实时扫描会让刚复制出来的文件随机返回 Errno 22，每次挂在不同的生成器。
 # 详见该文件顶部的排查记录。
-export PYTHONPATH="$(pwd)${PYTHONPATH:+:$PYTHONPATH}"
+# Windows 的 Python 要 D:/… 这种路径、用「;」分隔；Git Bash 的 $(pwd) 是 /d/…，原来那样写 sitecustomize（读写重试）根本没生效
+export PYTHONPATH="$(pwd -W 2>/dev/null || pwd)"
 rm -rf ../rpg
 cp -r ../_orig ../rpg
 # 复制完两千来个文件之后要缓一下再动手。
@@ -310,6 +311,8 @@ python add_arts_fx_art.py ../resourcepack
 python add_arts.py ../rpg
 # 技能格的物品栏图标：给武器模型包一层 gui 选择（要等别的生成器把武器模型写完）
 python add_arts_icons.py ../resourcepack ../rpg
+# 游戏指引（指引优化策划书 2026-12-04）：旅途进度谱、面板「下一步」与「怎么做？」、情境提示、按键速查、神父的话；改面板与神父对话，排在它们之后
+python add_guide.py ../rpg ../resourcepack
 # 序章多开（用户 2026-11-28）：序章与它借用的米迦勒战复制成 4 个战场（各占一个维度），原树换成调度。
 # 必须是最后一个改数据包的步骤：前面所有往序章、米迦勒战里接钩子的生成器（新手开局、原质、友军、特效收口……）都要先跑完。
 python prologue_multi.py ../rpg

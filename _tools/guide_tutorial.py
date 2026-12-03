@@ -26,6 +26,19 @@ kbd{display:inline-block; min-width:1.6em; padding:1px 7px; margin:0 2px; border
 .tut-map a{color:var(--ink); text-decoration:none; font-weight:600}
 .tut-map a:hover{color:var(--gold-lt)}
 .tut-map span{display:block; margin-top:3px; color:var(--muted); font-size:12.5px}
+.tut-flow{display:grid; gap:12px; margin:28px 0 6px; padding:0; list-style:none}
+@media(min-width:900px){.tut-flow{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tut-flow > li{position:relative; border:1px solid var(--rule); background:var(--surface); padding:14px 14px 12px}
+@media(min-width:900px){.tut-flow > li:not(:last-child)::after{content:"›"; position:absolute; right:-12px; top:12px; color:var(--gold); font-size:18px}}
+.tut-flow .ch{font-family:var(--display); color:var(--gold-lt); font-size:14px; letter-spacing:.08em}
+.tut-flow .gl{display:block; color:var(--muted); font-size:11.5px; margin:2px 0 8px}
+.tut-flow ol{margin:0; padding-left:1.3em; color:var(--ink-2); font-size:12.5px; line-height:1.55}
+.tut-flow ol a{color:var(--ink); text-decoration:none}
+.tut-flow ol a:hover{color:var(--gold-lt)}
+.tut-flow .opt{color:var(--muted)}
+.tut-route{max-width:72ch; margin:18px 0 8px; padding-left:1.4em; color:var(--ink-2)}
+.tut-route li{margin:4px 0}
+.tut-route b{color:var(--ink)}
 .tut-see{font-size:12.5px; color:var(--muted); margin-top:8px}
 .tut-see a{color:var(--gold)}
 """
@@ -55,6 +68,21 @@ def _table(head, rows):
 def _part(pid, title, right, inner):
     r = '<span class="rolls">%s</span>' % right if right else ""
     return '<div class="tut-part" id="%s"><h3 class="sub-h">%s%s</h3>%s</div>' % (pid, title, r, inner)
+
+
+def _flow():
+    """游戏里「破碎大陆 · 旅途」进度谱的同一张图（guide_spec 是共同的数据源）+ 前两小时怎么玩。"""
+    import guide_spec as G
+    cols = []
+    for c, name, gloss, _icon, line in G.CHAPTERS:
+        items = "".join('<li%s><a href="#%s">%s</a></li>' % (' class="opt"' if n["key"] == "prologue" else "", n["anchor"], n["title"])
+                        for n in G.NODES if n["ch"] == c)
+        cols.append('<li><span class="ch">第%s章 · %s</span><span class="gl">%s</span><ol>%s</ol></li>' % ("一二三四五"[c - 1], name, line, items))
+    route = "".join('<li><b><a href="#%s">%s</a></b>：%s</li>' % (anc, t, d) for t, d, anc in G.ROUTE)
+    return ('<h3 class="sub-h" id="t-flow">旅途总图<span class="rolls">游戏里按 <kbd>L</kbd> 是同一张</span></h3>'
+            '<p class="tut-lead">整个游戏分五章。不必一章一章走完，但按这个顺序最顺手；游戏里每做到一个节点，进度界面「破碎大陆 · 旅途」页签就亮一格，面板主页的「下一步」也会跟着换。</p>'
+            '<ol class="tut-flow">' + "".join(cols) + '</ol>'
+            '<h3 class="sub-h" id="t-route">前两小时怎么玩</h3><ol class="tut-route">' + route + '</ol>')
 
 
 PARTS = [
@@ -90,11 +118,15 @@ def section():
 <div class="note"><b>两种身份：</b><b>玩家面板</b>头颅只能用指令发放，<b>Boss 战</b>与固定商人也由管理员开启或摆放。
 教程里标<span class="tut-who" style="margin-left:4px">管理员</span>的步骤需要作弊或 OP 权限，单人存档打开作弊即可；多人服请由服主执行。标<span class="tut-who" style="margin-left:4px">测试入口</span>的是目前只有指令能拿到的内容。</div>
 <ol class="tut-map">''' + "".join('<li><a href="#%s">%s</a><span>%s</span></li>' % x for x in PARTS) + '</ol>')
+    a(_flow())
 
     # 00 速查 ---------------------------------------------------------------
     a(_part("t-keys", "操作速查", "随时回来查", _table(
         ["想做什么", "手上拿着", "怎么按", "会发生什么"],
         [
+            ("看整个游戏的流程", "—", "<kbd>L</kbd>（原版进度界面）", "「破碎大陆 · 旅途」页签：五章 25 个节点，做到的会亮"),
+            ("问下一步做什么", "—", "<kbd>G</kbd> 主页「下一步」→「怎么做？」；或对神父 <kbd>右键</kbd>", "一句话告诉你去哪、拿什么、按什么"),
+            ("格斗模式", "主手：锻造过的武器", "<kbd>F</kbd> 连按两下进入；<kbd>1</kbd>–<kbd>5</kbd> 选招 + <kbd>右键</kbd> 放；<kbd>Shift</kbd>+<kbd>F</kbd> 退出", "五招、连招与切手技"),
             ("武器主动技能", "主手：标着「主动技能」的武器", "<kbd>长按右键</kbd>", "发动技能（借用进食动作；朗基努斯之枪与路西法两把长枪用自带的蓄力突刺）"),
             ("武器被动", "主手武器", "普通攻击命中", "按概率自动触发，不用操作"),
             ("营火工作台", "空手", "对准<b>灵魂营火</b> <kbd>右键</kbd>", "总台：冶炼、养成、锻造、转换、炼药与制器五个页签，卡片上写着身上有多少材料"),
