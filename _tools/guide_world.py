@@ -29,6 +29,17 @@ def _drops():
     return _table(["组", "怪物", "[遗物]", "[锻造] 原料", "养成材料", "首领的特殊材料"], rows)
 
 
+def _neutral():
+    """中立生物（world_loot_spec.NEUTRAL）：不变精英、不算悬赏，原版产物换成 [遗物]。"""
+    rows = []
+    for mob, (base, raw, soul, blank, cur, breed) in W.NEUTRAL.items():
+        prod = "、".join("%s（%s）" % (d[1], W.NEUTRAL_RELIC_USE[d[0]]) for d in base) or "—"
+        raws = "、".join(("%s %d–%d 必掉" % (W.RAW[i][0], a, b)) if c >= 1 else "%s %g%%" % (W.RAW[i][0], c * 100) for i, c, a, b in raw)
+        grow = "残魂 %g%%" % (soul * 100) + (" · 器胚 %g%%" % (blank * 100) if blank else "") + (" · 货币 %g%%" % (cur * 100) if cur else "")
+        rows.append((W.NEUTRAL_NAME[mob], prod, raws, grow, "能繁殖" if breed else "—"))
+    return _table(["中立生物", "[遗物]", "[锻造] 原料", "养成材料", "备注"], rows)
+
+
 def _weapons():
     rows = []
     for wid, name, tier, sp, _t in WI.WEAPONS:
@@ -63,7 +74,9 @@ def section():
 <p class="tut-lead">野外的怪物掉原料和货币，精英掉徽记和图纸，魂火把它们锻成武器，商人和悬赏把多余的换成你缺的。
 这一章写清楚每样东西<strong>从哪来、到哪去</strong>。原版合成表已经停用：装备只从魂火、掉落与奖励来。灵魂营火由地图放在固定的地方。</p>
 <div class="note"><b>旅程：</b>玩家面板里的「旅程」页写着当前事件、今天的悬赏、支线进度、称号和配方书。</div>''')
-    a(_part("w-drops", "怪物掉落", "玩家击杀才掉", _drops()))
+    a(_part("w-drops", "怪物掉落", "玩家击杀才掉", _drops() + "<p>中立生物（狼、蜜蜂、山羊、羊驼、熊猫、行商羊驼、北极熊、海豚、猪灵、铁傀儡）"
+                 "不会变成精英，也不算悬赏。原版产物照旧掉，换成 <b>[遗物]</b> 写法，可以卖给铁匠；能喂食繁殖的只掉少量原料与残魂。"
+                 "幼崽和召唤出来的盟友不掉。末影人、僵尸猪灵与两种蜘蛛见上表。</p>" + _neutral()))
     a(_part("w-elite", "精英与首领", "", _steps([
         ("什么会变成精英", "<p>野外怪物有 3% 的机会成为精英，原质越高机会越大（最高 8%），夜里再多一半。名字写在头顶：词缀小图标 + 花体英文名。"
                           "原质 6 阶起，五个精英里有一个是<b>首领</b>：两条词缀，有自己的血条，名字在血条下方。</p>", ""),

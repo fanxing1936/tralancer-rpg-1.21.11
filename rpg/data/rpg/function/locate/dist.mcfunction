@@ -1,0 +1,71 @@
+# #best（距离平方）开平方，写进 rpg:locate m.d
+scoreboard players operation #r rpg_loc = #best rpg_loc
+execute if score #r rpg_loc matches ..1 run return run data modify storage rpg:locate m.d set value "· 就在这里"
+scoreboard players set #g rpg_loc 8192
+scoreboard players set #2 rpg_loc 2
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+scoreboard players operation #q rpg_loc = #r rpg_loc
+scoreboard players operation #q rpg_loc /= #g rpg_loc
+scoreboard players operation #g rpg_loc += #q rpg_loc
+scoreboard players operation #g rpg_loc /= #2 rpg_loc
+execute store result storage rpg:locate m.n int 1 run scoreboard players get #g rpg_loc
+function rpg:locate/dist_str with storage rpg:locate m

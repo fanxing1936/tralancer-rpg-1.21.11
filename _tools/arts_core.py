@@ -94,7 +94,7 @@ def hud_glyph(name, color="#FFFFFF"):
     """一个 HUD 图标的文字组件（位图字形会乘上文字颜色：白色 = 原色，灰色 = 压暗）"""
     return {"text": HUD[name], "font": HUD_FONT, "color": color, "bold": False, "italic": False}
 
-COOLDOWN = 100        # 每招 5 秒
+COOLDOWN = 60         # 每招 3 秒（用户 2026-12-03 从 5 秒改成 3 秒；切手技、高阶连招的冷却不变）
 SWAP_CD = 100         # 切手技 5 秒
 HI_CD = 160           # 高阶连招 8 秒内置冷却
 WINDOW = 30           # 连招窗口 1.5 秒

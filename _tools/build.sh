@@ -297,9 +297,13 @@ python add_world_art.py ../resourcepack
 python add_elite_bar_art.py ../resourcepack
 # 药水、驱魔器具、残页、罪物、传承书、钥匙的图标（Codex：relic_ref/art，没到先用原版图）
 python add_relic_art.py ../resourcepack
-# 主世界重做（add_overworld.py → overworld_world.py / overworld_trees.py）：19 个群系的破碎大陆、
+# 主世界重做（add_overworld.py → overworld_world.py / overworld_trees.py）：20 个群系的破碎大陆、
 # 无原版结构、无矿洞矿物、高度上限 1024、世界边界 12000；覆盖老存档的主世界（用户 2026-11-26 决定）
 python add_overworld.py ../rpg ../resourcepack
+# 查找结构（用户 2026-12-03）：rpg:locate/*（城镇、地标、林中营地、失乐园）+ 结构标签 #rpg:groves 等；要在城镇、失乐园、主世界结构都写好之后
+python add_locate.py ../rpg
+# BOSS 生成的前端画面（分工交接书 2026-12-03）：#rpg:bossgen_fx/<事件> 视觉钩子，逻辑 rpg:bossgen/*（Antigravity）调用；标签空着也能跑
+python add_bossgen_fx.py ../rpg ../resourcepack
 # 武技 · 格斗模式（用户 2026-12-01「照默认动工」）：双击 F 进入、1–5 放技能、F 换手放切手技、Shift+F 退出。
 # 要在 add_forge / add_sephira / add_force 之后（补锻造符石的 F、原质页按钮、HUD），在 prologue_multi 之前（序章原树的 iso/save 补退出）
 python add_arts_fx_art.py ../resourcepack

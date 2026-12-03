@@ -73,7 +73,7 @@ def raw_entry(item, lo, hi):
 def relic_lore(who, tag, lead, noun, item):
     return [RULE, ["", seg(who + "的", ui.GRAY), seg("[%s]" % tag, ui.MUTED, True)],
             ["", seg(lead, ui.GRAY), seg("[%s]" % noun, ui.MUTED, True)],
-            ["", seg(S.RELIC_USE[item], ui.MUTED)], RULE]
+            ["", seg(S.relic_use(item), ui.MUTED)], RULE]
 
 
 def relic_first(item):
@@ -137,7 +137,7 @@ def base_entry(mob, item, name, lo, hi, tag, line2):
     return {"type": "minecraft:item", "name": "minecraft:" + item, "functions": [
         {"function": "minecraft:set_components", "components": {
             "minecraft:custom_name": ["", seg(S.RELIC, ui.MUTED, True), seg(name, ui.WHITE)],
-            "minecraft:lore": relic_lore(S.MOB_NAME.get(mob, "罪仆"), tag, lead, noun, item)}},
+            "minecraft:lore": relic_lore(S.MOB_NAME.get(mob) or S.NEUTRAL_NAME.get(mob, "罪仆"), tag, lead, noun, item)}},
         count(lo, hi),
         {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
          "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}
@@ -168,6 +168,33 @@ def table(mob, base, raws, soul, blank, money):
                       "entries": [raw_entry(item, lo, hi)]})
     for ref, p in (("rpg:forge/item/soul", soul), ("rpg:forge/item/blank", blank)):
         pools.append({"rolls": 1, "conditions": chance(p), "entries": [{"type": "minecraft:loot_table", "value": ref}]})
+    return {"type": "minecraft:entity", "pools": pools}
+
+
+# 中立生物（world_loot_spec.NEUTRAL）：每个池都要守卫条件——玩家亲手击杀、不是幼崽、不是本包召唤的盟友。
+NEUTRAL_GUARD = [{"condition": "minecraft:killed_by_player"},
+                 {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_baby": False}}},
+                 {"condition": "minecraft:inverted", "term": {"condition": "minecraft:entity_properties", "entity": "this",
+                                                               "predicate": {"nbt": "{Tags:[\"rpg.ally\"]}"}}}]
+
+
+def neutral_table(mob, base, raws, soul, blank, money):
+    guard = lambda extra=(): {"conditions": NEUTRAL_GUARD + [c for c in extra if c["condition"] != "minecraft:killed_by_player"]}
+    pools = []
+    if money:
+        pool = currency_pool("", money)  # 不读旧文件：每次都按 NEUTRAL 里的概率从模板生成
+        pool.update(guard())
+        pools.append(pool)
+    for item, name, lo, hi, tag, line2 in base:
+        e = base_entry(mob, item, name, lo, hi, tag, line2)
+        # 本包物品的标记（同失乐园遗物的 rpg_mat）；[锻造] 原料不加，锻造按 [!custom_data] 扣料
+        e["functions"][0]["components"]["minecraft:custom_data"] = {"rpg_mat": "relic_" + item}
+        pools.append(dict(rolls=1, entries=[e], **guard()))
+    for item, p, lo, hi in raws:
+        pools.append(dict(rolls=1, entries=[raw_entry(item, lo, hi)], **guard(chance(p) if p < 1 else ())))
+    for ref, p in (("rpg:forge/item/soul", soul), ("rpg:forge/item/blank", blank)):
+        if p:
+            pools.append(dict(rolls=1, entries=[{"type": "minecraft:loot_table", "value": ref}], **guard(chance(p))))
     return {"type": "minecraft:entity", "pools": pools}
 
 
@@ -220,12 +247,15 @@ def main():
         for mob, base in mobs.items():
             wj(os.path.join(ENT, mob + ".json"), table(mob, base, raws, soul, blank, money))
             n += 1
+    for mob, (base, raws, soul, blank, money, _breed) in S.NEUTRAL.items():
+        assert mob not in S.WORLD_TABLES, mob
+        wj(os.path.join(ENT, mob + ".json"), neutral_table(mob, base, raws, soul, blank, money))
     recipes()
     migrate()
     named = minion_names()
     k = recipe_advancements()
     assert n == len(S.WORLD_TABLES)
-    print("world loot: %d mob tables in %d groups, vanilla crafting locked (%d recipe advancements silenced), %d minion drops named" % (n, len(S.GROUPS), k, named))
+    print("world loot: %d mob tables in %d groups + %d neutral, vanilla crafting locked (%d recipe advancements silenced), %d minion drops named" % (n, len(S.GROUPS), len(S.NEUTRAL), k, named))
 
 
 if __name__ == "__main__":

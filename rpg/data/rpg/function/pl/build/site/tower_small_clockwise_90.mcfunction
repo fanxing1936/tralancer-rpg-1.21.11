@@ -8,6 +8,10 @@ fill ~-5 ~-5 ~-5 ~5 ~-5 ~5 minecraft:tuff
 fill ~-5 ~-4 ~-5 ~5 ~-4 ~5 minecraft:cobblestone
 fill ~-5 ~-3 ~-5 ~5 ~-3 ~5 minecraft:andesite
 fill ~-5 ~-2 ~-5 ~5 ~-2 ~5 minecraft:tuff
+fill ~-5 ~-17 ~-5 ~5 ~-10 ~5 minecraft:andesite replace #rpg:town_soft
+fill ~-5 ~-25 ~-5 ~5 ~-18 ~5 minecraft:andesite replace #rpg:town_soft
+fill ~-5 ~-33 ~-5 ~5 ~-26 ~5 minecraft:andesite replace #rpg:town_soft
+fill ~-5 ~-41 ~-5 ~5 ~-34 ~5 minecraft:andesite replace #rpg:town_soft
 fill ~-5 ~-1 ~-5 ~-5 ~-1 ~-5 minecraft:cobbled_deepslate
 fill ~-4 ~-1 ~-5 ~-4 ~-1 ~-5 minecraft:mossy_cobblestone
 fill ~-3 ~-1 ~-5 ~-2 ~-1 ~-5 minecraft:andesite

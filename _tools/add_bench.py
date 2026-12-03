@@ -73,7 +73,7 @@ def jw(rel, doc):
 def bar(active):
     parts = [""]
     import add_panel_v2 as PV
-    icons = {80: "tab_smelt", 81: "tab_grow", 82: "tab_forge", 83: "tab_convert", 84: "tab_brew"}
+    icons = {80: "tab_smelt", 81: "tab_grow", 82: "tab_forge", 83: "tab_convert", 84: "tab_brew", 87: "tab_fuse"}
     for i, (v, name, gloss) in enumerate([(86, "工作台", "Workbench")] + TABS):
         if i:
             parts.append(txt("  ·  ", GLOSS))
@@ -84,7 +84,8 @@ def bar(active):
         parts.append({"text": ("" if ic else "◆ " if on else "") + name, "color": GOLD if on else MUTED, "bold": on, "italic": False,
                       "click_event": {"action": "run_command", "command": "/trigger rpg_fg_do set %d" % v},
                       "hover_event": {"action": "show_text", "value": txt(ui.fraktur(gloss), GLOSS)}})
-    return {"type": "minecraft:plain_message", "width": 360, "contents": ui.darken(parts)}
+    # 七个页签（add_fusion 加了熔铸）放不进 360，会把最后一个挤到第二行：放宽到 420
+    return {"type": "minecraft:plain_message", "width": 420, "contents": ui.darken(parts)}
 
 
 def card(model, head, lines, colour=NAME):

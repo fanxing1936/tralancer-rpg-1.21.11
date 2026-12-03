@@ -18,6 +18,7 @@ execute if biome ~ ~ ~ #rpg:ex/volcano run scoreboard players set #b rpg_xb 16
 execute if biome ~ ~ ~ #rpg:ex/war run scoreboard players set #b rpg_xb 17
 execute if biome ~ ~ ~ #rpg:ex/cliffs run scoreboard players set #b rpg_xb 18
 execute if biome ~ ~ ~ #rpg:ex/sea run scoreboard players set #b rpg_xb 19
+execute if biome ~ ~ ~ #rpg:ex/maple run scoreboard players set #b rpg_xb 20
 execute if score #b rpg_xb = @s rpg_xb run return 0
 scoreboard players operation @s rpg_xb = #b rpg_xb
 execute if score #b rpg_xb matches 0 run return 0
@@ -40,3 +41,4 @@ execute if score #b rpg_xb matches 16 run return run function rpg:explore/b/volc
 execute if score #b rpg_xb matches 17 run return run function rpg:explore/b/war
 execute if score #b rpg_xb matches 18 run return run function rpg:explore/b/cliffs
 execute if score #b rpg_xb matches 19 run return run function rpg:explore/b/sea
+execute if score #b rpg_xb matches 20 run return run function rpg:explore/b/maple

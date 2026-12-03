@@ -436,7 +436,9 @@ def building():
         fn("build/site/%s_%s" % (key, rot), [
             "# 散在四周的小建筑（at 地表）：清出空间，垫实脚下，铺同一套灰石地面",
             "fill ~%d ~ ~%d ~%d ~28 ~%d minecraft:air" % (a[0], a[1], b[0], b[1])] + [
-            "fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:%s" % (a[0], dy, a[1], b[0], dy, b[1], ("andesite", "tuff", "cobblestone")[dy % 3]) for dy in range(-9, -1)] +
+            "fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:%s" % (a[0], dy, a[1], b[0], dy, b[1], ("andesite", "tuff", "cobblestone")[dy % 3]) for dy in range(-9, -1)] + [
+            # 坡地上 8 格不够：再往下把空气、水垫成石头，一直垫到实地（最多 40 格），不再悬空
+            "fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:%s replace #rpg:town_soft" % (a[0], top - 7, a[1], b[0], top, b[1], ("andesite", "tuff")[top % 2]) for top in range(-10, -42, -8)] +
             [q.replace(" ~ ~", " ~-1 ~") for q in ground([(x, z) for z in range(a[1], b[1] + 1) for x in range(a[0], b[0] + 1)])] +
             ["place template rpg:paradise/%s ~%d ~-1 ~%d %s" % (key, at[0], at[1], rot),
              "execute if block ~ ~2 ~ minecraft:air run setblock ~ ~2 ~ minecraft:light[level=13]"])

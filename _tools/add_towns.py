@@ -101,9 +101,9 @@ def wj(rel, doc):
 
 # ============================================================================ 城镇表
 # 地标按群系挑地方（用户 2026-11-28）：#lmk = 1 孤堡（边地高处）、2 尼古拉城堡（阴暗的林子）、3 湖畔庄园（平地，町地外有水）
-LM_BIOMES = {1: ["rpg:stone_forest", "rpg:wildfield", "rpg:snowfield", "rpg:geyser_taiga"],
+LM_BIOMES = {1: ["rpg:stone_forest", "rpg:wildfield", "rpg:maple_forest", "rpg:snowfield", "rpg:geyser_taiga"],
              2: ["rpg:ashwood", "rpg:lavender_forest", "rpg:geyser_taiga"],
-             3: ["rpg:plains", "rpg:forest", "rpg:golden_forest", "rpg:wildfield"]}
+             3: ["rpg:plains", "rpg:forest", "rpg:golden_forest", "rpg:wildfield", "rpg:maple_forest"]}
 LM_KIND = {"lone_fort": 1, "castle_nicolae": 2, "lake_mansion": 3}
 LANDMARKS = [  # (编号, 名, 英文, 结构, 半径, 角度, 副标题)
     (21, "孤堡", "Lone Fort", "lone_fort", 2600, 54, "教廷前哨 · 审判官驻地"),
@@ -368,6 +368,9 @@ def paths(town, placed, plaza, grave, rects, META):
 
 
 # ============================================================================ 数据包：建筑
+SKIRT = 32          # 地基裙边往下垫多少格（只填空气、水、花草；落到实地就停在那里）
+
+
 def building_fns(META, used):
     for key, rot in sorted(used):
         meta = META[key]
@@ -386,7 +389,7 @@ def building_fns(META, used):
                     out.append("fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:air replace #rpg:town_clear" % (x, y, z, x2, min(y + h - 1, y1), z2))
         # 2 放结构
         out.append("$place template rpg:town/%s$(sfx) ~ ~ ~ %s" % (key, ROTS[rot]))
-        # 3 地基裙边：往下垫 10 格，只替换空气、水和花草
+        # 3 地基裙边：往下垫 SKIRT 格，只替换空气、水和花草（原来 10 格：林中营地放在候选点最高处，坡地上垫不到底就悬空）
         groups = {}
         for x, z, lo, mat in meta["skirt"]:
             if any(t in mat for t in WOODISH):
@@ -395,7 +398,8 @@ def building_fns(META, used):
             groups.setdefault((lo, mat), set()).add((rx, rz))
         for (lo, mat), cells in sorted(groups.items()):
             for x0, z0, x1, z1 in rects_of(cells):
-                out.append("fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:%s replace #rpg:town_soft" % (x0, lo - 1, z0, x1, lo - 10, z1, mat))
+                for top in range(lo - 1, lo - SKIRT - 1, -16):        # 一条 fill 最多 32768 格：按 16 层一段
+                    out.append("fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:%s replace #rpg:town_soft" % (x0, top, z0, x1, max(top - 15, lo - SKIRT), z1, mat))
         fn("b/%s/%s" % (key, rot_name(rot)), out)
 
 
@@ -1239,7 +1243,7 @@ def tags():
                                                         "minecraft:rooted_dirt", "minecraft:mycelium", "minecraft:moss_block", "minecraft:sand",
                                                         "minecraft:red_sand", "minecraft:snow_block", "minecraft:gravel", "minecraft:mud",
                                                         "minecraft:muddy_mangrove_roots", "minecraft:dirt_path", "minecraft:clay"]})
-    ok = ["rpg:plains", "rpg:forest", "rpg:wildfield", "rpg:lavender_forest", "rpg:golden_forest", "rpg:geyser_taiga", "rpg:snowfield", "rpg:desert"]
+    ok = ["rpg:plains", "rpg:forest", "rpg:wildfield", "rpg:maple_forest", "rpg:lavender_forest", "rpg:golden_forest", "rpg:geyser_taiga", "rpg:snowfield", "rpg:desert"]
     wj("rpg/tags/worldgen/biome/town_ok.json", {"values": ok})
     wj("rpg/tags/worldgen/biome/town_relaxed.json", {"values": ok + ["rpg:eroded_desert", "rpg:mesa_valley", "rpg:stone_forest", "rpg:ashwood",
                                                                      "rpg:alpine", "rpg:warped_plateau"]})

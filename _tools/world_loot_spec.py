@@ -119,3 +119,50 @@ MOB_EN = {
     "zoglin": "Zoglin", "zombified_piglin": "Zombified Piglin", "piglin_brute": "Piglin Brute", "enderman": "Enderman",
     "shulker": "Shulker", "phantom": "Phantom", "guardian": "Guardian", "elder_guardian": "Elder Guardian",
 }
+
+# ============================================================================ 中立生物（2026-12-03）
+# 不进 GROUPS：GROUPS 被精英、事件、悬赏、失乐园、马尔库特 0.1% 共用，中立生物不该变成精英或悬赏目标。
+# 末影人、僵尸猪灵、蜘蛛、洞穴蜘蛛原版也算中立，但已经在上面的敌对组里，这里不重复。
+# 原版产物照旧掉，换成 [遗物] 写法；原版本来就是空表的（狼、蜜蜂、山羊、猪灵）只给本包的料。
+# 平衡：能喂食繁殖的（狼、蜜蜂、山羊、羊驼、熊猫）只给 [遗物]、少量原料和 1–2% 残魂，不给器胚和货币；
+# 不能繁殖、会还手的（北极熊、海豚、猪灵、铁傀儡、行商羊驼）向敌对组看齐但略低一档。
+# 所有池都要玩家亲手击杀、不是幼崽、不是本包召唤的盟友（rpg.ally：圣力技能的铁傀儡、雅克盟友）。
+# 每个生物：(原版产物（写法同 GROUPS）, 原料 [(物品, 概率, 最少, 最多)], 残魂, 器胚, 货币或 None, 能否繁殖)
+NEUTRAL = {
+    "wolf": ([], [("iron_ingot", 0.05, 1, 1)], 0.02, 0, None, True),
+    "bee": ([], [("gold_nugget", 0.15, 1, 2)], 0.01, 0, None, True),
+    "goat": ([], [("amethyst_shard", 0.10, 1, 1)], 0.02, 0, None, True),
+    "llama": ([("leather", "皮革", 0, 2, "皮", ("鞣过就能用的", "皮"))], [("iron_ingot", 0.05, 1, 1)], 0.02, 0, None, True),
+    "panda": ([("bamboo", "竹子", 1, 1, "口粮", ("啃了一半的", "竹"))], [("iron_ingot", 0.05, 1, 1)], 0.02, 0, None, True),
+    "trader_llama": ([("leather", "皮革", 0, 2, "皮", ("驮过货的", "皮"))], [("emerald", 0.15, 1, 1)], 0.03, 0.005, 0.05, False),
+    "polar_bear": ([("cod", "鳕鱼", 0, 1, "口粮", ("从冰海里叼来的", "鱼")), ("salmon", "鲑鱼", 0, 1, "口粮", ("逆流而上的", "鱼"))],
+                   [("iron_ingot", 0.15, 1, 1), ("diamond", 0.01, 1, 1)], 0.04, 0.005, 0.05, False),
+    "dolphin": ([("cod", "鳕鱼", 0, 1, "口粮", ("没来得及吞下的", "鱼"))], [("diamond", 0.01, 1, 1)], 0.03, 0.005, 0.05, False),
+    "piglin": ([], [("gold_nugget", 0.40, 2, 4), ("gold_ingot", 0.04, 1, 1)], 0.05, 0.01, 0.08, False),
+    # 原版必掉 3–5 铁锭，约等于 16 只亡灵的铁：压到 1–3（必掉，不吃抢夺）
+    "iron_golem": ([("poppy", "虞美人", 0, 2, "花", ("它守着的村子里的", "花"))], [("iron_ingot", 1.0, 1, 3)], 0.06, 0.02, 0.10, False),
+}
+NEUTRAL_TABLES = sorted(NEUTRAL)
+NEUTRAL_NAME = {"wolf": "狼", "bee": "蜜蜂", "goat": "山羊", "llama": "羊驼", "panda": "熊猫", "trader_llama": "行商羊驼",
+                "polar_bear": "北极熊", "dolphin": "海豚", "piglin": "猪灵", "iron_golem": "铁傀儡"}
+# 中立产物的去处（不放进 RELIC_USE：那张表是失乐园随机遗物池和「遗物的去处」表的来源）
+NEUTRAL_RELIC_USE = {
+    "cod": "生吃充饥；卖给铁匠", "salmon": "生吃充饥；卖给铁匠", "leather": "卖给铁匠",
+    "bamboo": "喂熊猫；卖给铁匠", "poppy": "卖给铁匠",
+}
+# 铁匠收中立产物：(物品, 几个换 1 枚货币)
+NEUTRAL_BUY = [("cod", 16), ("salmon", 16), ("leather", 12), ("bamboo", 32), ("poppy", 16)]
+
+
+def relic_use(item):
+    return RELIC_USE.get(item) or NEUTRAL_RELIC_USE[item]
+
+
+def neutral_drops():
+    """→ [(物品, 名字)]，每种一次"""
+    out = []
+    for base, *_r in NEUTRAL.values():
+        for d in base:
+            if (d[0], d[1]) not in out:
+                out.append((d[0], d[1]))
+    return out

@@ -51,15 +51,41 @@ COUNT = [0]
 # 页签与工作台图标（Codex：paths_ref/art/tab_*.png，缩到 16×16；没到的只显示字）
 ICON_DIR = os.path.join(HERE, "paths_ref/art")
 ICONS = ["tab_tree", "tab_paths", "tab_force", "tab_pact", "tab_journey", "tab_settings",
-         "tab_smelt", "tab_grow", "tab_forge", "tab_convert", "tab_brew"]
+         "tab_smelt", "tab_grow", "tab_forge", "tab_convert", "tab_brew", "tab_fuse"]
+# 不在 paths_ref/art 里的图标（熔铸页签用城镇美术的 tab_fuse，add_fusion 加的第 7 个工作台页签）
+ICON_SRC = {"tab_fuse": os.path.join(HERE, "town_ref/art/tab_fuse.png")}
+
+
+def icon_path(name):
+    return ICON_SRC.get(name) or os.path.join(ICON_DIR, name + ".png")
 TAB_ICON = {1: "tab_tree", 2: "tab_paths", 3: "tab_force", 4: "tab_pact", 5: "tab_journey", 6: "tab_settings"}
 
 
 def icon(name):
     """图标字形（暗色板之外：#FFFFFE 不被 darken 改色）；图没到返回 None。"""
-    if not os.path.exists(os.path.join(ICON_DIR, name + ".png")):
+    if not os.path.exists(icon_path(name)):
         return None
     return {"text": chr(0xE300 + ICONS.index(name)), "font": "rpg:ui_icons", "color": "#FFFFFE", "bold": False, "italic": False}
+
+
+def gold_map(im, ref):
+    """im 的每个不透明像素按亮度排位，换成 ref（金色页签图标）里同排位的颜色。"""
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    ramp = sorted({px[:3] for px in ref.getdata() if px[3] > 128}, key=lum)
+    out = im.copy()
+    px = [p for p in im.getdata() if p[3] > 0]
+    if not px or not ramp:
+        return out
+    lo, hi = min(lum(p) for p in px), max(lum(p) for p in px)
+    data = []
+    for p in im.getdata():
+        if p[3] == 0:
+            data.append(p)
+            continue
+        k = 0 if hi == lo else (lum(p) - lo) / (hi - lo)
+        data.append(ramp[min(len(ramp) - 1, int(k * len(ramp)))] + (p[3],))
+    out.putdata(data)
+    return out
 
 
 def build_icons():
@@ -70,9 +96,12 @@ def build_icons():
     sheet = Image.new("RGBA", (16 * len(ICONS), 16), (0, 0, 0, 0))
     chars = ""
     for i, name in enumerate(ICONS):
-        p = os.path.join(ICON_DIR, name + ".png")
+        p = icon_path(name)
         if os.path.exists(p):
-            sheet.alpha_composite(A.colour(Image.open(p), 16).convert("RGBA"), (16 * i, 0))
+            im = A.colour(Image.open(p), 16).convert("RGBA")
+            if name in ICON_SRC:      # 别处借来的彩色图：按亮度映到页签图标的暗金色阶，和其余页签一个样
+                im = gold_map(im, A.colour(Image.open(os.path.join(ICON_DIR, "tab_forge.png")), 16).convert("RGBA"))
+            sheet.alpha_composite(im, (16 * i, 0))
         chars += chr(0xE300 + i)
     out = os.path.join(RP, "assets/rpg/textures/font/panel")
     os.makedirs(out, exist_ok=True)

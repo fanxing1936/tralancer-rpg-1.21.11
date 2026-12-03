@@ -13,6 +13,13 @@ from guide_tutorial import _part, _steps, _table
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def _cn(n):
+    """1–99 的中文数字（「走遍二十个」）。"""
+    d = "零一二三四五六七八九"
+    t, u = divmod(n, 10)
+    return (("" if t == 1 else d[t]) + "十" if t else "") + (d[u] if u or not t else "")
+
+
 def section():
     towns = json.load(io.open(os.path.join(HERE, "town_ref", "towns.json"), encoding="utf-8"))
     p = []
@@ -52,8 +59,8 @@ def section():
             "<b>升档熔铸</b>：完美的主件 + 两把同类、同档、完美的祭品 + 下一档主材的一半（钻石 ×2；勇者升史诗再加下界合金锭 ×1），熔成上一档，品质回到精良，淬炼星清零。罪器、图纸武器、首领的传说武器只能当主件，不能当祭品。"
             "不要的装备可以<b>拆解</b>：退回一半主材、1 枚残魂和身上镶的符文、符石、源。</p>" % g))
     gr = [(zh, "危险 " + EX.DANGER[d][0], "第 %d 阶" % EX.DANGER[d][2]) for _k, zh, _en, d, _b in EX.GROUPS]
-    a(_part("y-explore", "见闻录", "旅程页 · 见闻录", "<p>走进一个群系，屏幕中央会提示危险等级与建议的原质阶；第一次进去是<b>初见</b>：一句旁白、阅历和探索点（危险越高给得越多）、货币与残魂。走遍十九个得称号「破碎大陆的旅人」。第一次进一座城镇、每走一千格也给探索点。"
-            "探索点到 %s 各有一份奖励。</p>" % " / ".join(str(m[0]) for m in EX.MILESTONES)
+    a(_part("y-explore", "见闻录", "旅程页 · 见闻录", "<p>走进一个群系，屏幕中央会提示危险等级与建议的原质阶；第一次进去是<b>初见</b>：一句旁白、阅历和探索点（危险越高给得越多）、货币与残魂。走遍%s个得称号「破碎大陆的旅人」。第一次进一座城镇、每走一千格也给探索点。"
+            "探索点到 %s 各有一份奖励。</p>" % (_cn(len(EX.GROUPS)), " / ".join(str(m[0]) for m in EX.MILESTONES))
             + _table(["群系", "危险", "建议"], gr)
             + "<p><b>怪物强度：</b>离城镇 600 格内的怪弱三成、不出精英；2000 格外精英多一倍；危险 III / IV / V 的群系分别加强。两者取较高的一个。</p>"
             + "<p><b>怪物情报：</b>同一种怪杀满 %d 只，解锁它的弱点与掉落，此后打它 +5%%。<b>武器熟练：</b>长剑、短刀、战斧、重锤、长枪、长弓、劲弩各记命中次数，%d / %d / %d 次各升一级，每级伤害 +3%%；重锤一级起打掉目标 3 点护甲。</p>" % ((EX.INTEL_AT,) + EX.MASTERY)))

@@ -78,7 +78,7 @@ def main() -> None:
             print(f"  - {problem}")
         raise SystemExit(1)
     print("drop-policy check PASS")
-    print(f"  {len(suppressed)} vanilla entity loot tables empty; 7 authored tables preserved")
+    print(f"  {len(suppressed)} vanilla entity loot tables empty; {len(CUSTOM_ENTITY_TABLES)} authored tables preserved")
     print("  charged-creeper heads suppressed; ordinary item entities untouched")
 
 

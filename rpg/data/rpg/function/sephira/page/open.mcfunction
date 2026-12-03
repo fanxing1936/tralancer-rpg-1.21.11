@@ -42,9 +42,9 @@ function rpg:sephira/panel/row
 data modify storage rpg:panel ui.actions set value []
 execute if score @s rpg_sef matches 2.. unless score @s rpg_pillar matches 1..3 run data modify storage rpg:panel ui.actions append value {"label":{"text":"选择主柱","color":"#FF8A4A","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_sef_do set 9"}}
 execute if score @s rpg_force matches 1.. run data modify storage rpg:panel ui.actions append value {"label":{"text":"技能","color":"#FFD85A","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_fo_do set 9"}}
+data modify storage rpg:panel ui.actions append value {"label":{"text":"武技","color":"#C9A646","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_art_do set 1"}}
 execute if score @s rpg_sef matches 7.. unless score @s rpg_daath matches 1 run data modify storage rpg:panel ui.actions append value {"label":{"text":"踏入深渊","color":"#AAB4C3","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_sef_do set 30"}}
 execute if score @s rpg_daath matches 1 run data modify storage rpg:panel ui.actions append value {"label":{"text":"再照一次","color":"#AAB4C3","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_sef_do set 30"}}
-data modify storage rpg:panel ui.actions append value {"label":{"text":"武技","color":"#C9A646","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_art_do set 1"}}
 data modify storage rpg:panel ui.actions append value {"label":{"text":"返回面板","color":"#C9A646","bold":true,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_panel set 8"}}
 data modify storage rpg:panel ui.tab set value 1
 function rpg:panel/ui/show with storage rpg:panel ui

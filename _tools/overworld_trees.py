@@ -191,6 +191,8 @@ PLAN = {
     "forest":          ("dense", (2, 4), [("oak_tall", "as", 3), ("broad_small", "as", 3), ("oak_wide", "as", 2), ("broad_small", "birch", 1), ("redwood", "as", 1)]),
     "wildfield":       ("mid", (1, 3), [("broad_small", "cherry", 2), ("broad_small", "birch", 2), ("broad_small", "as", 2), ("broad_small", "yellow", 2),
                                         ("oak_tall", "cherry", 1), ("oak_tall", "birch", 1), ("oak_tall", "as", 1), ("oak_tall", "yellow", 1)]),
+    # 红枫林：原树不改（用户 2026-12-03），树叶靠群系叶色染红；只用阔叶树
+    "maple_forest":    ("dense", (3, 5), [("oak_wide", "as", 3), ("broad_small", "as", 4), ("oak_tall", "as", 3)]),
     "stone_forest":    ("mid", (1, 3), [("broad_small", "as", 3), ("broad_jungle", "as", 1)]),
     # 诡异高原的树不特殊处理：原树叶，颜色随群系染（用户 2026-11-27）
     "warped_plateau":  ("mid", (1, 2), [("broad_small", "as", 3), ("conifer_small", "as", 1), ("oak_tall", "as", 1)]),

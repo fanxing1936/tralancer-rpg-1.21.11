@@ -17,6 +17,7 @@ import re
 import sys
 
 import rpg_ui_style as ui
+import world_loot_spec as WLS
 
 DP = sys.argv[1] if len(sys.argv) > 1 else "../rpg"
 FUNC = os.path.join(DP, "data", "rpg", "function")
@@ -154,6 +155,7 @@ BUY = [  # 铁匠收的 [遗物]：(物品, 几个换 1 枚货币)，常见的�
     ("redstone", 24), ("glowstone_dust", 24), ("breeze_rod", 8), ("blaze_powder", 16), ("ghast_tear", 4),
     ("magma_cream", 12), ("ender_pearl", 8), ("shulker_shell", 4), ("phantom_membrane", 8),
     ("prismarine_shard", 24), ("prismarine_crystals", 16), ("iron_nugget", 24)]
+BUY += WLS.NEUTRAL_BUY  # 中立生物的 [遗物]（鳕鱼、鲑鱼、皮革、竹子、虞美人）
 BOOK_BADGE, BOOK_CURRENCY = 20, 30  # 未立约契约书的价钱
 PO_KEEP = 2                         # 神秘 / 迷途商人每次带几种药水
 SP_KEEP = 2                         # 神秘 / 迷途商人每次带几种特殊材料
@@ -163,6 +165,7 @@ def check_buy():
     """铁匠必须收齐 world_loot_spec 里每种 [遗物]。"""
     import world_loot_spec as W
     drops = set(W.RELIC_MINION) | set(d[0] for _n, mobs, *_r in W.GROUPS.values() for ds in mobs.values() for d in ds)
+    drops |= set(i for i, _n in W.neutral_drops())
     missing = drops - set(i for i, _n in BUY)
     if missing:
         raise SystemExit("merchants: 铁匠没收 %s" % sorted(missing))

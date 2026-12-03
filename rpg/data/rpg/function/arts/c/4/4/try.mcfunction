@@ -2,7 +2,7 @@
 execute unless score @s rpg_au4 matches 3.. run return run function rpg:arts/say {m:"「冲击波」还没解锁：原质页 →「武技」花 1 点技能点"}
 execute if score @s rpg_ac44 > #now rpg_art run return run function rpg:arts/cooling
 scoreboard players operation @s rpg_ac44 = #now rpg_art
-scoreboard players add @s rpg_ac44 100
+scoreboard players add @s rpg_ac44 60
 scoreboard players set @s rpg_art_g4 0
 item modify entity @s hotbar.3 rpg:arts/glint_off
 scoreboard players set #k rpg_art 4

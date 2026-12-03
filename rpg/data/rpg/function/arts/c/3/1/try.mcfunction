@@ -1,7 +1,7 @@
 # 战斧 · 冲撞劈（as/at 玩家）
 execute if score @s rpg_ac31 > #now rpg_art run return run function rpg:arts/cooling
 scoreboard players operation @s rpg_ac31 = #now rpg_art
-scoreboard players add @s rpg_ac31 100
+scoreboard players add @s rpg_ac31 60
 scoreboard players set @s rpg_art_g1 0
 item modify entity @s hotbar.0 rpg:arts/glint_off
 scoreboard players set #k rpg_art 1

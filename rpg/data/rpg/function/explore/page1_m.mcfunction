@@ -3,7 +3,7 @@ data modify storage rpg:panel ui.tab set value 5
 data modify storage rpg:panel ui.body append value {"text":"探索点 ","color":"#9C9A94","bold":false,"italic":false}
 $data modify storage rpg:panel ui.body append value {"text":"$(pt)","color":"#C9A646","bold":true,"italic":false}
 $data modify storage rpg:panel ui.body append value {"text":"　下一份：$(nx)\n","color":"#9C9A94","bold":false,"italic":false}
-$data modify storage rpg:panel ui.body append value {"text":"群系 $(bn) / 19　　城镇 $(tn) / 20\n\n","color":"#9C9A94","bold":false,"italic":false}
+$data modify storage rpg:panel ui.body append value {"text":"群系 $(bn) / 20　　城镇 $(tn) / 20\n\n","color":"#9C9A94","bold":false,"italic":false}
 execute if entity @s[tag=rpg.xb.plains] run data modify storage rpg:panel ui.body append value {"text":"✓ 平原","color":"#E6DFCF","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.xb.plains] run data modify storage rpg:panel ui.body append value {"text":"？ ？？？","color":"#797979","bold":false,"italic":false}
 data modify storage rpg:panel ui.body append value {"text":"　危险 I\n","color":"#4E994E","bold":false,"italic":false}
@@ -60,5 +60,8 @@ execute unless entity @s[tag=rpg.xb.cliffs] run data modify storage rpg:panel ui
 data modify storage rpg:panel ui.body append value {"text":"　危险 II\n","color":"#E8D27A","bold":false,"italic":false}
 execute if entity @s[tag=rpg.xb.sea] run data modify storage rpg:panel ui.body append value {"text":"✓ 海与河","color":"#E6DFCF","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.xb.sea] run data modify storage rpg:panel ui.body append value {"text":"？ ？？？","color":"#797979","bold":false,"italic":false}
+data modify storage rpg:panel ui.body append value {"text":"　危险 I\n","color":"#4E994E","bold":false,"italic":false}
+execute if entity @s[tag=rpg.xb.maple] run data modify storage rpg:panel ui.body append value {"text":"✓ 红枫林","color":"#E6DFCF","bold":true,"italic":false}
+execute unless entity @s[tag=rpg.xb.maple] run data modify storage rpg:panel ui.body append value {"text":"？ ？？？","color":"#797979","bold":false,"italic":false}
 data modify storage rpg:panel ui.body append value {"text":"　危险 I\n","color":"#4E994E","bold":false,"italic":false}
 function rpg:panel/ui/show

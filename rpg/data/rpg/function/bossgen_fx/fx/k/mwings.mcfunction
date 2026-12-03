@@ -1,0 +1,5 @@
+execute if score @s rpg_bg_life matches 76 run data modify entity @s text.text set value ""
+execute if score @s rpg_bg_life matches 72 run data modify entity @s text.text set value ""
+execute if score @s rpg_bg_life matches 68 run data modify entity @s text.text set value ""
+execute if score @s rpg_bg_life matches 64 run data modify entity @s text.text set value ""
+execute if score @s rpg_bg_life matches 60 run data modify entity @s text.text set value ""

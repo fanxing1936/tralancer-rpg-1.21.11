@@ -50,6 +50,15 @@ RESET = [
     command("/function rpg:arts/enter", "执行者直接进入格斗模式（主手要拿着武器）。", "平时用双击 F 进入；这条用来测试。", "背包暂存", "常规"),
     command("/function rpg:arts/exit_if", "执行者在格斗模式里就退出，暂存的东西原样还回。", "玩家卡在格斗模式里时：/execute as <玩家> at <玩家> run function rpg:arts/exit_if。", "背包暂存", "常规"),
     command("/function rpg:town/admin/status", "显示城镇建造进度：建好、排队或在建、放弃的数量。", "无。", "只读", "常规"),
+    command("/function rpg:locate/help", "查找结构的总入口：运行时建的城镇、地标、林中营地、失乐园各点，以及世界生成结构的 /locate 写法。", "必须由玩家执行；坐标点一下会把传送指令填进聊天框。", "只读", "常规"),
+    command("/function rpg:locate/town", "离执行者最近的一座建好的城镇或地标（名字、坐标、直线距离，附带它的林中营地）。", "必须由玩家在主世界执行；城镇在有人走近时才建，没建好的不算。", "只读", "常规"),
+    command("/function rpg:locate/list", "列出全部 20 座城镇（连林中营地）和 4 处地标的坐标或建造状态。", "必须由玩家执行。", "只读", "常规"),
+    command("/function rpg:locate/landmark", "只列 4 处地标（孤堡、尼古拉城堡、湖畔庄园）。", "必须由玩家执行。", "只读", "常规"),
+    command("/function rpg:locate/paradise", "失乐园的伊甸之门与四座河庭坐标，以及找黑石堡垒的 /locate。", "必须由玩家执行。", "只读", "常规"),
+    command("/function rpg:bossgen_fx/debug/saul", "在身前 8 格预演扫罗自然出现的画面：征兆 → 宣告 → 登场 → 退场压缩成约 13 秒，不召唤 BOSS。",
+            "必须由玩家执行。其他 BOSS 把 saul 换成 jacques、pope、usurper、michael、lucifer、hunt、lord1…lord7。", "附近画面", "常规"),
+    command("/function rpg:bossgen_fx/debug/clear", "清掉所有 BOSS 生成的预兆画面。", "预演或测试卡住时使用。", "全部画面", "清理"),
+    command("/locate structure #rpg:groves", "找最近的树丛；#rpg:paradise 找失乐园结构，#rpg:remains 找遗骸，#rpg:all 找本包任意结构。", "原版指令，要在结构所在的维度执行。", "只读", "常规"),
 ]
 
 BOSSES = [

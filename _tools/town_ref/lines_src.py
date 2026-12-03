@@ -148,7 +148,7 @@ add("HO02", "watchman", "有人被拖走了！快追！", "Someone's been dragge
 add("HO03", "priest", "最后那个……它在显形。小心，它不再怕光了。", "That last one... it's taking shape. Careful. It doesn't fear the light any more.", "Tense, warning.")
 add("HO04", "priest", "天亮了。它们回到土里去了。", "Dawn. They've gone back into the earth.", "Exhausted relief.")
 
-# ---------------------------------------------------------------- 初见旁白：第一次走进一个群系（19）
+# ---------------------------------------------------------------- 初见旁白：第一次走进一个群系（20）
 add("EX01", "narrator", "平原上的风一直吹，像在数还有多少人没有回家。", "The wind on the plains never stops, as if counting who has not come home.", "Quiet, first sight of a new land; leave a breath at the end.")
 add("EX02", "narrator", "林子记得每一个走进来的人，也记得没走出去的。", "The forest remembers everyone who walks in, and everyone who never walked out.", "Quiet, first sight of a new land; leave a breath at the end.")
 add("EX03", "narrator", "原野的花开得很乱，好像没人告诉它们世界碎过。", "The wildflowers grow in disorder, as if no one told them the world had broken.", "Quiet, first sight of a new land; leave a breath at the end.")
@@ -168,6 +168,7 @@ add("EX16", "narrator", "大地在这里流血，流成了火。", "Here the lan
 add("EX17", "narrator", "这里打过的仗还没打完，只是人都死了。", "The war fought here has not ended. Only the people have.", "Quiet, first sight of a new land; leave a breath at the end.")
 add("EX18", "narrator", "海崖把大陆的边缘咬得参差不齐。", "The sea cliffs have gnawed the edge of the continent ragged.", "Quiet, first sight of a new land; leave a breath at the end.")
 add("EX19", "narrator", "水从碎裂的大地之间流过，把各国连在一起。", "Water runs between the broken lands and ties the nations together.", "Quiet, first sight of a new land; leave a breath at the end.")
+add("EX20", "narrator", "枫叶红得像余烬，整片林子都在烧，却什么也没有烧尽。", "The maples are red as embers. The whole wood is burning, and nothing is consumed.", "Quiet, first sight of a new land; leave a breath at the end.")
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))

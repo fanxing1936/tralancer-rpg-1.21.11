@@ -2,7 +2,8 @@
 """主世界地形与群系（策划书：TRALANCER 主世界群系策划书，2026-11-26）。
 
 第一期：10000×10000 的大陆，其余全是海；按纬度分气候（北冷南热）；河网与内海；
-平原、森林、原野、雪原、沙漠五个基础群系，加河、滩、海。不保留任何原版结构
+平原、森林、原野、雪原、沙漠五个基础群系，加河、滩、海。
+后来扩到 20 个陆地群系（2026-12-03 加红枫林：凉·中湿格子里怪异度高的一块，地形沿用原野）。不保留任何原版结构
 （新群系不在原版结构的群系标签里，原版结构自然不生成，要塞也一样）。
 
 做法沿用失乐园的研究（docs/TERRAIN-STUDY.md）：
@@ -151,6 +152,7 @@ WAR = (2.7, 3.55, 0.8)                                               # 战争前
 T_EDGES = (-0.5, -0.2, 0.2)                                         # 寒 | 凉 | 温 | 热
 H_EDGES = (-0.12, 0.12)                                               # 干 | 中 | 湿
 W_EDGE = 0.05                                                         # 怪异度：变体
+MAPLE_EDGE = 0.1                                                      # 凉·中湿的格子里怪异度高于此 = 红枫林（约占这一格的 36%，其余仍是原野）
 
 
 def band_lo(v, e, w=0.05): return spline(v, [(e - w, 1.0), (e + w, 0.0)])
@@ -227,7 +229,7 @@ def terrain(g):
     S = {}
     S["plains"] = h0
     S["forest"] = mul(1.3, h0)
-    S["wildfield"] = mul(0.6, h0)
+    S["wildfield"] = mul(0.6, h0)          # 红枫林（凉·中湿·怪异度高）也用这一项：只换群系，不改地形
     S["golden"] = mul(0.9, h0)
     S["lavender"] = add(mul(1.1, h0), lin(un("abs", g.warped(n_creek, 0.8, 40.0, wx, wz)), [(0.0, -5.0), (0.02, -4.0), (0.05, 0.0)]))
     S["snow"] = mul(0.45, h0)
@@ -377,9 +379,9 @@ def noise_settings(g, T):
 B_ = lambda n: "%s:%s" % (NS, n)
 T_BANDS = {"cold": (-1.0, T_EDGES[0]), "cool": (T_EDGES[0], T_EDGES[1]), "mild": (T_EDGES[1], T_EDGES[2]), "hot": (T_EDGES[2], 1.0)}
 H_BANDS = {"dry": (-1.0, H_EDGES[0]), "mid": H_EDGES, "wet": (H_EDGES[1], 1.0)}
-W_BANDS = {"plain": (-1.0, W_EDGE), "odd": (W_EDGE, 1.0)}
+W_BANDS = {"plain": (-1.0, W_EDGE), "odd": (W_EDGE, 1.0), "field": (-1.0, MAPLE_EDGE), "maple": (MAPLE_EDGE, 1.0)}
 GRID = {("cold", "dry", "plain"): "snowfield", ("cold", "dry", "odd"): "glacier_spires", ("cold", "mid", None): "snowfield", ("cold", "wet", None): "geyser_taiga",
-        ("cool", "dry", None): "warped_plateau", ("cool", "mid", None): "wildfield", ("cool", "wet", None): "lavender_forest",
+        ("cool", "dry", None): "warped_plateau", ("cool", "mid", "field"): "wildfield", ("cool", "mid", "maple"): "maple_forest", ("cool", "wet", None): "lavender_forest",
         ("mild", "dry", None): "plains", ("mild", "mid", None): "forest", ("mild", "wet", None): "golden_forest",
         ("hot", "dry", "plain"): "desert", ("hot", "dry", "odd"): "eroded_desert", ("hot", "mid", None): "mesa_valley", ("hot", "wet", None): "stone_forest"}
 SPECIAL = {"sea_cliffs": 0.15, "alpine": 0.3, "alpine_slope": 0.34, "alpine_rock": 0.38, "alpine_cliff": 0.42, "ashwood": 0.5, "volcano": 0.7, "war_front": 0.9}
@@ -408,6 +410,8 @@ BIOMES = {
     "plains": ("plains", None, None, None, None, None, None),
     "forest": ("forest", None, None, None, None, None, None),
     "wildfield": ("meadow", "#8fc95a", "#7cbf4a", "#b57a3a", None, None, None),
+    # 红枫林（2026-12-03）：群系色是红色（用户）——叶色把橡树/深色橡树树叶染红，枯叶色给落叶（leaf_litter）铺一地红，草是偏红的秋色
+    "maple_forest": ("forest", "#c8583c", "#ff2418", "#e8241c", "#9cb4e2", "#efb8a8", None),
     "snowfield": ("snowy_plains", None, None, None, None, None, None),
     "desert": ("desert", None, None, None, None, None, None),
     "lavender_forest": ("flower_forest", "#a98bd6", "#9271c9", "#8a6fb8", "#a9a4ff", "#c8b8ec", ("minecraft:spore_blossom_air", 0.004)),
@@ -430,12 +434,16 @@ BIOMES = {
     "snowy_beach": ("snowy_beach",) + (None,) * 6, "ocean": ("ocean",) + (None,) * 6, "deep_ocean": ("deep_ocean",) + (None,) * 6,
     "frozen_ocean": ("frozen_ocean",) + (None,) * 6,
 }
-TEMPS = {"alpine": 0.4, "alpine_slope": 0.4, "alpine_rock": 0.4, "alpine_cliff": 0.4, "stone_forest": 0.95, "war_front": 0.9, "volcano": 2.0, "ashwood": 1.2, "glacier_spires": 0.0, "warped_plateau": 0.3, "geyser_taiga": 0.1}
+# 水色、水下雾色（只给要改的群系；其余照底子原版群系）
+WATER = {"maple_forest": ("#4a7486", "#2f4c58")}
+TEMPS = {"maple_forest": 0.6, "alpine": 0.4, "alpine_slope": 0.4, "alpine_rock": 0.4, "alpine_cliff": 0.4, "stone_forest": 0.95, "war_front": 0.9, "volcano": 2.0, "ashwood": 1.2, "glacier_spires": 0.0, "warped_plateau": 0.3, "geyser_taiga": 0.1}
 # 植被（各群系；顺序按 VEG_ORDER 统一，避免地物顺序循环）
 VEG = {
     "plains": ["patch_tall_grass_2", "patch_bush", "flower_plains", "patch_grass_plain", "patch_pumpkin", "patch_sugar_cane", "patch_firefly_bush_near_water"],
     "forest": ["forest_flowers", "patch_bush", "flower_default", "patch_grass_forest", "brown_mushroom_normal", "red_mushroom_normal", "patch_leaf_litter", "patch_sugar_cane"],
     "wildfield": ["patch_grass_meadow", "flower_meadow", "wildflowers_meadow", "patch_leaf_litter", "wildflowers_birch_forest", "flower_cherry"],
+    "maple_forest": ["rpg:ow/maple_litter", "rpg:ow/maple_log", "rpg:ow/maple_stump", "patch_grass_forest", "patch_bush", "patch_dry_grass_badlands",
+                     "brown_mushroom_normal", "red_mushroom_normal", "patch_pumpkin", "patch_firefly_bush_near_water"],
     "snowfield": ["patch_grass_badlands", "patch_sugar_cane"],
     "desert": ["patch_dry_grass_desert", "patch_dead_bush_2", "patch_cactus_desert", "patch_sugar_cane_desert"],
     "eroded_desert": ["patch_dry_grass_desert", "patch_dead_bush_2", "rpg:ow/eroded_cactus"],
@@ -457,9 +465,9 @@ VEG = {
 }
 VEG_ORDER = ["patch_tall_grass_2", "patch_bush", "flower_plains", "patch_grass_plain", "forest_flowers", "flower_default", "patch_grass_forest", "patch_grass_meadow", "flower_meadow", "wildflowers_meadow",
              "rpg:ow/gold_wheat", "rpg:ow/lav_flowers", "rpg:ow/warped_veg", "patch_large_fern", "rpg:ow/geyser_snag",
-             "patch_grass_taiga", "patch_grass_badlands", "patch_dry_grass_desert", "patch_dead_bush_2", "patch_dead_bush_badlands",
+             "patch_grass_taiga", "patch_grass_badlands", "patch_dry_grass_desert", "patch_dry_grass_badlands", "patch_dead_bush_2", "patch_dead_bush_badlands",
              "patch_cactus_desert", "patch_cactus_decorated", "rpg:ow/eroded_cactus", "patch_sugar_cane_desert", "rpg:ow/stone_bamboo",
-             "rpg:ow/ash_trunk", "rpg:ow/war_stump", "rpg:ow/war_web", "rpg:ow/war_skull", "patch_berry_bush", "brown_mushroom_normal", "red_mushroom_normal", "patch_pumpkin", "patch_leaf_litter", "wildflowers_birch_forest", "flower_cherry",
+             "rpg:ow/ash_trunk", "rpg:ow/maple_log", "rpg:ow/maple_stump", "rpg:ow/war_stump", "rpg:ow/war_web", "rpg:ow/war_skull", "patch_berry_bush", "brown_mushroom_normal", "red_mushroom_normal", "patch_pumpkin", "patch_leaf_litter", "rpg:ow/maple_litter", "wildflowers_birch_forest", "flower_cherry",
              "patch_sugar_cane", "patch_firefly_bush_near_water", "patch_waterlily", "vines", "seagrass_river", "seagrass_normal", "seagrass_deep", "kelp_cold"]
 WATERY = ("river", "frozen_river", "beach", "snowy_beach", "ocean", "deep_ocean", "frozen_ocean", "stone_forest")
 
@@ -488,6 +496,9 @@ def biomes(g):
         if dry: eff["dry_foliage_color"] = dry
         if sky: _attr(o, "minecraft:visual/sky_color", sky)
         if fog: _attr(o, "minecraft:visual/fog_color", fog)
+        if name in WATER:
+            eff["water_color"] = WATER[name][0]
+            _attr(o, "minecraft:visual/water_fog_color", WATER[name][1])
         if part and part[1] > 0: _attr(o, "minecraft:visual/ambient_particles", [{"particle": {"type": part[0]}, "probability": part[1]}])
         if name in TEMPS: o["temperature"] = TEMPS[name]
         if name == "war_front":
@@ -547,6 +558,17 @@ def features(g):
     CF["crater_lava"] = {"type": "minecraft:lake", "config": {"fluid": {"type": "minecraft:simple_state_provider", "state": S("lava", level=0)},
                                                               "barrier": {"type": "minecraft:simple_state_provider", "state": S("blackstone")}}}
     CF["war_skull"] = _patch([(S("skeleton_skull", rotation=r), 1) for r in (0, 3, 6, 9, 12)], 3, 3)
+    # 红枫林：落叶（leaf_litter 随群系枯叶色染红）铺满林下，倒伏的深色橡木和树桩
+    CF["maple_litter"] = _patch([(S("leaf_litter", facing=f, segment_amount=n), n) for f in ("north", "east", "south", "west") for n in (1, 2, 3, 4)],
+                                64, 7, ["grass_block", "podzol", "coarse_dirt"])
+    CF["maple_log"] = {"type": "minecraft:fallen_tree", "config": {
+        "trunk_provider": {"type": "minecraft:simple_state_provider", "state": S("dark_oak_log", axis="y")},
+        "log_length": {"type": "minecraft:uniform", "min_inclusive": 4, "max_inclusive": 7},
+        "stump_decorators": [],
+        "log_decorators": [{"type": "minecraft:attached_to_logs", "probability": 0.35, "directions": ["up"], "block_provider": {
+            "type": "minecraft:weighted_state_provider", "entries": [{"data": S("leaf_litter", facing=f, segment_amount=3), "weight": 3} for f in ("north", "south")]
+            + [{"data": S("red_mushroom"), "weight": 1}, {"data": S("brown_mushroom"), "weight": 1}]}}]}}
+    CF["maple_stump"] = _column(S("dark_oak_log", axis="y"), 1, 2)
     PF.update({
         "lav_flowers": {"feature": "rpg:ow/lav_flowers", "placement": [{"type": "minecraft:noise_threshold_count", "noise_level": 0.0, "below_noise": 1, "above_noise": 6},
                         {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"}, {"type": "minecraft:biome"}]},
@@ -557,6 +579,18 @@ def features(g):
                           {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"}, {"type": "minecraft:biome"}]},
         "stone_bamboo": _place("minecraft:bamboo_no_podzol", ("count", 3), survive=None, hm="MOTION_BLOCKING"),
         "ash_trunk": _place("rpg:ow/ash_trunk", ("count", 2), survive=None),
+        # 林下的落叶：树丛（地表结构阶段）先长好了，地表高度落在树冠上——从那里往下穿过树叶和树干找到地面再铺
+        "maple_litter": {"feature": "rpg:ow/maple_litter", "placement": [{"type": "minecraft:count", "count": 10}, {"type": "minecraft:in_square"},
+                         {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+                         {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 32,
+                          "target_condition": {"type": "minecraft:all_of", "predicates": [{"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                                               {"type": "minecraft:matching_blocks", "offset": [0, -1, 0], "blocks": ["minecraft:grass_block", "minecraft:podzol", "minecraft:coarse_dirt"]}]},
+                          "allowed_search_condition": {"type": "minecraft:any_of", "predicates": [{"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                                                       {"type": "minecraft:matching_block_tag", "tag": "minecraft:leaves"}, {"type": "minecraft:matching_block_tag", "tag": "minecraft:logs"},
+                                                       {"type": "minecraft:matching_blocks", "blocks": ["minecraft:vine", "minecraft:dark_oak_fence", "minecraft:nether_brick_fence", "minecraft:spruce_fence"]}]}},
+                         {"type": "minecraft:biome"}]},
+        "maple_log": _place("rpg:ow/maple_log", ("rare", 3)),
+        "maple_stump": _place("rpg:ow/maple_stump", ("rare", 4)),
         "war_stump": _place("rpg:ow/war_stump", ("count", 1), survive=None),
         "war_web": {"feature": "rpg:ow/war_web", "placement": [{"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:in_square"},
                     {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"}, {"type": "minecraft:biome"}]},
@@ -654,6 +688,8 @@ def surface(vanilla_rule):
         cond(bio("wildfield"), green(0.30)),
         cond(bio("lavender_forest"), seq(cond(nt(A, 0.45, 9.0), rooted), cond(nt(Bn, 0.48, 9.0), podzol), grass)),
         # 丰饶森林：成片的耕地，上面由 rpg:ow/gold_wheat 种满成熟小麦（用户 2026-11-26）
+        # 红枫林：草地里夹着灰化土和砂土（落叶底下的地皮）
+        cond(bio("maple_forest"), seq(cond(nt(A, 0.40, 9.0), podzol), cond(nt(Bn, 0.46, 9.0), coarse), grass)),
         cond(bio("golden_forest"), seq(cond(no(steep), cond(nt("rpg:ow/field", q(60), 9.0), b("farmland", moisture=7))), cond(nt(A, 0.46, 9.0), coarse), grass)),
         green(0.40))
     under = seq(cond(bio("desert", "beach", "snowy_beach", "eroded_desert"), sand),

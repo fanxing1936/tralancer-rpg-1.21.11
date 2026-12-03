@@ -4,7 +4,7 @@
   * 双击 F 进入、Shift+F 退出。进入时除护甲外全部暂存（rpg:arts p<id>），主手 / 副手武器的「本体」存进 storage，
     快捷栏 1–5 放主武器的技能镜像（物品栏里显示技能图标，拿在手里还是武器），第 9 格放主武器本体的镜像（右键用武器原本的主动技），
     6–8 空着；副手放副武器的镜像。镜像带 rpg_art:{sid,k}，退出即作废。
-  * 选中 1–5 格再右键放技能（用户 2026-12-02「1-5 任务栏技能使用改成右键使用」），各 5 秒冷却；1.5 秒内接下一招算连招（每多一招 +15%）；
+  * 选中 1–5 格再右键放技能（用户 2026-12-02「1-5 任务栏技能使用改成右键使用」），各 3 秒冷却（12-03 从 5 秒改）；1.5 秒内接下一招算连招（每多一招 +15%）；
     12345 / 54321 打出高阶连招（8 秒内置冷却）；出招硬直 0.4 秒，期间的输入缓存一个。
   * F：主副武器互换，放切手技（切入的武器 × 上一招的定位，5 秒冷却）。离地时放空中版本（视线压到向下 35°）。
   * 技能 1 一开始就有，2–5 各花 1 点原质技能点（原质页「武技」）。
@@ -764,28 +764,44 @@ def pages():
     fill = ["data modify storage rpg:arts pg set value {}",
             "scoreboard players add @s rpg_sp 0",
             "execute store result storage rpg:arts pg.sp int 1 run scoreboard players get @s rpg_sp"]
+    # 和力的技能页同一套状态色（add_force：C_LOCK 灰 / C_BODY 可学 / 树色 已学）：
+    # 类名与按钮 s<c>：学了额外招数 → 武技金，没学但有技能点 → 正文色，没点 → 灰；招名 m<c><k>：解锁了正文色，没解锁灰
     for c in A.CL:
         fill += ["scoreboard players add @s %s 0" % au(c),
-                 "execute store result storage rpg:arts pg.c%d int 1 run scoreboard players get @s %s" % (c, au(c))]
+                 "execute store result storage rpg:arts pg.c%d int 1 run scoreboard players get @s %s" % (c, au(c)),
+                 "data modify storage rpg:arts pg.s%d set value \"%s\"" % (c, A.C_DIM),
+                 "execute if score @s rpg_sp matches 1.. run data modify storage rpg:arts pg.s%d set value \"%s\"" % (c, A.C_BODY),
+                 "execute if score @s %s matches 1.. run data modify storage rpg:arts pg.s%d set value \"%s\"" % (au(c), c, A.C_TAG)]
+        for k in range(2, 6):
+            fill += ["data modify storage rpg:arts pg.m%d%d set value \"%s\"" % (c, k, A.C_DIM),
+                     "execute if score @s %s matches %d.. run data modify storage rpg:arts pg.m%d%d set value \"%s\"" % (au(c), k - 1, c, k, A.C_BODY)]
     fn("page/fill", fill)
-    body = [t("技能点 ", A.C_MUTED), t("$(sp)", "#C9A646", True), t("\n"),
-            t("拿着武器双击 F 进入格斗模式，Shift+F 退出。选中 1–5 格再右键放主手武器的技能（各 5 秒冷却），第 9 格右键用武器原本的主动技，F 换成副手武器并放切手技。"
-              "1.5 秒内接下一招算连招；按 12345 或 54321 打满五招是高阶连招（之后 8 秒内置冷却）。", A.C_BODY), t("\n"),
-            t("每类武器第 1 招自带，第 2–5 招按顺序各花 1 点技能点解锁。按钮上的数是已解锁的额外招数（满 4）。", "#797979")]
+    # 版式照力的技能页（add_force.pages）：技能点行 → 灰色说明 → 逐条内容（名字状态色加粗、数灰、招名正文色 / 未解锁灰）
+    body = [t("技能点 ", A.C_MUTED), t("$(sp)", A.C_TAG, True), t("\n"),
+            t(("拿着武器双击 F 进入格斗模式，Shift+F 退出。选中 1–5 格右键放技能（各 %d 秒冷却），第 9 格右键用武器原本的主动技，F 换副手并放切手技。"
+               "1.5 秒内接下一招算连招，12345 或 54321 打满是高阶连招（之后 %d 秒内置冷却）。第 1 招自带，第 2–5 招按顺序各 1 点技能点。")
+              % (A.COOLDOWN // 20, A.HI_CD // 20), "#797979"), t("\n")]
     actions = []
     for c, key, name, sk, hi, sw, desc, hdesc, sdesc in A.CLASSES:
+        body += [t("\n"), {"text": name, "color": "$(s%d)" % c, "bold": True, "italic": False}, t("  $(c%d)/4　" % c, A.C_MUTED),
+                 t(sk[0], A.C_BODY)]
+        for k in range(2, 6):
+            body += [t(" · ", A.C_MUTED), {"text": sk[k - 1], "color": "$(m%d%d)" % (c, k), "bold": False, "italic": False}]
         tip = ["", t(name, A.C_TAG, True)]
         for k in range(5):
             tip += [t("\n%d %s" % (k + 1, sk[k]), A.C_BODY, True), t("  " + desc[k], A.C_MUTED)]
         tip += [t("\n正序 " + hi[0], "#FFD85A", True), t("  " + hdesc[0], A.C_MUTED),
-                t("\n逆序 " + hi[1], "#FFD85A", True), t("  " + hdesc[1], A.C_MUTED)]
-        actions.append({"label": {"text": "%s  $(c%d)/4  ＋" % (name, c), "color": A.C_BODY, "bold": True, "italic": False},
+                t("\n逆序 " + hi[1], "#FFD85A", True), t("  " + hdesc[1], A.C_MUTED),
+                t("\n第 2–5 招按顺序各 1 点技能点", "#797979")]
+        actions.append({"label": {"text": "%s $(c%d)/4 ＋" % (name, c), "color": "$(s%d)" % c, "bold": True, "italic": False},
                         "tooltip": tip, "width": 150,
                         "action": {"type": "minecraft:run_command", "command": "/trigger %s set %d" % (A.DO, 10 + c)}})
-    actions.append({"label": t("返回原质", "#C9A646", True), "width": 150,
+    actions.append({"label": t("返回原质", A.C_TAG, True), "width": 150,
                     "action": {"type": "minecraft:run_command", "command": "/trigger rpg_sef_do set 20"}})
+    # 顶上的页签条和力的技能页一样（add_panel_v2.force_bars 在本脚本之前跑、够不着这页，这里直接用它的 tab_bar）
+    import add_panel_v2 as PV
     doc = {"type": "minecraft:multi_action", "title": ["", t("技能 · ", A.C_MUTED), t("武技", A.C_TAG, True)],
-           "body": {"type": "minecraft:plain_message", "width": 330, "contents": [""] + body},
+           "body": [PV.tab_bar(3), {"type": "minecraft:plain_message", "width": 330, "contents": [""] + body}],
            "actions": actions, "columns": 2, "can_close_with_escape": True, "pause": False,
            "after_action": "close", "exit_action": {"label": t("合上", A.C_MUTED)}}
     fn("page/show", ["function %s/page/fill" % P, "function %s/page/p with storage rpg:arts pg" % P])
@@ -890,15 +906,29 @@ def patches():
             patch_top(rel, "function rpg:arts/exit_if")
             done += 1
     assert done >= 4, "退出补丁只打上了 %d 处" % done
-    # 原质页加「武技」按钮（放在「返回面板」之前）
+    # 原质页加「武技」按钮：紧跟「技能」（力的技能页），两个技能入口挨着；没有「技能」那行就放在「返回面板」之前
+    btn = {"label": t("武技", A.C_TAG, True), "action": {"type": "minecraft:run_command", "command": "/trigger %s set 1" % A.DO}}
     rel = "sephira/page/open.mcfunction"
     s = read(rel)
-    if "%s set 1\"" % A.DO not in s and "rpg_art_do set 1" not in s:
+    if "rpg_art_do set 1" not in s:
         lines = s.split("\n")
-        at = next(i for i, l in enumerate(lines) if "返回面板" in l and "ui.actions append" in l)
-        btn = {"label": t("武技", A.C_TAG, True), "action": {"type": "minecraft:run_command", "command": "/trigger %s set 1" % A.DO}}
+        at = next((i + 1 for i, l in enumerate(lines) if "rpg_fo_do set 9" in l and "ui.actions append" in l), None)
+        if at is None:
+            at = next(i for i, l in enumerate(lines) if "返回面板" in l and "ui.actions append" in l)
         lines.insert(at, "data modify storage rpg:panel ui.actions append value " + J(btn))
         write(rel, "\n".join(lines))
+    # 武技页顶上亮的是「力」页签：没觉醒的人点「力」看到的说明页也要能进武技（加了按钮，默认的「‹ 生命之树」就得自己补上）
+    rel = "panel/v2/force.mcfunction"
+    if os.path.exists(os.path.join(FUNC, rel)):
+        s = read(rel)
+        show = "function rpg:panel/ui/show with storage rpg:panel ui"
+        if "rpg_art_do set 1" not in s:
+            assert show in s, "panel/v2/force 里找不到 ui/show"
+            back = {"label": {"text": "‹ 生命之树", "color": "#9C9A94", "bold": False, "italic": False},
+                    "action": {"type": "minecraft:run_command", "command": "/trigger rpg_panel set 8"}}
+            add = ("data modify storage rpg:panel ui.actions append value " + J(btn) + "\n"
+                   "data modify storage rpg:panel ui.actions append value " + J(back) + "\n")
+            write(rel, s.replace(show, add + show, 1))
 
 
 def main():

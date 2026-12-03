@@ -8,6 +8,7 @@ make_boxes.py 在构建中段运行，只收当时已有的 give 行；世界掉
   [锻造原料] [遗物] [世界材料] [罪印碎片] [锻造图纸] [圣力魔力] [试炼物资]
 物品组件直接读掉落表 / give 行，和掉落的一模一样。结尾扫一遍全部掉落表：凡是带自定义名字、箱里没有的物品，构建就失败。
 """
+import functools
 import glob
 import io
 import json
@@ -90,6 +91,105 @@ def give_items(rel):
     return out
 
 
+# ---------------------------------------------------------------- 补漏（用户 2026-12-03「把之前没有加进 box 的都写进 box」）
+# make_boxes 只收构建中段已有的 give 行；之后的生成器又写了不少只靠 give 发放的物品（路径凭证、已立约契约书、城镇物资……），
+# 掉落表扫描也看不到它们。这里扫一遍全部函数里的 give 行，凡是带自定义名字、箱里还没有的，按来路装箱。
+GAP = [  # (函数路径前缀, 箱子颜色, 箱名)，先匹配先用
+    ("command/give/", "cyan", "符石符文"),
+    ("pact/book/", "black", "已立约契约"),
+    ("paths/", "purple", "路径凭证"),
+    ("town/", "orange", "城镇物资"),
+    ("", "white", "其他物品"),
+]
+TXT = re.compile(r'"?text"?:"((?:[^"\\]|\\.)*)"')
+
+
+def name_text(snbt):
+    got = TXT.findall(snbt)
+    return "".join(got) if got else snbt.strip("\"'")
+
+
+def box_names(src):
+    """箱子函数里每件物品的名字（custom_name 整段的文字拼起来）"""
+    out = set()
+    for m in re.finditer(r'custom_name"?[=:]', src):
+        i = m.end()
+        if i >= len(src) or src[i] != "[":
+            continue
+        d, j = 0, i
+        for j in range(i, len(src)):
+            d += src[j] == "["
+            d -= src[j] == "]"
+            if d == 0:
+                break
+        out.add(name_text(src[i:j + 1]))
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def all_gives():
+    """→ [(名字, 函数相对路径, 物品 id, 组件 SNBT)]，按路径排序；同名只取第一件；名字里带宏参数的跳过。"""
+    out, seen = [], set()
+    for path in sorted(glob.glob(os.path.join(FUNC, "**", "*.mcfunction"), recursive=True)):
+        rel = os.path.relpath(path, FUNC).replace("\\", "/")
+        if rel.startswith("command/give/box"):
+            continue
+        for line in io.open(path, encoding="utf-8"):
+            line = re.sub(r"^\$?execute .*? run (?=give )", "", line.strip().lstrip("$"))
+            if not line.startswith("give ") or ("custom_name" not in line and "item_name" not in line):
+                continue
+            try:
+                parsed = B.parse_give(line)
+            except Exception:
+                parsed = None
+            if not parsed or parsed[1] is None:
+                continue
+            name, parts = None, []
+            for n, v, neg, _s in parsed[1].entries:
+                if v is None or neg:
+                    continue
+                key = n if ":" in n else "minecraft:" + n
+                parts.append('"%s":%s' % (key, v.dump()))
+                if key == "minecraft:custom_name" or (key == "minecraft:item_name" and name is None):
+                    name = name_text(v.dump())
+            if not name or "$(" in name or "$(" in "".join(parts) or name in seen:
+                continue
+            seen.add(name)
+            out.append((name, rel, parsed[0] if ":" in parsed[0] else "minecraft:" + parsed[0], "{" + ",".join(parts) + "}"))
+    return out
+
+
+def item_span(src, at):
+    """at 落在某个 item:{…} 里 → 这段 {…} 的 (起, 止)"""
+    i = src.rfind("item:{", 0, at) + len("item:")
+    d = 0
+    for j in range(i, len(src)):
+        d += src[j] == "{"
+        d -= src[j] == "}"
+        if d == 0:
+            return i, j + 1
+    raise ValueError("unbalanced box item")
+
+
+def refresh_sealed(src):
+    """箱里的七件封印罪物是 make_boxes 时的旧版（「封印罪物 · 路西法」），之后被改名、改说明：换成现在发放的那一件。"""
+    n = 0
+    for k in range(1, 8):
+        cur = give_items("inquest/give/relic%d" % k)
+        if not cur:
+            continue
+        iid, comps = cur[0]
+        name = next(n for n, rel, _i, _c in all_gives() if rel == "inquest/give/relic%d.mcfunction" % k)
+        lord = name.split("]")[-1].split("·")[0].strip()       # 「[封印罪物] 路西法 · 傲慢」→ 路西法
+        at = src.find('"封印罪物 · %s"' % lord)
+        if at < 0:
+            continue
+        a, b = item_span(src, at)
+        src = src[:a] + '{id:"%s",count:1,components:%s}' % (iid, comps) + src[b:]
+        n += 1
+    return src, n
+
+
 def stack(iid, comps, want):
     m = re.search(r'"minecraft:max_stack_size":(\d+)', comps)
     base = iid.split(":")[-1]
@@ -118,6 +218,7 @@ def main():
             for d in ds:
                 if W.RELIC + d[1] not in prod:
                     prod.append(W.RELIC + d[1])
+    prod += [W.RELIC + n for _i, n in W.neutral_drops() if W.RELIC + n not in prod]
     prod += [W.RELIC + n for n in ("铁粒", "禁果", "血泥", "断羽", "达阿特的碎镜")]
     world = ["[货币]精英徽记", "[锻造]图纸碎片"] + ["[锻造]" + v[0] for v in WI.SPECIAL.values()]
     shards = ["[恶魔]罪印碎片 · " + p["who"] for p in ui.PILLARS]
@@ -144,7 +245,24 @@ def main():
     boxes += 1
 
     s = io.open(BOX, encoding="utf-8").read()
-    s = s.split(MARK)[0].rstrip("\n") + "\n\n" + "\n".join(lines)
+    head, sealed = refresh_sealed(s.split(MARK)[0].rstrip("\n"))
+    # 补漏：箱里（含上面各类）还没有的 give 物品，按来路装箱
+    have = box_names(head + "\n" + "\n".join(lines))
+    gap = {}
+    for name, rel, iid, comps in all_gives():
+        if name in have:
+            continue
+        key = next(g for g in GAP if rel.startswith(g[0]))
+        gap.setdefault(key, []).append((iid, comps, stack(iid, comps, 1)))
+    for key in GAP:
+        if key in gap:
+            emit(lines, key[1], key[2], gap[key])
+            kinds += len(gap[key])
+            boxes += (len(gap[key]) + SLOTS - 1) // SLOTS
+    s = head + "\n\n" + "\n".join(lines)
+    left = [n for n, _r, _i, _c in all_gives() if n not in box_names(s)]
+    if left:
+        raise SystemExit("give boxes: 有 give 行、却没装箱的物品 %s" % left)
     # 覆盖核对：每件带自定义名字的掉落都要在箱里（只比本名，前面的图标字形与 [前缀] 不算）
     gone = [n for n in loot if n not in placed and '"%s"' % re.sub(r"^.*?\]", "", n) not in s and ('"text":"%s"' % re.sub(r"^.*?\]", "", n)) not in s
             and re.sub(r"^.*?\]", "", n) not in s]
@@ -152,7 +270,8 @@ def main():
         raise SystemExit("give boxes: 没装箱的掉落物 %s" % gone)
     with io.open(BOX, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(s.rstrip("\n") + "\n")
-    print("give boxes: +%d boxes, %d kinds; %d named loot items all covered" % (boxes, kinds, len(loot)))
+    print("give boxes: +%d boxes, %d kinds; %d named loot items all covered; %d give-only items added (%s); %d sealed relics refreshed"
+          % (boxes, kinds, len(loot), sum(len(v) for v in gap.values()), ", ".join("%s %d" % (k[2], len(v)) for k, v in gap.items()), sealed))
 
 
 def emit(lines, colour, label, items):
