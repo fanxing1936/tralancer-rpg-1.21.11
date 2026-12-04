@@ -1,5 +1,6 @@
 # tutorial_house（旋转 none）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-2 ~21 ~35 ~22 minecraft:air replace #rpg:town_clear
+function rpg:town/be/tutorial_house/none
 $place template rpg:town/tutorial_house$(sfx) ~ ~ ~ none
 fill ~10 ~-1 ~3 ~10 ~-16 ~4 minecraft:cobbled_deepslate replace #rpg:town_soft
 fill ~10 ~-17 ~3 ~10 ~-32 ~4 minecraft:cobbled_deepslate replace #rpg:town_soft

@@ -1,5 +1,6 @@
 # survival_2（旋转 counterclockwise_90）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-18 ~22 ~36 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/survival_2/ccw
 $place template rpg:town/survival_2$(sfx) ~ ~ ~ counterclockwise_90
 fill ~4 ~-1 ~-12 ~16 ~-16 ~-4 minecraft:cobblestone replace #rpg:town_soft
 fill ~4 ~-17 ~-12 ~16 ~-32 ~-4 minecraft:cobblestone replace #rpg:town_soft

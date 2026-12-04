@@ -1,0 +1,25 @@
+# lone_fort 脚下的土坡（positioned 结构原点）
+fill ~0 ~0 ~0 ~140 ~0 ~122 minecraft:grass_block replace #rpg:town_soft
+fill ~-1 ~-1 ~-1 ~141 ~-1 ~123 minecraft:grass_block replace #rpg:town_soft
+fill ~-2 ~-2 ~-2 ~142 ~-2 ~124 minecraft:grass_block replace #rpg:town_soft
+fill ~-3 ~-3 ~-3 ~143 ~-3 ~125 minecraft:grass_block replace #rpg:town_soft
+fill ~-4 ~-4 ~-4 ~144 ~-4 ~126 minecraft:grass_block replace #rpg:town_soft
+fill ~-5 ~-5 ~-5 ~145 ~-5 ~127 minecraft:grass_block replace #rpg:town_soft
+fill ~-6 ~-6 ~-6 ~146 ~-6 ~128 minecraft:grass_block replace #rpg:town_soft
+fill ~-7 ~-7 ~-7 ~147 ~-7 ~129 minecraft:grass_block replace #rpg:town_soft
+fill ~-8 ~-8 ~-8 ~148 ~-8 ~130 minecraft:grass_block replace #rpg:town_soft
+fill ~-9 ~-9 ~-9 ~149 ~-9 ~131 minecraft:grass_block replace #rpg:town_soft
+fill ~-10 ~-10 ~-10 ~150 ~-10 ~132 minecraft:grass_block replace #rpg:town_soft
+fill ~-11 ~-11 ~-11 ~151 ~-11 ~133 minecraft:grass_block replace #rpg:town_soft
+fill ~-12 ~-12 ~-12 ~152 ~-12 ~134 minecraft:grass_block replace #rpg:town_soft
+fill ~-13 ~-13 ~-13 ~153 ~-13 ~135 minecraft:grass_block replace #rpg:town_soft
+fill ~-14 ~-14 ~-14 ~154 ~-14 ~136 minecraft:grass_block replace #rpg:town_soft
+fill ~-15 ~-15 ~-15 ~155 ~-15 ~137 minecraft:grass_block replace #rpg:town_soft
+fill ~-16 ~-16 ~-16 ~156 ~-16 ~138 minecraft:grass_block replace #rpg:town_soft
+fill ~-17 ~-17 ~-17 ~157 ~-17 ~139 minecraft:grass_block replace #rpg:town_soft
+fill ~-18 ~-18 ~-18 ~158 ~-18 ~140 minecraft:grass_block replace #rpg:town_soft
+fill ~-19 ~-19 ~-19 ~159 ~-19 ~141 minecraft:grass_block replace #rpg:town_soft
+fill ~-20 ~-20 ~-20 ~160 ~-20 ~142 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-21 ~-21 ~161 ~-21 ~143 minecraft:grass_block replace #rpg:town_soft
+fill ~-22 ~-22 ~-22 ~162 ~-22 ~144 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-23 ~-23 ~163 ~-23 ~145 minecraft:grass_block replace #rpg:town_soft

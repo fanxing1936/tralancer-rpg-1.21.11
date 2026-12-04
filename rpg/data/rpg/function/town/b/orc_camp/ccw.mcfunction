@@ -2,6 +2,7 @@
 fill ~-2 ~-2 ~-34 ~29 ~29 ~-3 minecraft:air replace #rpg:town_clear
 fill ~-2 ~30 ~-34 ~29 ~40 ~-3 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~-2 ~29 ~40 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/orc_camp/ccw
 $place template rpg:town/orc_camp$(sfx) ~ ~ ~ counterclockwise_90
 fill ~15 ~-1 ~-16 ~15 ~-16 ~-16 minecraft:smooth_sandstone replace #rpg:town_soft
 fill ~15 ~-17 ~-16 ~15 ~-32 ~-16 minecraft:smooth_sandstone replace #rpg:town_soft

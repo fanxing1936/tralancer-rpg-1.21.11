@@ -1,6 +1,7 @@
 # survival_4（旋转 none）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-2 ~14 ~34 ~29 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~30 ~14 ~34 ~37 minecraft:air replace #rpg:town_clear
+function rpg:town/be/survival_4/none
 $place template rpg:town/survival_4$(sfx) ~ ~ ~ none
 fill ~5 ~-1 ~3 ~7 ~-16 ~31 minecraft:cobblestone replace #rpg:town_soft
 fill ~5 ~-17 ~3 ~7 ~-32 ~31 minecraft:cobblestone replace #rpg:town_soft

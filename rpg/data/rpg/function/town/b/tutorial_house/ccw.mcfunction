@@ -1,5 +1,6 @@
 # tutorial_house（旋转 counterclockwise_90）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-21 ~22 ~35 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/tutorial_house/ccw
 $place template rpg:town/tutorial_house$(sfx) ~ ~ ~ counterclockwise_90
 fill ~4 ~-1 ~-16 ~5 ~-16 ~-16 minecraft:cobbled_deepslate replace #rpg:town_soft
 fill ~4 ~-17 ~-16 ~5 ~-32 ~-16 minecraft:cobbled_deepslate replace #rpg:town_soft

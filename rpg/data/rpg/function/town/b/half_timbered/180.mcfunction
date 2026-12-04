@@ -5,6 +5,7 @@ fill ~-36 ~-2 ~-26 ~-5 ~32 ~2 minecraft:air replace #rpg:town_clear
 fill ~-36 ~33 ~-26 ~-5 ~50 ~2 minecraft:air replace #rpg:town_clear
 fill ~-4 ~-2 ~-58 ~2 ~50 ~-27 minecraft:air replace #rpg:town_clear
 fill ~-4 ~-2 ~-26 ~2 ~50 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/half_timbered/180
 $place template rpg:town/half_timbered$(sfx) ~ ~ ~ 180
 fill ~-21 ~-1 ~-52 ~-19 ~-16 ~-40 minecraft:cobblestone replace #rpg:town_soft
 fill ~-21 ~-17 ~-52 ~-19 ~-32 ~-40 minecraft:cobblestone replace #rpg:town_soft

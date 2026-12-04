@@ -1,0 +1,25 @@
+# orc_camp 脚下的土坡（positioned 结构原点）
+fill ~-32 ~1 ~-27 ~0 ~1 ~0 minecraft:grass_block replace #rpg:town_soft
+fill ~-33 ~0 ~-28 ~1 ~0 ~1 minecraft:grass_block replace #rpg:town_soft
+fill ~-34 ~-1 ~-29 ~2 ~-1 ~2 minecraft:grass_block replace #rpg:town_soft
+fill ~-35 ~-2 ~-30 ~3 ~-2 ~3 minecraft:grass_block replace #rpg:town_soft
+fill ~-36 ~-3 ~-31 ~4 ~-3 ~4 minecraft:grass_block replace #rpg:town_soft
+fill ~-37 ~-4 ~-32 ~5 ~-4 ~5 minecraft:grass_block replace #rpg:town_soft
+fill ~-38 ~-5 ~-33 ~6 ~-5 ~6 minecraft:grass_block replace #rpg:town_soft
+fill ~-39 ~-6 ~-34 ~7 ~-6 ~7 minecraft:grass_block replace #rpg:town_soft
+fill ~-40 ~-7 ~-35 ~8 ~-7 ~8 minecraft:grass_block replace #rpg:town_soft
+fill ~-41 ~-8 ~-36 ~9 ~-8 ~9 minecraft:grass_block replace #rpg:town_soft
+fill ~-42 ~-9 ~-37 ~10 ~-9 ~10 minecraft:grass_block replace #rpg:town_soft
+fill ~-43 ~-10 ~-38 ~11 ~-10 ~11 minecraft:grass_block replace #rpg:town_soft
+fill ~-44 ~-11 ~-39 ~12 ~-11 ~12 minecraft:grass_block replace #rpg:town_soft
+fill ~-45 ~-12 ~-40 ~13 ~-12 ~13 minecraft:grass_block replace #rpg:town_soft
+fill ~-46 ~-13 ~-41 ~14 ~-13 ~14 minecraft:grass_block replace #rpg:town_soft
+fill ~-47 ~-14 ~-42 ~15 ~-14 ~15 minecraft:grass_block replace #rpg:town_soft
+fill ~-48 ~-15 ~-43 ~16 ~-15 ~16 minecraft:grass_block replace #rpg:town_soft
+fill ~-49 ~-16 ~-44 ~17 ~-16 ~17 minecraft:grass_block replace #rpg:town_soft
+fill ~-50 ~-17 ~-45 ~18 ~-17 ~18 minecraft:grass_block replace #rpg:town_soft
+fill ~-51 ~-18 ~-46 ~19 ~-18 ~19 minecraft:grass_block replace #rpg:town_soft
+fill ~-52 ~-19 ~-47 ~20 ~-19 ~20 minecraft:grass_block replace #rpg:town_soft
+fill ~-53 ~-20 ~-48 ~21 ~-20 ~21 minecraft:grass_block replace #rpg:town_soft
+fill ~-54 ~-21 ~-49 ~22 ~-21 ~22 minecraft:grass_block replace #rpg:town_soft
+fill ~-55 ~-22 ~-50 ~23 ~-22 ~23 minecraft:grass_block replace #rpg:town_soft

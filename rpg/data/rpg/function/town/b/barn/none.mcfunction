@@ -7,6 +7,7 @@ fill ~-2 ~-2 ~62 ~29 ~35 ~62 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-2 ~44 ~35 ~29 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~30 ~44 ~35 ~61 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~62 ~44 ~35 ~62 minecraft:air replace #rpg:town_clear
+function rpg:town/be/barn/none
 $place template rpg:town/barn$(sfx) ~ ~ ~ none
 fill ~21 ~-1 ~0 ~28 ~-16 ~0 minecraft:andesite replace #rpg:town_soft
 fill ~21 ~-17 ~0 ~28 ~-32 ~0 minecraft:andesite replace #rpg:town_soft

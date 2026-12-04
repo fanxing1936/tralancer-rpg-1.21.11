@@ -5,6 +5,7 @@ fill ~-34 ~-2 ~-18 ~-3 ~45 ~2 minecraft:air replace #rpg:town_clear
 fill ~-34 ~46 ~-18 ~-3 ~48 ~2 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~-50 ~2 ~48 ~-19 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~-18 ~2 ~48 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/old_fiefdom/180
 $place template rpg:town/old_fiefdom$(sfx) ~ ~ ~ 180
 fill ~-26 ~-1 ~-31 ~-25 ~-16 ~-31 minecraft:andesite replace #rpg:town_soft
 fill ~-26 ~-17 ~-31 ~-25 ~-32 ~-31 minecraft:andesite replace #rpg:town_soft

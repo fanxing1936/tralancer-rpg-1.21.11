@@ -4,6 +4,7 @@ fill ~-2 ~30 ~-2 ~29 ~53 ~29 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~30 ~29 ~53 ~31 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-2 ~39 ~53 ~29 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~30 ~39 ~53 ~31 minecraft:air replace #rpg:town_clear
+function rpg:town/be/serene_manor/none
 $place template rpg:town/serene_manor$(sfx) ~ ~ ~ none
 fill ~16 ~-1 ~3 ~16 ~-16 ~3 minecraft:andesite replace #rpg:town_soft
 fill ~16 ~-17 ~3 ~16 ~-32 ~3 minecraft:andesite replace #rpg:town_soft

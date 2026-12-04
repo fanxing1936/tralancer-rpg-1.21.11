@@ -5,6 +5,7 @@ fill ~-2 ~-2 ~-51 ~26 ~32 ~-20 minecraft:air replace #rpg:town_clear
 fill ~-2 ~33 ~-51 ~26 ~56 ~-20 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~-19 ~26 ~48 ~2 minecraft:air replace #rpg:town_clear
 fill ~-2 ~49 ~-19 ~26 ~56 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/medieval_street/ccw
 $place template rpg:town/medieval_street$(sfx) ~ ~ ~ counterclockwise_90
 fill ~8 ~-1 ~-79 ~19 ~-16 ~-79 minecraft:cobblestone replace #rpg:town_soft
 fill ~8 ~-17 ~-79 ~19 ~-32 ~-79 minecraft:cobblestone replace #rpg:town_soft

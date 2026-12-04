@@ -1,5 +1,6 @@
 # green_house_big（旋转 counterclockwise_90）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-23 ~26 ~34 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/green_house_big/ccw
 $place template rpg:town/green_house_big$(sfx) ~ ~ ~ counterclockwise_90
 fill ~20 ~-1 ~-15 ~20 ~-16 ~-15 minecraft:cobblestone replace #rpg:town_soft
 fill ~20 ~-17 ~-15 ~20 ~-32 ~-15 minecraft:cobblestone replace #rpg:town_soft

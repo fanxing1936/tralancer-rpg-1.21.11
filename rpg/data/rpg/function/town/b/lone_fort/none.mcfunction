@@ -55,6 +55,7 @@ fill ~126 ~-2 ~62 ~142 ~57 ~93 minecraft:air replace #rpg:town_clear
 fill ~126 ~58 ~62 ~142 ~84 ~93 minecraft:air replace #rpg:town_clear
 fill ~126 ~-2 ~94 ~142 ~59 ~124 minecraft:air replace #rpg:town_clear
 fill ~126 ~60 ~94 ~142 ~84 ~124 minecraft:air replace #rpg:town_clear
+function rpg:town/be/lone_fort/none
 $place template rpg:town/lone_fort$(sfx) ~ ~ ~ none
 fill ~121 ~-1 ~75 ~121 ~-16 ~76 minecraft:cobblestone replace #rpg:town_soft
 fill ~121 ~-17 ~75 ~121 ~-32 ~76 minecraft:cobblestone replace #rpg:town_soft

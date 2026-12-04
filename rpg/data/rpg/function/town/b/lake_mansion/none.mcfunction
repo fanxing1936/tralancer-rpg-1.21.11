@@ -41,6 +41,7 @@ fill ~126 ~-2 ~30 ~142 ~57 ~61 minecraft:air replace #rpg:town_clear
 fill ~126 ~58 ~30 ~142 ~77 ~61 minecraft:air replace #rpg:town_clear
 fill ~126 ~-2 ~62 ~142 ~59 ~92 minecraft:air replace #rpg:town_clear
 fill ~126 ~60 ~62 ~142 ~77 ~92 minecraft:air replace #rpg:town_clear
+function rpg:town/be/lake_mansion/none
 $place template rpg:town/lake_mansion$(sfx) ~ ~ ~ none
 fill ~6 ~-1 ~6 ~6 ~-16 ~6 minecraft:dripstone_block replace #rpg:town_soft
 fill ~6 ~-17 ~6 ~6 ~-32 ~6 minecraft:dripstone_block replace #rpg:town_soft

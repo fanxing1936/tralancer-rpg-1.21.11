@@ -46,6 +46,7 @@ fill ~94 ~-2 ~62 ~125 ~135 ~66 minecraft:air replace #rpg:town_clear
 fill ~126 ~-2 ~-2 ~130 ~135 ~29 minecraft:air replace #rpg:town_clear
 fill ~126 ~-2 ~30 ~130 ~135 ~61 minecraft:air replace #rpg:town_clear
 fill ~126 ~-2 ~62 ~130 ~135 ~66 minecraft:air replace #rpg:town_clear
+function rpg:town/be/castle_nicolae/none
 $place template rpg:town/castle_nicolae$(sfx) ~ ~ ~ none
 fill ~4 ~-1 ~28 ~5 ~-16 ~28 minecraft:cobbled_deepslate replace #rpg:town_soft
 fill ~4 ~-17 ~28 ~5 ~-32 ~28 minecraft:cobbled_deepslate replace #rpg:town_soft

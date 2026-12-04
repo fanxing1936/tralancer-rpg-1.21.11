@@ -3,6 +3,7 @@ fill ~-26 ~-2 ~-35 ~2 ~32 ~-4 minecraft:air replace #rpg:town_clear
 fill ~-26 ~33 ~-35 ~2 ~67 ~-4 minecraft:air replace #rpg:town_clear
 fill ~-26 ~68 ~-35 ~2 ~95 ~-4 minecraft:air replace #rpg:town_clear
 fill ~-26 ~-2 ~-3 ~2 ~95 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/church_white/180
 $place template rpg:town/church_white$(sfx) ~ ~ ~ 180
 fill ~-22 ~-1 ~-13 ~-22 ~-16 ~-12 minecraft:black_concrete replace #rpg:town_soft
 fill ~-22 ~-17 ~-13 ~-22 ~-32 ~-12 minecraft:black_concrete replace #rpg:town_soft

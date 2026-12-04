@@ -1,0 +1,25 @@
+# church_white 脚下的土坡（positioned 结构原点）
+fill ~-24 ~-1 ~-33 ~0 ~-1 ~0 minecraft:grass_block replace #rpg:town_soft
+fill ~-25 ~-2 ~-34 ~1 ~-2 ~1 minecraft:grass_block replace #rpg:town_soft
+fill ~-26 ~-3 ~-35 ~2 ~-3 ~2 minecraft:grass_block replace #rpg:town_soft
+fill ~-27 ~-4 ~-36 ~3 ~-4 ~3 minecraft:grass_block replace #rpg:town_soft
+fill ~-28 ~-5 ~-37 ~4 ~-5 ~4 minecraft:grass_block replace #rpg:town_soft
+fill ~-29 ~-6 ~-38 ~5 ~-6 ~5 minecraft:grass_block replace #rpg:town_soft
+fill ~-30 ~-7 ~-39 ~6 ~-7 ~6 minecraft:grass_block replace #rpg:town_soft
+fill ~-31 ~-8 ~-40 ~7 ~-8 ~7 minecraft:grass_block replace #rpg:town_soft
+fill ~-32 ~-9 ~-41 ~8 ~-9 ~8 minecraft:grass_block replace #rpg:town_soft
+fill ~-33 ~-10 ~-42 ~9 ~-10 ~9 minecraft:grass_block replace #rpg:town_soft
+fill ~-34 ~-11 ~-43 ~10 ~-11 ~10 minecraft:grass_block replace #rpg:town_soft
+fill ~-35 ~-12 ~-44 ~11 ~-12 ~11 minecraft:grass_block replace #rpg:town_soft
+fill ~-36 ~-13 ~-45 ~12 ~-13 ~12 minecraft:grass_block replace #rpg:town_soft
+fill ~-37 ~-14 ~-46 ~13 ~-14 ~13 minecraft:grass_block replace #rpg:town_soft
+fill ~-38 ~-15 ~-47 ~14 ~-15 ~14 minecraft:grass_block replace #rpg:town_soft
+fill ~-39 ~-16 ~-48 ~15 ~-16 ~15 minecraft:grass_block replace #rpg:town_soft
+fill ~-40 ~-17 ~-49 ~16 ~-17 ~16 minecraft:grass_block replace #rpg:town_soft
+fill ~-41 ~-18 ~-50 ~17 ~-18 ~17 minecraft:grass_block replace #rpg:town_soft
+fill ~-42 ~-19 ~-51 ~18 ~-19 ~18 minecraft:grass_block replace #rpg:town_soft
+fill ~-43 ~-20 ~-52 ~19 ~-20 ~19 minecraft:grass_block replace #rpg:town_soft
+fill ~-44 ~-21 ~-53 ~20 ~-21 ~20 minecraft:grass_block replace #rpg:town_soft
+fill ~-45 ~-22 ~-54 ~21 ~-22 ~21 minecraft:grass_block replace #rpg:town_soft
+fill ~-46 ~-23 ~-55 ~22 ~-23 ~22 minecraft:grass_block replace #rpg:town_soft
+fill ~-47 ~-24 ~-56 ~23 ~-24 ~23 minecraft:grass_block replace #rpg:town_soft

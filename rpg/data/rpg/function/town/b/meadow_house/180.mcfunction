@@ -1,6 +1,7 @@
 # meadow_house（旋转 180）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-24 ~-2 ~-20 ~2 ~49 ~2 minecraft:air replace #rpg:town_clear
 fill ~-24 ~50 ~-20 ~2 ~65 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/meadow_house/180
 $place template rpg:town/meadow_house$(sfx) ~ ~ ~ 180
 fill ~-14 ~-1 ~-15 ~-14 ~-16 ~-4 minecraft:cobblestone replace #rpg:town_soft
 fill ~-14 ~-17 ~-15 ~-14 ~-32 ~-4 minecraft:cobblestone replace #rpg:town_soft

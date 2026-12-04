@@ -1,0 +1,25 @@
+# church_glimmerhall 脚下的土坡（positioned 结构原点）
+fill ~0 ~0 ~0 ~46 ~0 ~72 minecraft:grass_block replace #rpg:town_soft
+fill ~-1 ~-1 ~-1 ~47 ~-1 ~73 minecraft:grass_block replace #rpg:town_soft
+fill ~-2 ~-2 ~-2 ~48 ~-2 ~74 minecraft:grass_block replace #rpg:town_soft
+fill ~-3 ~-3 ~-3 ~49 ~-3 ~75 minecraft:grass_block replace #rpg:town_soft
+fill ~-4 ~-4 ~-4 ~50 ~-4 ~76 minecraft:grass_block replace #rpg:town_soft
+fill ~-5 ~-5 ~-5 ~51 ~-5 ~77 minecraft:grass_block replace #rpg:town_soft
+fill ~-6 ~-6 ~-6 ~52 ~-6 ~78 minecraft:grass_block replace #rpg:town_soft
+fill ~-7 ~-7 ~-7 ~53 ~-7 ~79 minecraft:grass_block replace #rpg:town_soft
+fill ~-8 ~-8 ~-8 ~54 ~-8 ~80 minecraft:grass_block replace #rpg:town_soft
+fill ~-9 ~-9 ~-9 ~55 ~-9 ~81 minecraft:grass_block replace #rpg:town_soft
+fill ~-10 ~-10 ~-10 ~56 ~-10 ~82 minecraft:grass_block replace #rpg:town_soft
+fill ~-11 ~-11 ~-11 ~57 ~-11 ~83 minecraft:grass_block replace #rpg:town_soft
+fill ~-12 ~-12 ~-12 ~58 ~-12 ~84 minecraft:grass_block replace #rpg:town_soft
+fill ~-13 ~-13 ~-13 ~59 ~-13 ~85 minecraft:grass_block replace #rpg:town_soft
+fill ~-14 ~-14 ~-14 ~60 ~-14 ~86 minecraft:grass_block replace #rpg:town_soft
+fill ~-15 ~-15 ~-15 ~61 ~-15 ~87 minecraft:grass_block replace #rpg:town_soft
+fill ~-16 ~-16 ~-16 ~62 ~-16 ~88 minecraft:grass_block replace #rpg:town_soft
+fill ~-17 ~-17 ~-17 ~63 ~-17 ~89 minecraft:grass_block replace #rpg:town_soft
+fill ~-18 ~-18 ~-18 ~64 ~-18 ~90 minecraft:grass_block replace #rpg:town_soft
+fill ~-19 ~-19 ~-19 ~65 ~-19 ~91 minecraft:grass_block replace #rpg:town_soft
+fill ~-20 ~-20 ~-20 ~66 ~-20 ~92 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-21 ~-21 ~67 ~-21 ~93 minecraft:grass_block replace #rpg:town_soft
+fill ~-22 ~-22 ~-22 ~68 ~-22 ~94 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-23 ~-23 ~69 ~-23 ~95 minecraft:grass_block replace #rpg:town_soft

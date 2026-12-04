@@ -5,6 +5,7 @@ fill ~-2 ~-2 ~30 ~29 ~34 ~56 minecraft:air replace #rpg:town_clear
 fill ~-2 ~35 ~30 ~29 ~43 ~56 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-2 ~37 ~43 ~29 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~30 ~37 ~43 ~56 minecraft:air replace #rpg:town_clear
+function rpg:town/be/roadside_tavern/none
 $place template rpg:town/roadside_tavern$(sfx) ~ ~ ~ none
 fill ~15 ~-1 ~4 ~21 ~-16 ~48 minecraft:cobblestone replace #rpg:town_soft
 fill ~15 ~-17 ~4 ~21 ~-32 ~48 minecraft:cobblestone replace #rpg:town_soft

@@ -1,0 +1,25 @@
+# 每 5 秒：建好的镇里有人（48 格内），还没补过土坡的就补一次（老存档修悬空，用户 2026-12-04）
+execute if score #s1 rpg_tw matches 3 unless score #fx1 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=1},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t1
+execute if score #s2 rpg_tw matches 3 unless score #fx2 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=2},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t2
+execute if score #s3 rpg_tw matches 3 unless score #fx3 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=3},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t3
+execute if score #s4 rpg_tw matches 3 unless score #fx4 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=4},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t4
+execute if score #s5 rpg_tw matches 3 unless score #fx5 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=5},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t5
+execute if score #s6 rpg_tw matches 3 unless score #fx6 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=6},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t6
+execute if score #s7 rpg_tw matches 3 unless score #fx7 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=7},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t7
+execute if score #s8 rpg_tw matches 3 unless score #fx8 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=8},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t8
+execute if score #s9 rpg_tw matches 3 unless score #fx9 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=9},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t9
+execute if score #s10 rpg_tw matches 3 unless score #fx10 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=10},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t10
+execute if score #s11 rpg_tw matches 3 unless score #fx11 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=11},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t11
+execute if score #s12 rpg_tw matches 3 unless score #fx12 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=12},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t12
+execute if score #s13 rpg_tw matches 3 unless score #fx13 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=13},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t13
+execute if score #s14 rpg_tw matches 3 unless score #fx14 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=14},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t14
+execute if score #s15 rpg_tw matches 3 unless score #fx15 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=15},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t15
+execute if score #s16 rpg_tw matches 3 unless score #fx16 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=16},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t16
+execute if score #s17 rpg_tw matches 3 unless score #fx17 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=17},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t17
+execute if score #s18 rpg_tw matches 3 unless score #fx18 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=18},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t18
+execute if score #s19 rpg_tw matches 3 unless score #fx19 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=19},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t19
+execute if score #s20 rpg_tw matches 3 unless score #fx20 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=20},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t20
+execute if score #s21 rpg_tw matches 3 unless score #fx21 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=21},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t21
+execute if score #s22 rpg_tw matches 3 unless score #fx22 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=22},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t22
+execute if score #s23 rpg_tw matches 3 unless score #fx23 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=23},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t23
+execute if score #s24 rpg_tw matches 3 unless score #fx24 rpg_tw matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=24},limit=1] at @s if entity @a[distance=..48] run function rpg:town/fix/t24

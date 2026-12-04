@@ -4,6 +4,7 @@ fill ~-37 ~30 ~-31 ~-6 ~60 ~0 minecraft:air replace #rpg:town_clear
 fill ~-37 ~-2 ~1 ~-6 ~60 ~2 minecraft:air replace #rpg:town_clear
 fill ~-5 ~-2 ~-31 ~2 ~60 ~0 minecraft:air replace #rpg:town_clear
 fill ~-5 ~-2 ~1 ~2 ~60 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/church_gothic/180
 $place template rpg:town/church_gothic$(sfx) ~ ~ ~ 180
 fill ~-29 ~-1 ~-7 ~-28 ~-16 ~-7 minecraft:cobblestone replace #rpg:town_soft
 fill ~-29 ~-17 ~-7 ~-28 ~-32 ~-7 minecraft:cobblestone replace #rpg:town_soft

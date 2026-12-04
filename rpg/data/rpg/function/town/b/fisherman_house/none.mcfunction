@@ -12,6 +12,7 @@ fill ~30 ~-2 ~62 ~61 ~54 ~72 minecraft:air replace #rpg:town_clear
 fill ~62 ~-2 ~-2 ~73 ~54 ~29 minecraft:air replace #rpg:town_clear
 fill ~62 ~-2 ~30 ~73 ~54 ~61 minecraft:air replace #rpg:town_clear
 fill ~62 ~-2 ~62 ~73 ~54 ~72 minecraft:air replace #rpg:town_clear
+function rpg:town/be/fisherman_house/none
 $place template rpg:town/fisherman_house$(sfx) ~ ~ ~ none
 fill ~26 ~-1 ~11 ~36 ~-16 ~41 minecraft:cobblestone replace #rpg:town_soft
 fill ~26 ~-17 ~11 ~36 ~-32 ~41 minecraft:cobblestone replace #rpg:town_soft

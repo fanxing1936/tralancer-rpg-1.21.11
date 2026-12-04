@@ -12,6 +12,7 @@ fill ~30 ~51 ~-16 ~61 ~89 ~2 minecraft:air replace #rpg:town_clear
 fill ~62 ~-2 ~-48 ~74 ~75 ~-17 minecraft:air replace #rpg:town_clear
 fill ~62 ~76 ~-48 ~74 ~89 ~-17 minecraft:air replace #rpg:town_clear
 fill ~62 ~-2 ~-16 ~74 ~89 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/church_glimmerhall/ccw
 $place template rpg:town/church_glimmerhall$(sfx) ~ ~ ~ counterclockwise_90
 fill ~35 ~-1 ~-44 ~36 ~-16 ~-44 minecraft:cobblestone replace #rpg:town_soft
 fill ~35 ~-17 ~-44 ~36 ~-32 ~-44 minecraft:cobblestone replace #rpg:town_soft

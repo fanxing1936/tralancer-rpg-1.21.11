@@ -12,6 +12,7 @@ fill ~30 ~51 ~-2 ~48 ~89 ~29 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~30 ~48 ~50 ~61 minecraft:air replace #rpg:town_clear
 fill ~30 ~51 ~30 ~48 ~89 ~61 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~62 ~48 ~89 ~74 minecraft:air replace #rpg:town_clear
+function rpg:town/be/church_glimmerhall/none
 $place template rpg:town/church_glimmerhall$(sfx) ~ ~ ~ none
 fill ~18 ~-1 ~3 ~19 ~-16 ~4 minecraft:cobblestone replace #rpg:town_soft
 fill ~18 ~-17 ~3 ~19 ~-32 ~4 minecraft:cobblestone replace #rpg:town_soft

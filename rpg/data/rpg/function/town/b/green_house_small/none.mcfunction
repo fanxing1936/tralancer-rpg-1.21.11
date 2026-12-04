@@ -1,5 +1,6 @@
 # green_house_small（旋转 none）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-2 ~17 ~27 ~22 minecraft:air replace #rpg:town_clear
+function rpg:town/be/green_house_small/none
 $place template rpg:town/green_house_small$(sfx) ~ ~ ~ none
 fill ~12 ~-1 ~13 ~13 ~-16 ~13 minecraft:cobblestone replace #rpg:town_soft
 fill ~12 ~-17 ~13 ~13 ~-32 ~13 minecraft:cobblestone replace #rpg:town_soft

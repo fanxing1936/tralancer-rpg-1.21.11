@@ -1,0 +1,25 @@
+# castle_nicolae 脚下的土坡（positioned 结构原点）
+fill ~0 ~0 ~0 ~128 ~0 ~64 minecraft:grass_block replace #rpg:town_soft
+fill ~-1 ~-1 ~-1 ~129 ~-1 ~65 minecraft:grass_block replace #rpg:town_soft
+fill ~-2 ~-2 ~-2 ~130 ~-2 ~66 minecraft:grass_block replace #rpg:town_soft
+fill ~-3 ~-3 ~-3 ~131 ~-3 ~67 minecraft:grass_block replace #rpg:town_soft
+fill ~-4 ~-4 ~-4 ~132 ~-4 ~68 minecraft:grass_block replace #rpg:town_soft
+fill ~-5 ~-5 ~-5 ~133 ~-5 ~69 minecraft:grass_block replace #rpg:town_soft
+fill ~-6 ~-6 ~-6 ~134 ~-6 ~70 minecraft:grass_block replace #rpg:town_soft
+fill ~-7 ~-7 ~-7 ~135 ~-7 ~71 minecraft:grass_block replace #rpg:town_soft
+fill ~-8 ~-8 ~-8 ~136 ~-8 ~72 minecraft:grass_block replace #rpg:town_soft
+fill ~-9 ~-9 ~-9 ~137 ~-9 ~73 minecraft:grass_block replace #rpg:town_soft
+fill ~-10 ~-10 ~-10 ~138 ~-10 ~74 minecraft:grass_block replace #rpg:town_soft
+fill ~-11 ~-11 ~-11 ~139 ~-11 ~75 minecraft:grass_block replace #rpg:town_soft
+fill ~-12 ~-12 ~-12 ~140 ~-12 ~76 minecraft:grass_block replace #rpg:town_soft
+fill ~-13 ~-13 ~-13 ~141 ~-13 ~77 minecraft:grass_block replace #rpg:town_soft
+fill ~-14 ~-14 ~-14 ~142 ~-14 ~78 minecraft:grass_block replace #rpg:town_soft
+fill ~-15 ~-15 ~-15 ~143 ~-15 ~79 minecraft:grass_block replace #rpg:town_soft
+fill ~-16 ~-16 ~-16 ~144 ~-16 ~80 minecraft:grass_block replace #rpg:town_soft
+fill ~-17 ~-17 ~-17 ~145 ~-17 ~81 minecraft:grass_block replace #rpg:town_soft
+fill ~-18 ~-18 ~-18 ~146 ~-18 ~82 minecraft:grass_block replace #rpg:town_soft
+fill ~-19 ~-19 ~-19 ~147 ~-19 ~83 minecraft:grass_block replace #rpg:town_soft
+fill ~-20 ~-20 ~-20 ~148 ~-20 ~84 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-21 ~-21 ~149 ~-21 ~85 minecraft:grass_block replace #rpg:town_soft
+fill ~-22 ~-22 ~-22 ~150 ~-22 ~86 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-23 ~-23 ~151 ~-23 ~87 minecraft:grass_block replace #rpg:town_soft

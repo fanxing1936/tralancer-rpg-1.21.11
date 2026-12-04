@@ -1,5 +1,6 @@
 # angel_statue（旋转 none）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-2 ~-2 ~-2 ~18 ~38 ~15 minecraft:air replace #rpg:town_clear
+function rpg:town/be/angel_statue/none
 $place template rpg:town/angel_statue$(sfx) ~ ~ ~ none
 fill ~11 ~-1 ~2 ~11 ~-16 ~2 minecraft:diorite replace #rpg:town_soft
 fill ~11 ~-17 ~2 ~11 ~-32 ~2 minecraft:diorite replace #rpg:town_soft

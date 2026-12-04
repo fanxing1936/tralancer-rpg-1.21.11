@@ -1,5 +1,6 @@
 # cottage_1000（旋转 180）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-22 ~-2 ~-29 ~2 ~25 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/cottage_1000/180
 $place template rpg:town/cottage_1000$(sfx) ~ ~ ~ 180
 fill ~-18 ~-1 ~-26 ~-18 ~-16 ~-25 minecraft:cobblestone replace #rpg:town_soft
 fill ~-18 ~-17 ~-26 ~-18 ~-32 ~-25 minecraft:cobblestone replace #rpg:town_soft

@@ -4,6 +4,7 @@ fill ~-2 ~30 ~-2 ~29 ~35 ~29 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~30 ~29 ~35 ~32 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-2 ~30 ~35 ~29 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~30 ~30 ~35 ~32 minecraft:air replace #rpg:town_clear
+function rpg:town/be/survival_8/none
 $place template rpg:town/survival_8$(sfx) ~ ~ ~ none
 fill ~8 ~-1 ~4 ~14 ~-16 ~11 minecraft:cobblestone replace #rpg:town_soft
 fill ~8 ~-17 ~4 ~14 ~-32 ~11 minecraft:cobblestone replace #rpg:town_soft

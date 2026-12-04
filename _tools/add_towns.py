@@ -370,6 +370,22 @@ def paths(town, placed, plaza, grave, rects, META):
 
 # ============================================================================ 数据包：建筑
 SKIRT = 32          # 地基裙边往下垫多少格（只填空气、水、花草；落到实地就停在那里）
+EMB_EDGE = 24       # 用户 2026-12-04「直接悬空」：放每栋建筑前在脚下先垫一座土坡（每往下一层向外扩一格，最多扩这么多）
+EMB_DEPTH = 24      # 土坡最深垫到地面下多少格（只填空气、水、花草，碰到实地就停）
+
+
+def emb_lines(meta, rot):
+    """建筑脚下的土坡（positioned 结构原点）：地面一格 y = lift-1，往下每层外扩一格，1:1 落到实地。
+    原因：町地边缘的建筑可能有一侧悬在缓坡上（伯利恒的镇长塔），原来的裙边是建筑底层材料一路往下的直柱。"""
+    wx, wz = footprint(meta, rot)
+    ax, az = [(0, 0), (-(wx - 1), 0), (-(wx - 1), -(wz - 1)), (0, -(wz - 1))][rot]
+    g = meta["lift"] - 1
+    out = []
+    for d in range(EMB_DEPTH):
+        e = min(d, EMB_EDGE)
+        out.append("fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:grass_block replace #rpg:town_soft"
+                   % (ax - e, g - d, az - e, ax + wx - 1 + e, g - d, az + wz - 1 + e))
+    return out
 
 
 def building_fns(META, used):
@@ -388,6 +404,9 @@ def building_fns(META, used):
                 h = max(1, 32768 // ((x2 - x + 1) * (z2 - z + 1)))
                 for y in range(y0, y1 + 1, h):
                     out.append("fill ~%d ~%d ~%d ~%d ~%d ~%d minecraft:air replace #rpg:town_clear" % (x, y, z, x2, min(y + h - 1, y1), z2))
+        # 1b 脚下垫土坡（只填空的地方），建筑就不会有一侧悬在缓坡上
+        out.append("function %s/be/%s/%s" % (P, key, rot_name(rot)))
+        fn("be/%s/%s" % (key, rot_name(rot)), ["# %s 脚下的土坡（positioned 结构原点）" % key] + emb_lines(meta, rot))
         # 2 放结构
         out.append("$place template rpg:town/%s$(sfx) ~ ~ ~ %s" % (key, ROTS[rot]))
         # 3 地基裙边：往下垫 SKIRT 格，只替换空气、水和花草（原来 10 格：林中营地放在候选点最高处，坡地上垫不到底就悬空）
@@ -477,6 +496,15 @@ def town_fns(META):
             fn("t/%d/%d" % (i, n), sub)
         bq += ["function %s/build/t%d with storage rpg:town m" % (P, i), "scoreboard players set #qs %s 3" % O]
         fn("bq/%d" % i, bq)
+        # 老存档补土坡：镇已经建好、有人走到镇中心附近（区块是载入的）时补一次；at 出生点锚（rpg.tw.c），y = 町地地面
+        c0 = placed[0]["rect"]
+        sp = (c0[0] + c0[2] // 2, c0[1] + c0[3] + 3)
+        fix = ["# %s：给已经建好的每栋建筑脚下补土坡（只填空的地方）" % t["zh"], "scoreboard players set #fx%d %s 1" % (i, O)]
+        for b in placed:
+            mx, mz, wx2, wz2 = b["rect"]
+            px2, pz2 = pivot(b["rot"], mx, mz, wx2, wz2)
+            fix.append("execute positioned ~%d ~%d ~%d run function %s/be/%s/%s" % (px2 - sp[0], -META[b["key"]]["lift"], pz2 - sp[1], P, b["key"], rot_name(b["rot"])))
+        fn("fix/t%d" % i, fix)
         c = placed[0]["rect"]
         spawn = (c[0] + c[2] // 2, c[1] + c[3] + 3)
         if t.get("lm"):
@@ -1242,7 +1270,13 @@ def life(info):
     for i in N:
         near.append("execute if score #s%d %s matches 0 in minecraft:overworld positioned %d 100 %d if entity @a[distance=..700] run scoreboard players set #s%d %s 1"
                     % (i, O, info[i]["x"], info[i]["z"], i, O))
-    fn("near", ["schedule function %s/near 100t" % P, "execute as @a[tag=rpg.tw.pend] run function %s/home/pend_check" % P] + near)
+    fix = ["# 每 5 秒：建好的镇里有人（48 格内），还没补过土坡的就补一次（老存档修悬空，用户 2026-12-04）"]
+    for i in N:
+        fix.append("execute if score #s%d %s matches 3 unless score #fx%d %s matches 1 as @e[type=minecraft:marker,tag=rpg.tw.c,scores={%s_id=%d},limit=1] at @s if entity @a[distance=..48] run function %s/fix/t%d"
+                   % (i, O, i, O, O, i, P, i))
+    fn("fix/scan", fix)
+    fn("near", ["schedule function %s/near 100t" % P, "execute as @a[tag=rpg.tw.pend] run function %s/home/pend_check" % P,
+                "function %s/fix/scan" % P] + near)
 
 
 def path_fns():

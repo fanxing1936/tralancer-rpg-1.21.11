@@ -1,0 +1,25 @@
+# cozy_manor 脚下的土坡（positioned 结构原点）
+fill ~0 ~2 ~0 ~49 ~2 ~38 minecraft:grass_block replace #rpg:town_soft
+fill ~-1 ~1 ~-1 ~50 ~1 ~39 minecraft:grass_block replace #rpg:town_soft
+fill ~-2 ~0 ~-2 ~51 ~0 ~40 minecraft:grass_block replace #rpg:town_soft
+fill ~-3 ~-1 ~-3 ~52 ~-1 ~41 minecraft:grass_block replace #rpg:town_soft
+fill ~-4 ~-2 ~-4 ~53 ~-2 ~42 minecraft:grass_block replace #rpg:town_soft
+fill ~-5 ~-3 ~-5 ~54 ~-3 ~43 minecraft:grass_block replace #rpg:town_soft
+fill ~-6 ~-4 ~-6 ~55 ~-4 ~44 minecraft:grass_block replace #rpg:town_soft
+fill ~-7 ~-5 ~-7 ~56 ~-5 ~45 minecraft:grass_block replace #rpg:town_soft
+fill ~-8 ~-6 ~-8 ~57 ~-6 ~46 minecraft:grass_block replace #rpg:town_soft
+fill ~-9 ~-7 ~-9 ~58 ~-7 ~47 minecraft:grass_block replace #rpg:town_soft
+fill ~-10 ~-8 ~-10 ~59 ~-8 ~48 minecraft:grass_block replace #rpg:town_soft
+fill ~-11 ~-9 ~-11 ~60 ~-9 ~49 minecraft:grass_block replace #rpg:town_soft
+fill ~-12 ~-10 ~-12 ~61 ~-10 ~50 minecraft:grass_block replace #rpg:town_soft
+fill ~-13 ~-11 ~-13 ~62 ~-11 ~51 minecraft:grass_block replace #rpg:town_soft
+fill ~-14 ~-12 ~-14 ~63 ~-12 ~52 minecraft:grass_block replace #rpg:town_soft
+fill ~-15 ~-13 ~-15 ~64 ~-13 ~53 minecraft:grass_block replace #rpg:town_soft
+fill ~-16 ~-14 ~-16 ~65 ~-14 ~54 minecraft:grass_block replace #rpg:town_soft
+fill ~-17 ~-15 ~-17 ~66 ~-15 ~55 minecraft:grass_block replace #rpg:town_soft
+fill ~-18 ~-16 ~-18 ~67 ~-16 ~56 minecraft:grass_block replace #rpg:town_soft
+fill ~-19 ~-17 ~-19 ~68 ~-17 ~57 minecraft:grass_block replace #rpg:town_soft
+fill ~-20 ~-18 ~-20 ~69 ~-18 ~58 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-19 ~-21 ~70 ~-19 ~59 minecraft:grass_block replace #rpg:town_soft
+fill ~-22 ~-20 ~-22 ~71 ~-20 ~60 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-21 ~-23 ~72 ~-21 ~61 minecraft:grass_block replace #rpg:town_soft

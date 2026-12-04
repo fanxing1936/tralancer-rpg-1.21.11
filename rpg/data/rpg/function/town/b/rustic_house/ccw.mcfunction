@@ -4,6 +4,7 @@ fill ~-2 ~30 ~-45 ~29 ~41 ~-14 minecraft:air replace #rpg:town_clear
 fill ~-2 ~-2 ~-13 ~29 ~41 ~2 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-45 ~36 ~41 ~-14 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-13 ~36 ~41 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/rustic_house/ccw
 $place template rpg:town/rustic_house$(sfx) ~ ~ ~ counterclockwise_90
 fill ~4 ~-1 ~-27 ~6 ~-16 ~-25 minecraft:cobblestone replace #rpg:town_soft
 fill ~4 ~-17 ~-27 ~6 ~-32 ~-25 minecraft:cobblestone replace #rpg:town_soft

@@ -1,0 +1,25 @@
+# meadow_house 脚下的土坡（positioned 结构原点）
+fill ~0 ~0 ~0 ~22 ~0 ~18 minecraft:grass_block replace #rpg:town_soft
+fill ~-1 ~-1 ~-1 ~23 ~-1 ~19 minecraft:grass_block replace #rpg:town_soft
+fill ~-2 ~-2 ~-2 ~24 ~-2 ~20 minecraft:grass_block replace #rpg:town_soft
+fill ~-3 ~-3 ~-3 ~25 ~-3 ~21 minecraft:grass_block replace #rpg:town_soft
+fill ~-4 ~-4 ~-4 ~26 ~-4 ~22 minecraft:grass_block replace #rpg:town_soft
+fill ~-5 ~-5 ~-5 ~27 ~-5 ~23 minecraft:grass_block replace #rpg:town_soft
+fill ~-6 ~-6 ~-6 ~28 ~-6 ~24 minecraft:grass_block replace #rpg:town_soft
+fill ~-7 ~-7 ~-7 ~29 ~-7 ~25 minecraft:grass_block replace #rpg:town_soft
+fill ~-8 ~-8 ~-8 ~30 ~-8 ~26 minecraft:grass_block replace #rpg:town_soft
+fill ~-9 ~-9 ~-9 ~31 ~-9 ~27 minecraft:grass_block replace #rpg:town_soft
+fill ~-10 ~-10 ~-10 ~32 ~-10 ~28 minecraft:grass_block replace #rpg:town_soft
+fill ~-11 ~-11 ~-11 ~33 ~-11 ~29 minecraft:grass_block replace #rpg:town_soft
+fill ~-12 ~-12 ~-12 ~34 ~-12 ~30 minecraft:grass_block replace #rpg:town_soft
+fill ~-13 ~-13 ~-13 ~35 ~-13 ~31 minecraft:grass_block replace #rpg:town_soft
+fill ~-14 ~-14 ~-14 ~36 ~-14 ~32 minecraft:grass_block replace #rpg:town_soft
+fill ~-15 ~-15 ~-15 ~37 ~-15 ~33 minecraft:grass_block replace #rpg:town_soft
+fill ~-16 ~-16 ~-16 ~38 ~-16 ~34 minecraft:grass_block replace #rpg:town_soft
+fill ~-17 ~-17 ~-17 ~39 ~-17 ~35 minecraft:grass_block replace #rpg:town_soft
+fill ~-18 ~-18 ~-18 ~40 ~-18 ~36 minecraft:grass_block replace #rpg:town_soft
+fill ~-19 ~-19 ~-19 ~41 ~-19 ~37 minecraft:grass_block replace #rpg:town_soft
+fill ~-20 ~-20 ~-20 ~42 ~-20 ~38 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-21 ~-21 ~43 ~-21 ~39 minecraft:grass_block replace #rpg:town_soft
+fill ~-22 ~-22 ~-22 ~44 ~-22 ~40 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-23 ~-23 ~45 ~-23 ~41 minecraft:grass_block replace #rpg:town_soft

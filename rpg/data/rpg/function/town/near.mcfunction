@@ -1,5 +1,6 @@
 schedule function rpg:town/near 100t
 execute as @a[tag=rpg.tw.pend] run function rpg:town/home/pend_check
+function rpg:town/fix/scan
 # 每 5 秒：有人走到某座镇名义位置 700 格内，就排队建它
 execute if score #s1 rpg_tw matches 0 in minecraft:overworld positioned 556 100 -1712 if entity @a[distance=..700] run scoreboard players set #s1 rpg_tw 1
 execute if score #s2 rpg_tw matches 0 in minecraft:overworld positioned 1456 100 -1058 if entity @a[distance=..700] run scoreboard players set #s2 rpg_tw 1

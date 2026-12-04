@@ -5,6 +5,7 @@ fill ~-56 ~-2 ~30 ~-25 ~43 ~37 minecraft:air replace #rpg:town_clear
 fill ~-24 ~-2 ~-2 ~2 ~34 ~29 minecraft:air replace #rpg:town_clear
 fill ~-24 ~35 ~-2 ~2 ~43 ~29 minecraft:air replace #rpg:town_clear
 fill ~-24 ~-2 ~30 ~2 ~43 ~37 minecraft:air replace #rpg:town_clear
+function rpg:town/be/roadside_tavern/cw
 $place template rpg:town/roadside_tavern$(sfx) ~ ~ ~ clockwise_90
 fill ~-21 ~-1 ~6 ~-11 ~-16 ~23 minecraft:cobblestone replace #rpg:town_soft
 fill ~-21 ~-17 ~6 ~-11 ~-32 ~23 minecraft:cobblestone replace #rpg:town_soft

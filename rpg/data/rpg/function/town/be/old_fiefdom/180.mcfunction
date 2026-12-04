@@ -1,0 +1,25 @@
+# old_fiefdom 脚下的土坡（positioned 结构原点）
+fill ~-32 ~0 ~-48 ~0 ~0 ~0 minecraft:grass_block replace #rpg:town_soft
+fill ~-33 ~-1 ~-49 ~1 ~-1 ~1 minecraft:grass_block replace #rpg:town_soft
+fill ~-34 ~-2 ~-50 ~2 ~-2 ~2 minecraft:grass_block replace #rpg:town_soft
+fill ~-35 ~-3 ~-51 ~3 ~-3 ~3 minecraft:grass_block replace #rpg:town_soft
+fill ~-36 ~-4 ~-52 ~4 ~-4 ~4 minecraft:grass_block replace #rpg:town_soft
+fill ~-37 ~-5 ~-53 ~5 ~-5 ~5 minecraft:grass_block replace #rpg:town_soft
+fill ~-38 ~-6 ~-54 ~6 ~-6 ~6 minecraft:grass_block replace #rpg:town_soft
+fill ~-39 ~-7 ~-55 ~7 ~-7 ~7 minecraft:grass_block replace #rpg:town_soft
+fill ~-40 ~-8 ~-56 ~8 ~-8 ~8 minecraft:grass_block replace #rpg:town_soft
+fill ~-41 ~-9 ~-57 ~9 ~-9 ~9 minecraft:grass_block replace #rpg:town_soft
+fill ~-42 ~-10 ~-58 ~10 ~-10 ~10 minecraft:grass_block replace #rpg:town_soft
+fill ~-43 ~-11 ~-59 ~11 ~-11 ~11 minecraft:grass_block replace #rpg:town_soft
+fill ~-44 ~-12 ~-60 ~12 ~-12 ~12 minecraft:grass_block replace #rpg:town_soft
+fill ~-45 ~-13 ~-61 ~13 ~-13 ~13 minecraft:grass_block replace #rpg:town_soft
+fill ~-46 ~-14 ~-62 ~14 ~-14 ~14 minecraft:grass_block replace #rpg:town_soft
+fill ~-47 ~-15 ~-63 ~15 ~-15 ~15 minecraft:grass_block replace #rpg:town_soft
+fill ~-48 ~-16 ~-64 ~16 ~-16 ~16 minecraft:grass_block replace #rpg:town_soft
+fill ~-49 ~-17 ~-65 ~17 ~-17 ~17 minecraft:grass_block replace #rpg:town_soft
+fill ~-50 ~-18 ~-66 ~18 ~-18 ~18 minecraft:grass_block replace #rpg:town_soft
+fill ~-51 ~-19 ~-67 ~19 ~-19 ~19 minecraft:grass_block replace #rpg:town_soft
+fill ~-52 ~-20 ~-68 ~20 ~-20 ~20 minecraft:grass_block replace #rpg:town_soft
+fill ~-53 ~-21 ~-69 ~21 ~-21 ~21 minecraft:grass_block replace #rpg:town_soft
+fill ~-54 ~-22 ~-70 ~22 ~-22 ~22 minecraft:grass_block replace #rpg:town_soft
+fill ~-55 ~-23 ~-71 ~23 ~-23 ~23 minecraft:grass_block replace #rpg:town_soft

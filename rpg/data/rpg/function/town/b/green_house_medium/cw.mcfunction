@@ -1,5 +1,6 @@
 # green_house_medium（旋转 clockwise_90）：positioned 在落点、y = 结构原点；宏参数 sfx（材质版本）
 fill ~-24 ~-2 ~-2 ~2 ~29 ~19 minecraft:air replace #rpg:town_clear
+function rpg:town/be/green_house_medium/cw
 $place template rpg:town/green_house_medium$(sfx) ~ ~ ~ clockwise_90
 fill ~-16 ~-1 ~2 ~-15 ~-16 ~2 minecraft:smooth_stone replace #rpg:town_soft
 fill ~-16 ~-17 ~2 ~-15 ~-32 ~2 minecraft:smooth_stone replace #rpg:town_soft

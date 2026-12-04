@@ -5,6 +5,7 @@ fill ~-2 ~-2 ~-19 ~29 ~43 ~2 minecraft:air replace #rpg:town_clear
 fill ~-2 ~44 ~-19 ~29 ~49 ~2 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-51 ~40 ~49 ~-20 minecraft:air replace #rpg:town_clear
 fill ~30 ~-2 ~-19 ~40 ~49 ~2 minecraft:air replace #rpg:town_clear
+function rpg:town/be/cozy_manor/ccw
 $place template rpg:town/cozy_manor$(sfx) ~ ~ ~ counterclockwise_90
 fill ~5 ~-1 ~-44 ~5 ~-16 ~-44 minecraft:calcite replace #rpg:town_soft
 fill ~5 ~-17 ~-44 ~5 ~-32 ~-44 minecraft:calcite replace #rpg:town_soft

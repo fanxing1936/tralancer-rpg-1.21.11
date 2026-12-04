@@ -1,0 +1,25 @@
+# roadside_tavern 脚下的土坡（positioned 结构原点）
+fill ~-54 ~0 ~0 ~0 ~0 ~35 minecraft:grass_block replace #rpg:town_soft
+fill ~-55 ~-1 ~-1 ~1 ~-1 ~36 minecraft:grass_block replace #rpg:town_soft
+fill ~-56 ~-2 ~-2 ~2 ~-2 ~37 minecraft:grass_block replace #rpg:town_soft
+fill ~-57 ~-3 ~-3 ~3 ~-3 ~38 minecraft:grass_block replace #rpg:town_soft
+fill ~-58 ~-4 ~-4 ~4 ~-4 ~39 minecraft:grass_block replace #rpg:town_soft
+fill ~-59 ~-5 ~-5 ~5 ~-5 ~40 minecraft:grass_block replace #rpg:town_soft
+fill ~-60 ~-6 ~-6 ~6 ~-6 ~41 minecraft:grass_block replace #rpg:town_soft
+fill ~-61 ~-7 ~-7 ~7 ~-7 ~42 minecraft:grass_block replace #rpg:town_soft
+fill ~-62 ~-8 ~-8 ~8 ~-8 ~43 minecraft:grass_block replace #rpg:town_soft
+fill ~-63 ~-9 ~-9 ~9 ~-9 ~44 minecraft:grass_block replace #rpg:town_soft
+fill ~-64 ~-10 ~-10 ~10 ~-10 ~45 minecraft:grass_block replace #rpg:town_soft
+fill ~-65 ~-11 ~-11 ~11 ~-11 ~46 minecraft:grass_block replace #rpg:town_soft
+fill ~-66 ~-12 ~-12 ~12 ~-12 ~47 minecraft:grass_block replace #rpg:town_soft
+fill ~-67 ~-13 ~-13 ~13 ~-13 ~48 minecraft:grass_block replace #rpg:town_soft
+fill ~-68 ~-14 ~-14 ~14 ~-14 ~49 minecraft:grass_block replace #rpg:town_soft
+fill ~-69 ~-15 ~-15 ~15 ~-15 ~50 minecraft:grass_block replace #rpg:town_soft
+fill ~-70 ~-16 ~-16 ~16 ~-16 ~51 minecraft:grass_block replace #rpg:town_soft
+fill ~-71 ~-17 ~-17 ~17 ~-17 ~52 minecraft:grass_block replace #rpg:town_soft
+fill ~-72 ~-18 ~-18 ~18 ~-18 ~53 minecraft:grass_block replace #rpg:town_soft
+fill ~-73 ~-19 ~-19 ~19 ~-19 ~54 minecraft:grass_block replace #rpg:town_soft
+fill ~-74 ~-20 ~-20 ~20 ~-20 ~55 minecraft:grass_block replace #rpg:town_soft
+fill ~-75 ~-21 ~-21 ~21 ~-21 ~56 minecraft:grass_block replace #rpg:town_soft
+fill ~-76 ~-22 ~-22 ~22 ~-22 ~57 minecraft:grass_block replace #rpg:town_soft
+fill ~-77 ~-23 ~-23 ~23 ~-23 ~58 minecraft:grass_block replace #rpg:town_soft
