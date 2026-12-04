@@ -67,6 +67,7 @@ OFFS = [(0, 0)] + [(round(r * math.cos(2 * math.pi * k / n + r)), round(r * math
                    for r, n in ((160, 6), (320, 10), (480, 14), (640, 18), (800, 22), (960, 26)) for k in range(n)]
 PROBE = 48         # 候选点四周 forceload 的半宽（7×7 个区块；再大，这片 1024 格高的地形一次生成会吃光内存）
 SPREAD = 8         # 候选点 80×80 内的高差上限
+HOLD_MAX = 60      # 故乡没建好时，新玩家在黑幕里最多等几秒（用户 2026-12-04「先放人，建好再通知」）
 WIDE = 16          # 选中后整块町地（±96）的高差上限（削平与外圈缓坡兜得住）
 EDGE = 12          # 町地外一圈 1:1 的缓坡
 PAD = 112          # 町地半宽（整块 224×224；结构连同地形自适应不能超出中心 128 格）
@@ -553,7 +554,7 @@ def job(info):
     N = len(info)
     fn("load", [
         "scoreboard objectives add %s dummy" % O, "scoreboard objectives add %s_id dummy" % O, "scoreboard objectives add %s_home dummy" % O,
-        "scoreboard objectives add %s_at dummy" % O, "scoreboard objectives add %s_wait dummy" % O, "scoreboard objectives add %s_gm dummy" % O,
+        "scoreboard objectives add %s_at dummy" % O, "scoreboard objectives add %s_wait dummy" % O, "scoreboard objectives add %s_hw dummy" % O, "scoreboard objectives add %s_gm dummy" % O,
         "scoreboard objectives add %s_ev dummy" % O,
         "execute unless score #init %s matches 1 run function %s/init" % (O, P),
         "execute unless score #campv %s matches 1 run function %s/job/campfix" % (O, P),
@@ -1180,11 +1181,41 @@ def life(info):
                       "function %s/home/other_m with storage rpg:town h" % P])
     fn("home/other_m", ["$execute if score #s$(i) %s matches 4 run scoreboard players remove @s %s_home 9" % (O, O),
                         "execute if score @s %s_home matches %d.. run scoreboard players set @s %s_home 1" % (O, len(N) + 1, O)])
-    fn("home/hold", ["# 故乡还在建：先在黑幕里等",
+    # 用户 2026-12-04「先放人，建好再通知」：找平地可能要十几二十分钟，黑幕最多等 HOLD_MAX 秒（home/go 每秒一次），
+    # 之后先放回出生的地方去玩，城镇在后台接着找、接着建；建好时 home/pend_* 通知、设复活点、送一卷余烬归途
+    fn("home/hold", ["# 故乡还在建：先在黑幕里等（最多 %d 秒）" % HOLD_MAX,
+                     "scoreboard players add @s %s_hw 1" % O,
+                     "execute if score @s %s_hw matches %d.. run return run function %s/home/release" % (O, HOLD_MAX, P),
                      "execute unless entity @s[tag=rpg.tw.wait] run gamemode spectator @s",
                      "tag @s add rpg.tw.wait",
                      "effect give @s minecraft:blindness infinite 0 true",
-                     "title @s actionbar " + J(["", T("正在为你的故乡清出一块平地……", ui.BROADCAST_BODY)])])
+                     "title @s actionbar " + J(["", T("正在为你的故乡清出一块平地……", ui.BROADCAST_BODY), T("（最多等一分钟，之后先放你去走走）", ui.MUTED)])])
+    import add_town_life as TL
+    fn("home/release", ["# 等太久了：先放人（as 玩家）。回到第一次进服的地方；没有记录就原地缓降",
+                        "scoreboard players reset @s %s_hw" % O,
+                        "tag @s remove rpg.tw.wait", "tag @s add rpg.tw.pend",
+                        "effect clear @s minecraft:blindness", "gamemode survival @s",
+                        "execute if score @s %s_gm matches 1 run gamemode creative @s" % O, "execute if score @s %s_gm matches 2 run gamemode adventure @s" % O,
+                        "effect give @s minecraft:slow_falling 30 0 true",
+                        "execute store result storage rpg:onboard tmp.id int 1 run scoreboard players get @s rpg_fg_id",
+                        "function rpg:onboard/back with storage rpg:onboard tmp",
+                        "tellraw @s " + J(["", T("〖故乡〗", ui.BROADCAST_HOLY, True), T(ui.GAP + "你的故乡还在找一块平地，一时半会儿建不好。先四处走走吧——建好了会告诉你，复活点会挪过去，再送你一卷余烬归途。", ui.BROADCAST_BODY)])])
+    fn("home/pend_check", ["# 先放走的人（as 玩家）：故乡建好了没有",
+                           "execute store result storage rpg:town h.i int 1 run scoreboard players get @s %s_home" % O,
+                           "function %s/home/pend_m with storage rpg:town h" % P])
+    fn("home/pend_m", ["$execute if score #s$(i) %s matches 3 run return run function %s/home/pend_done" % (O, P),
+                       "$execute if score #s$(i) %s matches 4 run return run function %s/home/other" % (O, P),
+                       "$execute if score #s$(i) %s matches 0 run scoreboard players set #s$(i) %s 1" % (O, O)])
+    done = ["# 故乡建好了（as 玩家，人不在那儿）：通知、复活点挪到天使像前、送一卷余烬归途"]
+    for i in N:
+        for a in "xyz":
+            done.append("execute if score @s %s_home matches %d store result storage rpg:town h.%s int 1 run scoreboard players get #s%s%d %s" % (O, i, a, a, i, O))
+    done += ["tag @s remove rpg.tw.pend", "function %s/home/spawn with storage rpg:town h" % P,
+             "give @s " + TL.SCROLL, "function #rpg:town_arrive",
+             "tellraw @s " + J(["", T("〖故乡〗", ui.BROADCAST_HOLY, True), T(ui.GAP + "你的故乡建好了。复活点已经挪到天使像前；手里那卷余烬归途，站着念 5 秒就能回去。", ui.BROADCAST_BODY)]),
+             "playsound minecraft:block.bell.use master @s ~ ~ ~ 0.8 0.8"]
+    fn("home/pend_done", done)
+    fn("home/spawn", ["$execute in minecraft:overworld run spawnpoint @s $(x) $(y) $(z)"])
     arr = ["# 到故乡（as 玩家）：复活点设在天使像前"]
     for i in N:
         for a in "xyz":
@@ -1197,9 +1228,10 @@ def life(info):
             "function #rpg:town_arrive"]
     fn("home/arrive", arr)
     fn("home/tp", ["$execute in minecraft:overworld run tp @s $(x) $(y) $(z)", "$execute in minecraft:overworld run spawnpoint @s $(x) $(y) $(z)"])
-    fn("home/unhold", ["tag @s remove rpg.tw.wait", "effect clear @s minecraft:blindness", "gamemode survival @s",
+    fn("home/unhold", ["tag @s remove rpg.tw.wait", "scoreboard players reset @s %s_hw" % O, "effect clear @s minecraft:blindness", "gamemode survival @s",
                        "execute if score @s %s_gm matches 1 run gamemode creative @s" % O, "execute if score @s %s_gm matches 2 run gamemode adventure @s" % O])
-    fn("home/poll_all", ["execute as @a[tag=rpg.tw.wait] run function %s/home/go" % P])
+    fn("home/poll_all", ["execute as @a[tag=rpg.tw.wait] run function %s/home/go" % P,
+                         "execute as @a[tag=rpg.tw.pend] run function %s/home/pend_check" % P])
     fn("home/legacy", ["# 老存档：开局早就走完了，没有故乡 → 按国家分一座，不传送，只告诉一声",
                        "function %s/home/pick" % P,
                        "execute store result storage rpg:town h.i int 1 run scoreboard players get @s %s_home" % O,
@@ -1210,7 +1242,7 @@ def life(info):
     for i in N:
         near.append("execute if score #s%d %s matches 0 in minecraft:overworld positioned %d 100 %d if entity @a[distance=..700] run scoreboard players set #s%d %s 1"
                     % (i, O, info[i]["x"], info[i]["z"], i, O))
-    fn("near", ["schedule function %s/near 100t" % P] + near)
+    fn("near", ["schedule function %s/near 100t" % P, "execute as @a[tag=rpg.tw.pend] run function %s/home/pend_check" % P] + near)
 
 
 def path_fns():

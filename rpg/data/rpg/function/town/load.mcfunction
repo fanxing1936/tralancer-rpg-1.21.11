@@ -3,6 +3,7 @@ scoreboard objectives add rpg_tw_id dummy
 scoreboard objectives add rpg_tw_home dummy
 scoreboard objectives add rpg_tw_at dummy
 scoreboard objectives add rpg_tw_wait dummy
+scoreboard objectives add rpg_tw_hw dummy
 scoreboard objectives add rpg_tw_gm dummy
 scoreboard objectives add rpg_tw_ev dummy
 execute unless score #init rpg_tw matches 1 run function rpg:town/init
