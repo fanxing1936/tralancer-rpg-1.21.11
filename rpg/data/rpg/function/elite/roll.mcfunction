@@ -1,3 +1,5 @@
+# 打 BOSS 时战场周围不自然刷怪（add_boss_calm.py）
+execute if function rpg:boss_calm/natural if function rpg:boss_calm/near run return run function rpg:boss_calm/remove
 execute unless entity @s[tag=rpg.ow.s] if dimension minecraft:overworld run function rpg:explore/mob
 execute if entity @s[tag=rpg.ow.weak] run return 0
 # 第一次见到这只生物（as/at 它）

@@ -290,6 +290,8 @@ python add_demon.py ../rpg
 python add_pvp.py ../rpg
 # 见闻录：初见演出、探索奖励、怪物情报、武器熟练（挂在锻造命中钩子、面板旅程页、城镇进镇上）
 python add_explore.py ../rpg
+# 打 BOSS 时战场周围不自然刷怪（用户 2026-12-05）：在 elite/roll 最前面拦新刷出来的自然怪；要排在 add_explore 之后
+python add_boss_calm.py ../rpg
 python add_town_art.py ../resourcepack
 # BOSS 生成调度与机制（Antigravity）；视觉钩子 #rpg:bossgen_fx/* 由后面的 add_bossgen_fx.py 填（它排在本步之后）
 python add_bossgen.py ../rpg
