@@ -37,7 +37,7 @@ def main():
     free = re.findall(r"execute if entity @s\[tag=([\w.]+)\] run scoreboard players remove #nt rpg_el 1", roll)
     assert "rpg.drop_policy.v1" in free, "elite/roll 的自然怪判法变了"
     # 见闻录的怪物定级（explore/mob、explore/sec）也给自然怪打标签，而且可能比这里先跑
-    free += [t for t in ("rpg.ow.s", "rpg.ow.deep", "rpg.ow.lv", "rpg.ow.weak", "rpg.el.seen") if t not in free]
+    free += [t for t in ("rpg.ow.s", "rpg.ow.deep", "rpg.ow.weak", "rpg.el.seen") if t not in free]
     fn("load", ["scoreboard objectives add %s dummy" % O])
     fn("natural", ["# 是不是自然生成的怪（as 它）：返回 1 / 0",
                    "execute if data entity @s CustomName run return 0",

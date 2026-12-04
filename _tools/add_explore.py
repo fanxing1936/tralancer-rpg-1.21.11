@@ -390,9 +390,16 @@ def danger():
     if "explore/mob" not in s:
         s = ("execute unless entity @s[tag=rpg.ow.s] if dimension minecraft:overworld run function %s/mob\n"
              "execute if entity @s[tag=rpg.ow.weak] run return 0\n" % X) + s
-        a = "execute if score #nt rpg_el matches 1.. run return 0\n"
+        # 上面那行刚给怪打了 rpg.ow.* 定级标签；数「本包召唤的标签」时要扣掉，否则主世界的怪一律被当成召唤物、永远出不了精英
+        # （2026-12-05 修：原来漏扣，主世界精英一直刷不出来）
+        a = "execute if entity @s[tag=rpg.drop_policy.v1] run scoreboard players remove #nt rpg_el 1\n"
         assert a in s
-        s = s.replace(a, a + "execute if entity @s[tag=rpg.ow.deep] run scoreboard players operation #p rpg_el *= #2 rpg_el\n", 1)
+        s = s.replace(a, a + "".join("execute if entity @s[tag=%s] run scoreboard players remove #nt rpg_el 1\n" % t
+                                     for t in ("rpg.ow.s", "rpg.ow.deep") + tuple("rpg.ow.lv%d" % d for d in sorted(SCALE))), 1)
+        # 深处翻倍要放在概率算完之后、掷骰之前（原来插在 #p 算出来之前，会被覆盖）
+        a = "execute store result score #r rpg_el run random value 1..1000\n"
+        assert a in s
+        s = s.replace(a, "execute if entity @s[tag=rpg.ow.deep] run scoreboard players operation #p rpg_el *= #2 rpg_el\n" + a, 1)
         write("elite/roll", s)
 
 
