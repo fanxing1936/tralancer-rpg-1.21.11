@@ -9,4 +9,6 @@ execute at @e[type=minecraft:marker,tag=rpg.jqb.center,limit=1] run tellraw @a[d
 execute at @e[type=minecraft:marker,tag=rpg.jqb.center,limit=1] run function rpg:jacques_ally/reward
 # 装备养成：不屈之源与符石
 execute at @e[type=minecraft:marker,tag=rpg.jqb.center,limit=1] run loot spawn ~ ~1 ~ loot rpg:forge/boss/resolve
+# 首领调度：胜利钩子（add_bossgen.py）
+function rpg:bossgen/b/jacques/on_victory
 function rpg:jacques_boss/clear

@@ -14,3 +14,4 @@ execute unless entity @s[tag=rpg.pact.off] if items entity @s weapon.mainhand *[
 execute if entity @s[tag=rpg.pact.off] if items entity @s weapon.offhand *[minecraft:custom_data~{pact:6}] run function rpg:pact/ui/terms6
 execute unless entity @s[tag=rpg.pact.off] if items entity @s weapon.mainhand *[minecraft:custom_data~{pact:7}] run function rpg:pact/ui/terms7
 execute if entity @s[tag=rpg.pact.off] if items entity @s weapon.offhand *[minecraft:custom_data~{pact:7}] run function rpg:pact/ui/terms7
+function rpg:guide/done/pact

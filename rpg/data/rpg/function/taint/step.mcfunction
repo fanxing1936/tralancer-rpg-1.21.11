@@ -48,3 +48,7 @@ execute if entity @s[scores={rpg_taint=..99},tag=rpg.taint.full] run tag @s remo
 
 # 到顶之后每一拍都往下掉一步。借的是同一口时钟，不另起。
 execute if entity @s[tag=rpg.taint.full] run function rpg:taint/fall
+# 游戏指引：魔化档位提示与满魔化存活判定（add_guide_hooks.py）
+execute if score @s rpg_ob matches 100 if score @s rpg_taint matches 30.. if entity @s[tag=!rpg.gd.t.taint30] run function rpg:guide/tip/taint30
+execute if score @s rpg_ob matches 100 if score @s rpg_taint matches 60.. if entity @s[tag=!rpg.gd.t.taint60] run function rpg:guide/tip/taint60
+execute if entity @s[tag=rpg.gd.was_full,tag=!rpg.taint.full,scores={rpg_taint=..99}] unless entity @e[type=minecraft:vindicator,tag=rpg.advent,distance=..48] run function rpg:guide/hooks/taint_survived

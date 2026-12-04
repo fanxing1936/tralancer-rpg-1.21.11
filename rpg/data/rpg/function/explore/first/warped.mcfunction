@@ -25,3 +25,4 @@ loot give @s loot rpg:forge/item/soul
 loot give @s loot rpg:forge/item/soul
 tellraw @s ["",{"text":"〖见闻录〗","color":"#C9A646","bold":true,"italic":false},{"text":"  诡异高原 记入见闻录　阅历 +40　探索点 +40","color":"#9C9A94","bold":false,"italic":false}]
 execute if score @s rpg_xb_n matches 20.. run function rpg:quest/title/get_traveler
+execute if score @s rpg_xb_n matches 5.. run function rpg:guide/done/biomes

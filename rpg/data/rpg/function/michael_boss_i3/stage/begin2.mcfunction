@@ -17,3 +17,5 @@ scoreboard players set @s rpg_mk_b 14
 bossbar set rpg:michael_boss_i3 name {"text":"\ue334\ue2f5\ue2f1\ue2f9","font":"rpg:michael_boss"}
 scoreboard players set @s rpg_mk_s 20
 function rpg:michael_boss_i3/music/2
+# 首领调度：切段多人护盾（add_bossgen.py）
+execute at @e[type=minecraft:marker,tag=rpg.mkb.center,limit=1,distance=0..] run function rpg:bossgen/b/michael/apply_shield

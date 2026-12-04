@@ -1,0 +1,30 @@
+# 重置全部 BOSS 生成全服冷却与执行者个人冷却
+scoreboard players set #cd_saul rpg_bg 0
+scoreboard players set @s rpg_bg_cd_saul 0
+scoreboard players set #cd_jacques rpg_bg 0
+scoreboard players set @s rpg_bg_cd_jacques 0
+scoreboard players set #cd_pope rpg_bg 0
+scoreboard players set @s rpg_bg_cd_pope 0
+scoreboard players set #cd_usurper rpg_bg 0
+scoreboard players set @s rpg_bg_cd_usurper 0
+scoreboard players set #cd_michael rpg_bg 0
+scoreboard players set @s rpg_bg_cd_michael 0
+scoreboard players set #cd_lucifer rpg_bg 0
+scoreboard players set @s rpg_bg_cd_lucifer 0
+scoreboard players set #th_cd1 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l1 0
+scoreboard players set #th_cd2 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l2 0
+scoreboard players set #th_cd3 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l3 0
+scoreboard players set #th_cd4 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l4 0
+scoreboard players set #th_cd5 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l5 0
+scoreboard players set #th_cd6 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l6 0
+scoreboard players set #th_cd7 rpg_bg 0
+scoreboard players set @s rpg_bg_cd_l7 0
+scoreboard players set #cd_tide_lord rpg_bg 0
+scoreboard players set @s rpg_bg_cd_hunt 0
+tellraw @s ["",{"text":"〖首领调度〗","color":"#C9A646","bold":true,"italic":false},{"text":"  已重置全部全服与个人冷却。","color":"#9C9A94","bold":false,"italic":false}]

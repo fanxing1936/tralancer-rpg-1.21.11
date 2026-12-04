@@ -19,4 +19,7 @@ particle sculk_soul ~ ~1 ~ 0.5 0.9 0.5 0.08 60
 particle large_smoke ~ ~1 ~ 0.4 0.8 0.4 0.05 40
 particle squid_ink ~ ~1 ~ 0.4 0.8 0.4 0.05 30
 playsound minecraft:entity.evoker.death hostile @a[distance=..32] ~ ~ ~ 1 0.6
+# 首领调度：王座领主消散留余烬（add_bossgen.py）
+function rpg:bossgen/throne/on_despawn
+execute as @a[tag=rpg.gd.was_full,distance=..64,gamemode=!spectator] run function rpg:guide/hooks/taint_survived
 kill @s

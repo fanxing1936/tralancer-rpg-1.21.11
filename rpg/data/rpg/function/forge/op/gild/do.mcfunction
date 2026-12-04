@@ -13,3 +13,4 @@ function rpg:forge/render
 item modify entity @s weapon.mainhand {function:"minecraft:set_count",count:-1,add:true}
 playsound minecraft:item.totem.use player @s ~ ~ ~ 0.6 1.6
 particle minecraft:wax_on ~ ~1 ~ 0.4 0.6 0.4 0.6 40
+function rpg:guide/done/refine

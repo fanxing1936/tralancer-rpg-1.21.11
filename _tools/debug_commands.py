@@ -130,11 +130,27 @@ for lord_id, lord_name, _lord_no, minions in LORDS:
     for minion_id, minion_name, role in minions:
         MINIONS.append(command(f"/function rpg:minion/summon/{lord_id}/{minion_id}", f"单独召唤{lord_name}麾下{role}「{minion_name}」。", "在执行位置生成；可脱离 Boss 独立、永久存活。", "持久实体", "生成单体"))
 
+BOSSGEN = [
+    command("/function rpg:bossgen/admin/status", "查看首领调度当前活跃数、圣座空缺、大教堂、异端值与七柱结案进度。", "必须由玩家执行；只读查看。", "只读"),
+    command("/function rpg:bossgen/admin/trigger_saul", "走完整调度流程（平地检查、锁排队、预兆三段）对执行者触发疯人王扫罗。", "同样提供 trigger_jacques / trigger_pope / trigger_usurper / trigger_michael / trigger_lucifer。", "首领调度", "生成战斗"),
+    command("/function rpg:bossgen/admin/start_hunt", "立刻开启世界事件 7「圣卫追猎」（30 秒预兆 + 三名圣卫 + 480 血追猎官）。", "必须由玩家执行；会先结束正在进行的事件。", "世界事件", "生成战斗"),
+    command("/function rpg:bossgen/admin/start_fire_trial", "立刻开启世界事件 8「火刑审判」（雅克带两名圣卫降临）。", "必须由玩家执行；会先结束正在进行的事件。", "世界事件", "生成战斗"),
+    command("/function rpg:bossgen/admin/heresy_add5", "给执行者增加 5 点异端值并同步档位提示。", "另有 heresy_set20（直接设为通缉）与 heresy_clear（清零）。", "个人档案"),
+    command("/function rpg:bossgen/admin/place_cathedral", "在执行者脚下地表放置圣城大教堂（111×212×162 哥特大教堂，含 32 格深分帧裙边与正门/十字厅/圣座/钟楼标记）。", "需四周区块均已加载；用于无伯大尼时的测试或重建。", "主世界地形", "会改地形"),
+    command("/function rpg:bossgen/admin/place_outpost", "在执行者脚下地表放置独立圣殿前哨要塞（75×76×75，自然山丘衔接 + 32 格深分帧裙边与庭院触发点）。", "保留原孤堡；需四周区块均已加载。", "主世界地形", "会改地形"),
+    command("/function rpg:bossgen/admin/place_throne_1", "在执行者脚下地表放置第 1 柱路西法的罪之王座（另有 place_throne_2～7；含北方 117×149×117 石中剑巨岩与前方 7 柱献祭坪）。", "需北方 117×117 区块均已加载（视距 ≥ 10）；含 32 格深分帧裙边。", "主世界地形", "会改地形"),
+    command("/function rpg:bossgen/admin/vacancy_on", "手动开启为期 7 个游戏日的圣座空缺（另有 vacancy_off 立即结束）。", "空缺期内进大教堂触发篡夺者。", "全存档"),
+    command("/function rpg:bossgen/admin/give_medal", "发放十字军旧勋章（另有 give_summons / give_case7 / give_ring / give_feather / give_all_embers / give_all_remains）。", "必须由玩家执行；发放单个召唤道具或整套余烬/遗骸。", "自身背包"),
+    command("/function rpg:bossgen/admin/reset_cd", "重置全部首领生成的全服冷却与执行者个人冷却。", "方便连续联调测试。", "首领调度"),
+    command("/function rpg:bossgen/admin/clear_all", "取消所有进行中的预兆、清空队列并清扫全部 rpg.bg.fx 视觉实体。", "测试收尾或卡住时使用。", "首领调度", "清理"),
+]
+
 CATEGORIES = [
     ("初始化", "首次装包与测试世界基础设施", SYSTEM),
     ("测试物品发放", "优先用潜影盒；@a 群体发放项已单独标注", GIVE),
     ("状态重置与清场", "这些命令会移除个人进度、法阵或展示实体", RESET),
     ("Boss、试炼与军团", "均在执行位置或附近生成实体／方块", BOSSES),
+    ("BOSS 自然生成与调度", "rpg:bossgen 首领调度、异端值、事件 7–8、大教堂与七罪王座测试入口", BOSSGEN),
     ("七柱罪仆", "每柱包含一条五职整队命令与五条单体命令", MINIONS),
 ]
 ALL_COMMANDS = [item for _name, _note, items in CATEGORIES for item in items]

@@ -7,3 +7,4 @@ title @s subtitle ["",{"text":"你手上的力量正在变大 —— 那不是�
 playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.6 1.6
 playsound minecraft:entity.warden.heartbeat master @s ~ ~ ~ 1 0.5
 execute at @s run particle sculk_charge_pop ~ ~1.2 ~ 0.4 0.6 0.4 0.05 30
+tag @s add rpg.gd.was_full

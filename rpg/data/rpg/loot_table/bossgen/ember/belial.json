@@ -1,0 +1,98 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:blaze_powder",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": [
+         "",
+         {
+          "text": "[恶魔]",
+          "color": "#D97AD9",
+          "bold": true,
+          "italic": false
+         },
+         {
+          "text": "七罪余烬 · 贝利尔",
+          "color": "#FFFFFF",
+          "bold": false,
+          "italic": false
+         }
+        ],
+        "minecraft:lore": [
+         [
+          "",
+          {
+           "text": "+------------------+",
+           "color": "#FFFFFF",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "亲手驱魔贝利尔（色欲）后收拢的一簇不熄余烬。",
+           "color": "gray",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "集齐七枚余烬，在火山口（rpg:volcano）边缘长按献祭，开启路西法终战。",
+           "color": "#797979",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "只在终战胜利时消耗，判负保留。",
+           "color": "#797979",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "+------------------+",
+           "color": "#FFFFFF",
+           "bold": false,
+           "italic": false
+          }
+         ]
+        ],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "epic",
+        "minecraft:custom_data": {
+         "rpg_bg_id": "ember_belial",
+         "rpg_bg_ember": 6
+        },
+        "minecraft:enchantment_glint_override": true,
+        "minecraft:consumable": {
+         "consume_seconds": 100120.0,
+         "animation": "bow",
+         "sound": "minecraft:intentionally_empty",
+         "has_consume_particles": false,
+         "on_consume_effects": []
+        },
+        "minecraft:item_model": "rpg:bossgen/ember_6"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

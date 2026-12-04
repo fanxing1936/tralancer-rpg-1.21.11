@@ -1,0 +1,1 @@
+execute if score #req_item rpg_bg matches 1 run tellraw @s ["",{"text":"〖首领调度〗","color":"#C9A646","bold":true,"italic":false},{"text":"  你与路西法（最终）的个人冷却尚未结束。","color":"#9C9A94","bold":false,"italic":false}]

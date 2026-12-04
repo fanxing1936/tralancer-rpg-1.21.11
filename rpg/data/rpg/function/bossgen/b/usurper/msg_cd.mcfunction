@@ -1,0 +1,1 @@
+execute if score #req_item rpg_bg matches 1 run tellraw @s ["",{"text":"〖首领调度〗","color":"#C9A646","bold":true,"italic":false},{"text":"  篡夺者 达里奥·所罗门刚刚现身过，尚在全服冷却中。","color":"#9C9A94","bold":false,"italic":false}]

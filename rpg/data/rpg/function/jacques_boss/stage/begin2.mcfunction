@@ -17,3 +17,5 @@ function rpg:jacques_boss/music/2
 particle minecraft:flash{color:16747069} ~ ~1.5 ~ 0 0 0 0 1 force
 playsound minecraft:item.firecharge.use hostile @a[distance=..48] ~ ~ ~ 1.4 0.6
 tellraw @a[distance=..48] ["",{"text":"〖","color":"#C8102E","bold":true,"italic":false},{"text":"雅克","color":"#FF8A3D","bold":true,"italic":false},{"text":"〗","color":"#C8102E","bold":true,"italic":false},{"text":" 𝔗𝔥𝔢 𝔅𝔲𝔯𝔫𝔦𝔫𝔤 𝔒𝔞𝔱𝔥","color":"#8F7430","bold":false,"italic":false},{"text":"  ","color":"#9C9A94","bold":false,"italic":false},{"text":"第二阶段 · ","color":"#E6DFCF","bold":false,"italic":false},{"text":"他们把我送上了火刑柱。可我还站着。","color":"#9C9A94","bold":false,"italic":false}]
+# 首领调度：切段多人护盾（add_bossgen.py）
+execute at @e[type=minecraft:marker,tag=rpg.jqb.center,limit=1] run function rpg:bossgen/b/jacques/apply_shield

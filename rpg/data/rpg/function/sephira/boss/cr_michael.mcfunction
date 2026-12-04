@@ -1,3 +1,4 @@
+function rpg:guide/done/boss_heaven
 scoreboard players add @s rpg_bk_michael 1
 function rpg:force/x/l/drop_michael
 execute if score @s rpg_bk_michael matches 1 run return run function rpg:sephira/boss/first_michael

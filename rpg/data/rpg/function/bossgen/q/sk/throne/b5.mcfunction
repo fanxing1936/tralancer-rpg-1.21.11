@@ -1,0 +1,16 @@
+fill ~16 ~-32 ~69 ~16 ~-1 ~73 minecraft:stone replace #rpg:town_soft
+fill ~104 ~-32 ~69 ~104 ~-1 ~70 minecraft:stone replace #rpg:town_soft
+fill ~103 ~-32 ~71 ~103 ~-1 ~71 minecraft:stone replace #rpg:town_soft
+fill ~102 ~-32 ~72 ~102 ~-1 ~72 minecraft:stone replace #rpg:town_soft
+fill ~101 ~-32 ~73 ~101 ~-1 ~73 minecraft:stone replace #rpg:town_soft
+fill ~17 ~-32 ~74 ~17 ~-1 ~76 minecraft:stone replace #rpg:town_soft
+fill ~53 ~-32 ~74 ~53 ~-1 ~74 minecraft:stone replace #rpg:town_soft
+fill ~100 ~-32 ~74 ~100 ~-1 ~75 minecraft:stone replace #rpg:town_soft
+fill ~99 ~-32 ~76 ~99 ~-1 ~78 minecraft:stone replace #rpg:town_soft
+fill ~18 ~-32 ~77 ~18 ~-1 ~78 minecraft:stone replace #rpg:town_soft
+fill ~19 ~-32 ~79 ~19 ~-1 ~80 minecraft:stone replace #rpg:town_soft
+fill ~98 ~-32 ~79 ~98 ~-1 ~80 minecraft:stone replace #rpg:town_soft
+fill ~20 ~-32 ~81 ~20 ~-1 ~82 minecraft:stone replace #rpg:town_soft
+fill ~97 ~-32 ~81 ~97 ~-1 ~83 minecraft:stone replace #rpg:town_soft
+fill ~76 ~-32 ~82 ~76 ~-1 ~82 minecraft:stone replace #rpg:town_soft
+fill ~21 ~-32 ~83 ~21 ~-1 ~83 minecraft:stone replace #rpg:town_soft

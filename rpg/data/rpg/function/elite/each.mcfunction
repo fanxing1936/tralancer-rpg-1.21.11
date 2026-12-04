@@ -24,3 +24,4 @@ execute if entity @s[scores={rpg_el_a2=3}] run function rpg:elite/a/3/sec
 execute if entity @s[scores={rpg_el_a1=8}] run function rpg:elite/a/8/sec
 execute if entity @s[scores={rpg_el_a2=8}] run function rpg:elite/a/8/sec
 execute if entity @s[tag=rpg.el.boss] if entity @a[distance=..24] run function rpg:elite/bar
+execute as @a[distance=..20,scores={rpg_ob=100},tag=!rpg.gd.t.elite,gamemode=!spectator] run function rpg:guide/tip/elite

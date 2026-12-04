@@ -13,3 +13,5 @@ execute if score @s rpg_pact matches 4 run function rpg:pact/up_title4
 execute if score @s rpg_pact matches 5 run function rpg:pact/up_title5
 execute if score @s rpg_pact matches 6 run function rpg:pact/up_title6
 execute if score @s rpg_pact matches 7 run function rpg:pact/up_title7
+# 首领调度：深契异端值 +2（add_bossgen.py）
+execute if score @s rpg_pact_lv matches 2.. run function rpg:bossgen/heresy/add_2

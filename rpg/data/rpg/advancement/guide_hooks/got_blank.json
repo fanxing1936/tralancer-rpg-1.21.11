@@ -1,0 +1,63 @@
+{
+ "criteria": {
+  "blank": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"blank\"}"
+      }
+     }
+    ]
+   }
+  },
+  "soul": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"soul\"}"
+      }
+     }
+    ]
+   }
+  },
+  "wash": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"wash_gem\"}"
+      }
+     }
+    ]
+   }
+  },
+  "gild": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"gild_leaf\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "blank",
+   "soul",
+   "wash",
+   "gild"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_blank"
+ }
+}

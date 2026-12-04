@@ -57,4 +57,9 @@ execute if score @s rpg_tw_home matches 20 store result storage rpg:events v.rep
 execute store result storage rpg:events v.bn int 1 run scoreboard players get @s rpg_xb_n
 execute store result storage rpg:events v.tn int 1 run scoreboard players get @s rpg_xt_n
 execute store result storage rpg:events v.pt int 1 run scoreboard players get @s rpg_x_pt
+scoreboard players add @s rpg_heresy 0
+execute store result storage rpg:events v.heresy int 1 run scoreboard players get @s rpg_heresy
+data modify storage rpg:events v.heresy_lv set value "无"
+execute if score @s rpg_heresy matches 5..19 run data modify storage rpg:events v.heresy_lv set value "被注意"
+execute if score @s rpg_heresy matches 20.. run data modify storage rpg:events v.heresy_lv set value "被通缉"
 function rpg:events/jr/body with storage rpg:events v

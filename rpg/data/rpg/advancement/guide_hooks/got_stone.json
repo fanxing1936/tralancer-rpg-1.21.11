@@ -1,0 +1,37 @@
+{
+ "criteria": {
+  "stone": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"stone\"}"
+      }
+     }
+    ]
+   }
+  },
+  "fstone": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_mat:\"forge_stone\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "stone",
+   "fstone"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_stone"
+ }
+}

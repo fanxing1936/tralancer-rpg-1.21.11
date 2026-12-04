@@ -43,4 +43,5 @@ execute if entity @s[tag=rpg.ms.crossbow2] unless entity @s[tag=rpg.ms.crossbow3
 execute if entity @s[tag=rpg.ms.crossbow1] unless entity @s[tag=rpg.ms.crossbow2] run data modify storage rpg:panel ui.body append value {"text":"1 级","color":"#C9A646","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.ms.crossbow1] run data modify storage rpg:panel ui.body append value {"text":"未入门","color":"#797979","bold":false,"italic":false}
 $data modify storage rpg:panel ui.body append value {"text":"　命中 $(ms_crossbow)\n","color":"#9C9A94","bold":false,"italic":false}
+data modify storage rpg:panel ui.actions append value {"label":{"text":"首领见闻","color":"#9C9A94","bold":false,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_x_do set 4"}}
 function rpg:panel/ui/show

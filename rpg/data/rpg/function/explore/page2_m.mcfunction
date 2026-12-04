@@ -105,4 +105,5 @@ execute if entity @s[tag=rpg.in.breeze] run data modify storage rpg:panel ui.bod
 execute if entity @s[tag=rpg.in.breeze] run data modify storage rpg:panel ui.body append value {"text":"　会弹开弹射物，近身打\n　　掉落：旋风棒\n","color":"#9C9A94","bold":false,"italic":false}
 execute unless entity @s[tag=rpg.in.breeze] run data modify storage rpg:panel ui.body append value {"text":"？？？","color":"#797979","bold":false,"italic":false}
 $execute unless entity @s[tag=rpg.in.breeze] run data modify storage rpg:panel ui.body append value {"text":"　已杀 $(breeze) / 25\n","color":"#797979","bold":false,"italic":false}
+data modify storage rpg:panel ui.actions append value {"label":{"text":"首领见闻","color":"#9C9A94","bold":false,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_x_do set 4"}}
 function rpg:panel/ui/show

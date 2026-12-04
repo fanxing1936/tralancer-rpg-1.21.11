@@ -31,7 +31,7 @@ P = "rpg:guide"
 O = "rpg_gd"
 DO = "rpg_gd_do"
 ST = "storage rpg:guide"
-SOFT_LIVE = False
+SOFT_LIVE = True
 GOLD, GLOSS, BODY, NAME, MUTED = ui.BROADCAST_HOLY, ui.BROADCAST_GLOSS, ui.BROADCAST_BODY, ui.BROADCAST_NAME, ui.MUTED
 COUNT = [0]
 

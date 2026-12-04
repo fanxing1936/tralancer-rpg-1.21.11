@@ -6,4 +6,6 @@ tellraw @a[distance=..48] ["",{"text":"〖教皇〗","color":"#C9A646","bold":tr
 playsound minecraft:ui.toast.challenge_complete player @a[distance=..48] ~ ~ ~ 1 1
 # 装备养成：信念之源与符石
 loot spawn ~ ~1 ~ loot rpg:forge/boss/faith
+# 首领调度：胜利钩子（add_bossgen.py）
+function rpg:bossgen/b/pope/on_victory
 function rpg:pope_fight/clear

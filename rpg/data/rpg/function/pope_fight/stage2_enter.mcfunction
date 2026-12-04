@@ -29,3 +29,7 @@ tellraw @a[distance=..48] ["",{"text":"〖教皇〗","color":"#C9A646","bold":tr
 function rpg:pope/summon
 tag @e[type=minecraft:vindicator,tag=rpg.pope,tag=!rpg.pf.boss,distance=..2] add rpg.pf.boss
 execute as @e[type=minecraft:vindicator,tag=rpg.pf.boss,limit=1] run function rpg:pope_fight/boss/init
+# 首领调度：切段多人护盾（add_bossgen.py）
+execute at @e[type=minecraft:marker,tag=rpg.pf.center,limit=1] run function rpg:bossgen/b/pope/apply_shield
+# 首领调度：打赢教皇战圣卫战，异端值 +5（add_bossgen.py）
+execute at @e[type=minecraft:marker,tag=rpg.pf.center,limit=1] as @a[distance=..48,gamemode=!spectator] run function rpg:bossgen/heresy/add_5

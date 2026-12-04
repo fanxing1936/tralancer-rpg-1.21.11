@@ -64,4 +64,5 @@ data modify storage rpg:panel ui.body append value {"text":"　危险 I\n","colo
 execute if entity @s[tag=rpg.xb.maple] run data modify storage rpg:panel ui.body append value {"text":"✓ 红枫林","color":"#E6DFCF","bold":true,"italic":false}
 execute unless entity @s[tag=rpg.xb.maple] run data modify storage rpg:panel ui.body append value {"text":"？ ？？？","color":"#797979","bold":false,"italic":false}
 data modify storage rpg:panel ui.body append value {"text":"　危险 I\n","color":"#4E994E","bold":false,"italic":false}
+data modify storage rpg:panel ui.actions append value {"label":{"text":"首领见闻","color":"#9C9A94","bold":false,"italic":false},"action":{"type":"minecraft:run_command","command":"/trigger rpg_x_do set 4"}}
 function rpg:panel/ui/show

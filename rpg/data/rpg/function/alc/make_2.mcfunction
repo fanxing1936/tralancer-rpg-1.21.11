@@ -13,3 +13,4 @@ execute at @e[type=minecraft:marker,tag=rpg.fg.fire,distance=..8,limit=1,sort=ne
 playsound minecraft:block.brewing_stand.brew player @s ~ ~ ~ 1 1
 scoreboard players add @s rpg_alc_made 1
 tellraw @s ["",{"text":"[炼药]","color":"#8FD0C0","bold":true,"italic":false},{"text":"　做成：","color":"gray","bold":false,"italic":false},{"text":"[勇者]","color":"#00AAAA","bold":true,"italic":false},{"text":"动物朋友","color":"#FFFFFF","bold":false,"italic":false}]
+function rpg:guide/done/bench

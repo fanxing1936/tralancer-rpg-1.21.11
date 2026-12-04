@@ -1,0 +1,15 @@
+fill ~80 ~-32 ~2 ~82 ~-1 ~33 minecraft:diorite replace #rpg:town_soft
+fill ~27 ~-32 ~3 ~27 ~-1 ~34 minecraft:diorite replace #rpg:town_soft
+fill ~31 ~-32 ~3 ~31 ~-1 ~34 minecraft:diorite replace #rpg:town_soft
+fill ~79 ~-32 ~3 ~79 ~-1 ~34 minecraft:diorite replace #rpg:town_soft
+fill ~83 ~-32 ~3 ~83 ~-1 ~34 minecraft:diorite replace #rpg:town_soft
+fill ~26 ~-32 ~4 ~26 ~-1 ~24 minecraft:diorite replace #rpg:town_soft
+fill ~32 ~-32 ~4 ~33 ~-1 ~35 minecraft:diorite replace #rpg:town_soft
+fill ~77 ~-32 ~4 ~78 ~-1 ~35 minecraft:diorite replace #rpg:town_soft
+fill ~84 ~-32 ~4 ~84 ~-1 ~8 minecraft:diorite replace #rpg:town_soft
+fill ~25 ~-32 ~5 ~25 ~-1 ~22 minecraft:diorite replace #rpg:town_soft
+fill ~85 ~-32 ~5 ~85 ~-1 ~22 minecraft:diorite replace #rpg:town_soft
+fill ~24 ~-32 ~8 ~24 ~-1 ~23 minecraft:diorite replace #rpg:town_soft
+fill ~86 ~-32 ~8 ~86 ~-1 ~39 minecraft:diorite replace #rpg:town_soft
+fill ~23 ~-32 ~12 ~23 ~-1 ~23 minecraft:diorite replace #rpg:town_soft
+fill ~84 ~-32 ~12 ~84 ~-1 ~43 minecraft:diorite replace #rpg:town_soft

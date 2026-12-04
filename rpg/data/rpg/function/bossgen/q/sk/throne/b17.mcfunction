@@ -1,0 +1,10 @@
+fill ~54 ~-30 ~95 ~54 ~1 ~95 minecraft:stone replace #rpg:town_soft
+fill ~59 ~-30 ~96 ~59 ~1 ~96 minecraft:stone replace #rpg:town_soft
+fill ~62 ~-30 ~97 ~63 ~1 ~97 minecraft:stone replace #rpg:town_soft
+fill ~65 ~-30 ~98 ~65 ~1 ~98 minecraft:stone replace #rpg:town_soft
+fill ~69 ~-30 ~106 ~69 ~1 ~106 minecraft:stone replace #rpg:town_soft
+fill ~74 ~-30 ~109 ~74 ~1 ~109 minecraft:stone replace #rpg:town_soft
+fill ~77 ~-30 ~111 ~77 ~1 ~111 minecraft:stone replace #rpg:town_soft
+fill ~78 ~-30 ~112 ~78 ~1 ~112 minecraft:stone replace #rpg:town_soft
+fill ~50 ~-16 ~110 ~66 ~-1 ~126 minecraft:polished_deepslate replace #rpg:town_soft
+fill ~50 ~-32 ~110 ~66 ~-17 ~126 minecraft:polished_deepslate replace #rpg:town_soft

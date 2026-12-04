@@ -9,3 +9,4 @@ playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 1 0.8
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.6 1.2
 tellraw @s ["",{"text":"[锻造]","color":"#E39745","bold":true,"italic":false},{"text":"　按图纸锻成：","color":"#9C9A94","bold":false,"italic":false},{"text":"[史诗]","color":"#B85CF0","bold":true,"italic":false},{"text":"求真之刃","color":"#E6DFCF","bold":true,"italic":false}]
 scoreboard players add @s rpg_pa_fg 1
+function rpg:guide/done/bench

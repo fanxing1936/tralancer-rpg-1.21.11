@@ -1,3 +1,4 @@
+function rpg:guide/done/boss_heaven
 scoreboard players add @s rpg_bk_lucifer 1
 function rpg:force/x/l/drop_lucifer
 execute if score @s rpg_bk_lucifer matches 1 run return run function rpg:sephira/boss/first_lucifer

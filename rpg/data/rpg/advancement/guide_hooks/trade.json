@@ -1,0 +1,15 @@
+{
+ "criteria": {
+  "deal": {
+   "trigger": "minecraft:villager_trade"
+  }
+ },
+ "requirements": [
+  [
+   "deal"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_trade"
+ }
+}

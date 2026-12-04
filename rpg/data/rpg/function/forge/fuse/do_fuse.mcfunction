@@ -32,3 +32,4 @@ playsound minecraft:block.anvil.use player @a[distance=..16] ~ ~ ~ 0.8 0.8
 playsound minecraft:block.trial_spawner.eject_item block @a[distance=..16] ~ ~ ~ 1 0.9
 execute if score #g rpg_fg matches ..2 run tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"熔铸完成：品质升了一档","color":"#C9A646","bold":false,"italic":false}]
 execute if score #g rpg_fg matches 3 run tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"熔铸完成：加了一颗淬炼星","color":"#C9A646","bold":false,"italic":false}]
+function rpg:guide/done/bench

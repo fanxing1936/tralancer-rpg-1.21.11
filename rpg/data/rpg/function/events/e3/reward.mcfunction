@@ -19,3 +19,12 @@ execute if score #pp rpg_ev matches 6 if predicate {condition:"minecraft:random_
 execute if score #pp rpg_ev matches 7 run loot give @s loot rpg:world/sin_shard_7
 execute if score #pp rpg_ev matches 7 run loot give @s loot rpg:world/sin_shard_7
 execute if score #pp rpg_ev matches 7 if predicate {condition:"minecraft:random_chance",chance:0.25} run function rpg:inquest/give/pact7
+# 首领调度：罪仆巡逻掉罪仆遗骸（add_bossgen.py）
+execute if score #pp rpg_ev matches 1 run loot give @s loot rpg:bossgen/remains/lucifer
+execute if score #pp rpg_ev matches 2 run loot give @s loot rpg:bossgen/remains/leviathan
+execute if score #pp rpg_ev matches 3 run loot give @s loot rpg:bossgen/remains/abaddon
+execute if score #pp rpg_ev matches 4 run loot give @s loot rpg:bossgen/remains/beelzebub
+execute if score #pp rpg_ev matches 5 run loot give @s loot rpg:bossgen/remains/samael
+execute if score #pp rpg_ev matches 6 run loot give @s loot rpg:bossgen/remains/belial
+execute if score #pp rpg_ev matches 7 run loot give @s loot rpg:bossgen/remains/mammon
+function rpg:guide/done/event

@@ -1,0 +1,37 @@
+{
+ "criteria": {
+  "devil": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{devil_tag:1b}"
+      }
+     }
+    ]
+   }
+  },
+  "devil_w": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{devil_weapon_tag:1b}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "devil",
+   "devil_w"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_relic"
+ }
+}

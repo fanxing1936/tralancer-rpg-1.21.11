@@ -9,4 +9,6 @@ execute at @e[type=minecraft:marker,tag=rpg.mkb.center,limit=1,predicate=!rpg:in
 execute at @e[type=minecraft:marker,tag=rpg.mkb.center,limit=1,predicate=!rpg:in_prologue] run tellraw @a[distance=..48,gamemode=!spectator] ["",{"text":"〖米迦勒〗","color":"#FFD0BD","bold":true,"italic":false},{"text":"  ","color":"#9C9A94","bold":false,"italic":false},{"text":"灵走了，骨留下来。你拾起了米迦勒脊骨与米迦勒肋骨。","color":"#9C9A94","bold":false,"italic":false}]
 # 装备养成：希望之源与符石
 execute at @e[type=minecraft:marker,tag=rpg.mkb.center,limit=1,predicate=!rpg:in_prologue] run loot spawn ~ ~1 ~ loot rpg:forge/boss/hope
+# 首领调度：胜利钩子（add_bossgen.py）
+function rpg:bossgen/b/michael/on_victory
 function rpg:michael_boss/clear

@@ -7,3 +7,4 @@ tellraw @s ["",{"text":"〖真名确证〗","color":"#C9A646","bold":true,"itali
 playsound minecraft:block.beacon.activate player @s ~ ~ ~ 1 1.35
 scoreboard players add @s rpg_ex_dxp 8
 function rpg:inquest/give/page6
+function rpg:guide/done/truename

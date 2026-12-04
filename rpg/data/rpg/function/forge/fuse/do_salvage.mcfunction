@@ -35,3 +35,4 @@ scoreboard players add @s rpg_tl_fu 1
 particle minecraft:smoke ~ ~1 ~ 0.3 0.3 0.3 0.02 20
 playsound minecraft:block.grindstone.use player @a[distance=..16] ~ ~ ~ 1 0.9
 tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"拆解完成：材料与镶嵌的东西都退回来了","color":"#C9A646","bold":false,"italic":false}]
+function rpg:guide/done/bench

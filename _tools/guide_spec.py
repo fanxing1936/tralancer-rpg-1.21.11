@@ -79,7 +79,7 @@ NODES = [
     dict(key="truename", ch=4, title="真名", desc="完成一次七柱真名调查。", icon="minecraft:writable_book",
          done=None, next="带着圣器，看清一位恶魔的三种招式，记下它的真名。",
          how=("面板「七柱真名调查」", "身上带一件圣器", "亲眼看它放出三种不同的招式"), priest="「知道名字，就有一半的胜算。」", anchor="t-ritual"),
-    dict(key="verdict", ch=4, title="裁决", desc="完成一次驱魔裁决：消灭、放逐、封印或契约。", icon="minecraft:chain",
+    dict(key="verdict", ch=4, title="裁决", desc="完成一次驱魔裁决：消灭、放逐、封印或契约。", icon="minecraft:iron_chain",
          done="scores={rpg_ex_rites=1..}", next="布好法阵，完成一次驱魔裁决。",
          how=("空缺者出没的地方，或领主降临处", "粉笔、驱魔工具、弱点媒介", "按仪式的四个阶段走完"), priest="「裁决不是杀戮。想清楚你要它去哪。」", anchor="t-lord"),
     dict(key="pact", ch=4, title="七十二柱", desc="签下或拒绝一份契约。", icon="minecraft:written_book",

@@ -16,6 +16,10 @@ scoreboard players add @s rpg_case6 0
 execute store result storage rpg:panel v.rpg_case6 int 1 run scoreboard players get @s rpg_case6
 scoreboard players add @s rpg_case7 0
 execute store result storage rpg:panel v.rpg_case7 int 1 run scoreboard players get @s rpg_case7
+scoreboard players add @s rpg_bg_exc 0
+scoreboard players add @s rpg_bg_slc 0
+execute store result storage rpg:panel v.bg_exc int 1 run scoreboard players get @s rpg_bg_exc
+execute store result storage rpg:panel v.bg_slc int 1 run scoreboard players get @s rpg_bg_slc
 function rpg:panel/pages/panel_inquest with storage rpg:panel v
 data modify storage rpg:panel ui.tab set value 4
 function rpg:panel/ui/show with storage rpg:panel ui

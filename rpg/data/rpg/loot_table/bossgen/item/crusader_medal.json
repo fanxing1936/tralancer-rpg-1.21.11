@@ -1,0 +1,89 @@
+{
+ "type": "minecraft:generic",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_nugget",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:custom_name": [
+         "",
+         {
+          "text": "[史诗]",
+          "color": "#B85CF0",
+          "bold": true,
+          "italic": false
+         },
+         {
+          "text": "十字军旧勋章",
+          "color": "#FFFFFF",
+          "bold": false,
+          "italic": false
+         }
+        ],
+        "minecraft:lore": [
+         [
+          "",
+          {
+           "text": "+------------------+",
+           "color": "#FFFFFF",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "焦土里拾得的旧徽章，背面刻着斯塔福德的营号。",
+           "color": "gray",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "在战线或灰烬林平地长按使用，引出疯人王扫罗。",
+           "color": "#797979",
+           "bold": false,
+           "italic": false
+          }
+         ],
+         [
+          "",
+          {
+           "text": "+------------------+",
+           "color": "#FFFFFF",
+           "bold": false,
+           "italic": false
+          }
+         ]
+        ],
+        "minecraft:max_stack_size": 1,
+        "minecraft:rarity": "epic",
+        "minecraft:custom_data": {
+         "rpg_bg_id": "crusader_medal",
+         "rpg_bg_medal": true
+        },
+        "minecraft:enchantment_glint_override": true,
+        "minecraft:consumable": {
+         "consume_seconds": 100120.0,
+         "animation": "bow",
+         "sound": "minecraft:intentionally_empty",
+         "has_consume_particles": false,
+         "on_consume_effects": []
+        },
+        "minecraft:item_model": "rpg:bossgen/crusade_medal"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

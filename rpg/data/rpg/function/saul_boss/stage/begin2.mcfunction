@@ -17,3 +17,5 @@ scoreboard players set @s rpg_sl_b 14
 bossbar set rpg:saul_boss name {"text":"\ue2b4\ue275\ue271\ue279","font":"rpg:saul_boss"}
 scoreboard players set @s rpg_sl_s 20
 function rpg:saul_boss/music/2
+# 首领调度：切段多人护盾（add_bossgen.py）
+execute at @e[type=minecraft:marker,tag=rpg.slb.center,limit=1] run function rpg:bossgen/b/saul/apply_shield

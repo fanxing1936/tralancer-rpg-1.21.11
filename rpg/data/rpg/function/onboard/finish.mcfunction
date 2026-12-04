@@ -17,3 +17,6 @@ execute at @s run function rpg:onboard/stash/take with storage rpg:onboard tmp
 function rpg:town/home/start
 function rpg:onboard/welcome with storage rpg:onboard tmp
 playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 0.8 1
+tag @s add rpg.gd.keys_pend
+scoreboard players set @s rpg_gd_kt 4
+function rpg:guide/done/onboard

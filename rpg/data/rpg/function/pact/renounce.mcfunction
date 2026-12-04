@@ -24,3 +24,4 @@ title @s subtitle ["",{"text":"柱位空了出来，代价留在你身上","ital
 
 # 图腾把自己烧尽了
 kill @e[type=minecraft:item_display,tag=rpg.totem.lit,distance=..6,limit=1,sort=nearest]
+function rpg:guide/done/pact

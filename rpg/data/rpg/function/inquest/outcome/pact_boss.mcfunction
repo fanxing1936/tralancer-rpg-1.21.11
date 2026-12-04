@@ -17,5 +17,8 @@ scoreboard players add @a[tag=rpg.rite.chooser,distance=..14] rpg_taint 25
 
 execute on passengers run kill @s
 particle sculk_soul ~ ~1 ~ 1.2 1.2 1.2 0.12 80 normal
+# 首领调度：七柱结案、余烬与首杀记账（add_bossgen.py）
+tag @a[tag=rpg.rite.chooser,distance=..14,limit=1] add rpg.bg.vp
+function rpg:bossgen/verdict/dispatch_any
 kill @s
 execute as @a[tag=rpg.rite.chooser,distance=..14] run function rpg:sephira/rite/verdict

@@ -32,6 +32,8 @@ import boss_fx
 import rpg_ui_style as ui
 from display_mob import hook_tag
 
+ICONS_ONLY = "--icons-only" in sys.argv          # build.sh 在 add_bossgen 之后、领取箱之前先跑一次：只装图标、给物品接上 item_model
+sys.argv = [a for a in sys.argv if a != "--icons-only"]
 DP = sys.argv[1] if len(sys.argv) > 1 else "../rpg"
 RP = sys.argv[2] if len(sys.argv) > 2 else None          # 给了资源包才装物品图标
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -515,7 +517,47 @@ def icons():
     return n
 
 
+# Antigravity 的物品（add_bossgen.py 写的 rpg:bossgen 掉落表）→ GPT 画的图标
+ITEM_ICON = {"crusader_medal": "crusade_medal", "summons": "summons", "seven_pillars_dossier": "seven_case",
+             "solomon_ring_shard": "solomon_ring", "thousand_blades_shard": "thousand_shard", "seraph_quill": "seraph_bone"}
+
+
+def wire_items():
+    """给 rpg:bossgen/** 掉落表里的物品补上 minecraft:item_model（按 custom_data 的 rpg_bg_id / 罪仆遗骸 / 七罪余烬）。"""
+    import glob
+    slug = {p["slug"]: p["n"] for p in ui.PILLARS}
+    root = os.path.join(DP, "data", "rpg", "loot_table", "bossgen")
+    n = 0
+    for path in sorted(glob.glob(os.path.join(root, "**", "*.json"), recursive=True)):
+        with io.open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+        rel = os.path.relpath(path, root).replace(os.sep, "/")[:-5]
+        changed = False
+        for pool in doc.get("pools", []):
+            for ent in pool.get("entries", []):
+                for f in ent.get("functions", []):
+                    comps = f.get("components") if f.get("function") == "minecraft:set_components" else None
+                    if not comps or "minecraft:custom_data" not in comps:
+                        continue
+                    cd = comps["minecraft:custom_data"]
+                    key = ITEM_ICON.get(cd.get("rpg_bg_id", "")) if isinstance(cd, dict) else None
+                    kind, _, sl = rel.partition("/")
+                    if key is None and kind in ("remains", "ember") and sl in slug:
+                        key = "%s_%d" % (kind, slug[sl])
+                    if key and comps.get("minecraft:item_model") != "rpg:bossgen/" + key:
+                        comps["minecraft:item_model"] = "rpg:bossgen/" + key
+                        changed = True
+                        n += 1
+        if changed:
+            wj_abs(path, doc)
+    return n
+
+
 def main():
+    if ICONS_ONLY:
+        k = icons() if RP else 0
+        print("bossgen_fx (icons only): %d icons installed, %d bossgen items wired" % (k, wire_items()))
+        return
     generic()
     saul()
     jacques()
@@ -528,7 +570,8 @@ def main():
     dispatch()
     runtime()
     n = icons() if RP else 0
-    print("bossgen_fx: %d functions, %d events, %d bosses, %d icons" % (COUNT[0], len(EVENTS), len(BOSS), n))
+    w = wire_items()
+    print("bossgen_fx: %d functions, %d events, %d bosses, %d icons, %d items wired" % (COUNT[0], len(EVENTS), len(BOSS), n, w))
 
 
 if __name__ == "__main__":

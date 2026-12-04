@@ -1,0 +1,37 @@
+{
+ "criteria": {
+  "tool": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_rite_tool:1b}"
+      }
+     }
+    ]
+   }
+  },
+  "totem": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{totem_tag:1b}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "tool",
+   "totem"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_rite"
+ }
+}

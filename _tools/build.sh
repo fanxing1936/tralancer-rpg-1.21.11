@@ -291,6 +291,9 @@ python add_pvp.py ../rpg
 # 见闻录：初见演出、探索奖励、怪物情报、武器熟练（挂在锻造命中钩子、面板旅程页、城镇进镇上）
 python add_explore.py ../rpg
 python add_town_art.py ../resourcepack
+# BOSS 生成调度与机制（Antigravity）；视觉钩子 #rpg:bossgen_fx/* 由后面的 add_bossgen_fx.py 填（它排在本步之后）
+python add_bossgen.py ../rpg
+python add_bossgen_fx.py ../rpg ../resourcepack --icons-only
 # 领取箱补齐（add_give_boxes.py）：make_boxes 之后才有的材料、图纸、圣徽与传承书；接在所有生成物品的步骤之后
 python add_give_boxes.py ../rpg
 # 世界掉落与锻造的新图标（Codex 交付，world_ref/art）
@@ -313,6 +316,8 @@ python add_arts.py ../rpg
 python add_arts_icons.py ../resourcepack ../rpg
 # 游戏指引（指引优化策划书 2026-12-04）：旅途进度谱、面板「下一步」与「怎么做？」、情境提示、按键速查、神父的话；改面板与神父对话，排在它们之后
 python add_guide.py ../rpg ../resourcepack
+# 游戏指引的逻辑触发与老存档补齐（Antigravity，2026-12-04）：25 节点触发、17 条情境提示、开局操作速查自动弹出
+python add_guide_hooks.py ../rpg
 # 序章多开（用户 2026-11-28）：序章与它借用的米迦勒战复制成 4 个战场（各占一个维度），原树换成调度。
 # 必须是最后一个改数据包的步骤：前面所有往序章、米迦勒战里接钩子的生成器（新手开局、原质、友军、特效收口……）都要先跑完。
 python prologue_multi.py ../rpg

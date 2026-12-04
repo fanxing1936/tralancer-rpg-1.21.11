@@ -183,10 +183,10 @@ for lord_index, (lord, spirits) in enumerate(LORDS, 1):
             with io.open(loot, encoding="utf-8") as handle:
                 data = json.load(handle)
             # 领主材料、职业材料，加 add_pact_depth 的柱页和柱印。
-            # add_armor_sets 另挂的护甲掉落池（rpg:armor_set/…）、装备养成的残魂与符文池（rpg:forge/…）
-            # 和罪器锻造的罪印碎片池（rpg:world/…，add_forge_world.py）不计在内。
+            # add_armor_sets 另挂的护甲掉落池（rpg:armor_set/…）、装备养成的残魂与符文池（rpg:forge/…）、
+            # 罪器锻造的罪印碎片池（rpg:world/…，add_forge_world.py）与 BOSS 生成的罪仆遗骸池（rpg:bossgen/…）不计在内。
             pools = [p for p in data.get("pools", [])
-                     if not any(str(e.get("value", "")).startswith(("rpg:armor_set/", "rpg:forge/", "rpg:world/"))
+                     if not any(str(e.get("value", "")).startswith(("rpg:armor_set/", "rpg:forge/", "rpg:world/", "rpg:bossgen/"))
                                 for e in p.get("entries", []))]
             if len(pools) != 4:
                 problems.append("%s/%s loot lacks lord, role, page and seal pools" % (lord, spirit))

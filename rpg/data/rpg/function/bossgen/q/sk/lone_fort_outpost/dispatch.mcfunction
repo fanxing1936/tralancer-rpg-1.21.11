@@ -1,0 +1,12 @@
+execute if score #bq_i rpg_bg matches 0 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b0
+execute if score #bq_i rpg_bg matches 1 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b1
+execute if score #bq_i rpg_bg matches 2 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b2
+execute if score #bq_i rpg_bg matches 3 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b3
+execute if score #bq_i rpg_bg matches 4 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b4
+execute if score #bq_i rpg_bg matches 5 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b5
+execute if score #bq_i rpg_bg matches 6 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b6
+execute if score #bq_i rpg_bg matches 7 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b7
+execute if score #bq_i rpg_bg matches 8 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b8
+execute if score #bq_i rpg_bg matches 9 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b9
+execute if score #bq_i rpg_bg matches 10 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b10
+execute if score #bq_i rpg_bg matches 11 run return run function rpg:bossgen/q/sk/lone_fort_outpost/b11

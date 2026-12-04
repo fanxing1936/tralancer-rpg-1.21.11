@@ -1,0 +1,88 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:1}"
+          }
+        }
+      }
+    },
+    "u2": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:2}"
+          }
+        }
+      }
+    },
+    "u3": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:3}"
+          }
+        }
+      }
+    },
+    "u4": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:4}"
+          }
+        }
+      }
+    },
+    "u5": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:5}"
+          }
+        }
+      }
+    },
+    "u6": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:6}"
+          }
+        }
+      }
+    },
+    "u7": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_remains:7}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "use",
+      "u2",
+      "u3",
+      "u4",
+      "u5",
+      "u6",
+      "u7"
+    ]
+  ],
+  "rewards": {
+    "function": "rpg:bossgen/throne/use_remains"
+  }
+}

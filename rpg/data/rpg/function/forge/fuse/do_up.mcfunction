@@ -80,3 +80,4 @@ particle minecraft:end_rod ~ ~1.2 ~ 0.3 0.4 0.3 0.05 20
 playsound minecraft:block.anvil.use player @a[distance=..16] ~ ~ ~ 0.8 0.6
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.6 1.2
 tellraw @s ["",{"text":"[熔铸] ","color":"#E39745","bold":true,"italic":false},{"text":"升档熔铸完成：装备上了一档，品质回到精良","color":"#C9A646","bold":false,"italic":false}]
+function rpg:guide/done/bench

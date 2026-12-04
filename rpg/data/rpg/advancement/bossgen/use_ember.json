@@ -1,0 +1,88 @@
+{
+  "criteria": {
+    "e1": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:1}"
+          }
+        }
+      }
+    },
+    "e2": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:2}"
+          }
+        }
+      }
+    },
+    "e3": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:3}"
+          }
+        }
+      }
+    },
+    "e4": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:4}"
+          }
+        }
+      }
+    },
+    "e5": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:5}"
+          }
+        }
+      }
+    },
+    "e6": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:6}"
+          }
+        }
+      }
+    },
+    "e7": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{rpg_bg_ember:7}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ]
+  ],
+  "rewards": {
+    "function": "rpg:bossgen/lucifer/use_ember"
+  }
+}

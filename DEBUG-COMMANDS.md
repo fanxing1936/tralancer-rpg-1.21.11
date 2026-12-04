@@ -1,6 +1,6 @@
 # TRALANCER RPG 调试指令手册
 
-> 共 133 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
+> 共 145 个公开、可手动执行的调试／管理入口。适配 Minecraft Java 1.21.11。
 
 所有命令默认需要开启作弊或拥有管理员权限。带 `@s` 的入口必须由目标玩家自己执行；命令方块或服务器控制台不会自动获得玩家上下文。
 
@@ -124,6 +124,25 @@
 | `/function rpg:michael_boss/debug/stage2` | 召唤后直接打到一阶段底线，走骨中之骨演出进入二阶段。 | 同一时间只允许一场。 影响：米迦勒；标记：生成战斗。 |
 | `/function rpg:michael_boss/clear` | 清除米迦勒战的全部实体（含守望者、骨柱与注视的眼睛）。 | 战斗卡住或测试收尾时使用。 影响：米迦勒；标记：清理。 |
 | `/function rpg:michael/debug/preview` | 在脚下放一个不动的米迦勒外观（不是战斗）；preview_watchling 放守望者。 | 清掉用 /function rpg:michael/debug/clear。 影响：米迦勒；标记：常规。 |
+
+## BOSS 自然生成与调度
+
+rpg:bossgen 首领调度、异端值、事件 7–8、大教堂与七罪王座测试入口
+
+| 指令 | 用途 | 前置、影响与风险 |
+|---|---|---|
+| `/function rpg:bossgen/admin/status` | 查看首领调度当前活跃数、圣座空缺、大教堂、异端值与七柱结案进度。 | 必须由玩家执行；只读查看。 影响：只读；标记：常规。 |
+| `/function rpg:bossgen/admin/trigger_saul` | 走完整调度流程（平地检查、锁排队、预兆三段）对执行者触发疯人王扫罗。 | 同样提供 trigger_jacques / trigger_pope / trigger_usurper / trigger_michael / trigger_lucifer。 影响：首领调度；标记：生成战斗。 |
+| `/function rpg:bossgen/admin/start_hunt` | 立刻开启世界事件 7「圣卫追猎」（30 秒预兆 + 三名圣卫 + 480 血追猎官）。 | 必须由玩家执行；会先结束正在进行的事件。 影响：世界事件；标记：生成战斗。 |
+| `/function rpg:bossgen/admin/start_fire_trial` | 立刻开启世界事件 8「火刑审判」（雅克带两名圣卫降临）。 | 必须由玩家执行；会先结束正在进行的事件。 影响：世界事件；标记：生成战斗。 |
+| `/function rpg:bossgen/admin/heresy_add5` | 给执行者增加 5 点异端值并同步档位提示。 | 另有 heresy_set20（直接设为通缉）与 heresy_clear（清零）。 影响：个人档案；标记：常规。 |
+| `/function rpg:bossgen/admin/place_cathedral` | 在执行者脚下地表放置圣城大教堂（111×212×162 哥特大教堂，含 32 格深分帧裙边与正门/十字厅/圣座/钟楼标记）。 | 需四周区块均已加载；用于无伯大尼时的测试或重建。 影响：主世界地形；标记：会改地形。 |
+| `/function rpg:bossgen/admin/place_outpost` | 在执行者脚下地表放置独立圣殿前哨要塞（75×76×75，自然山丘衔接 + 32 格深分帧裙边与庭院触发点）。 | 保留原孤堡；需四周区块均已加载。 影响：主世界地形；标记：会改地形。 |
+| `/function rpg:bossgen/admin/place_throne_1` | 在执行者脚下地表放置第 1 柱路西法的罪之王座（另有 place_throne_2～7；含北方 117×149×117 石中剑巨岩与前方 7 柱献祭坪）。 | 需北方 117×117 区块均已加载（视距 ≥ 10）；含 32 格深分帧裙边。 影响：主世界地形；标记：会改地形。 |
+| `/function rpg:bossgen/admin/vacancy_on` | 手动开启为期 7 个游戏日的圣座空缺（另有 vacancy_off 立即结束）。 | 空缺期内进大教堂触发篡夺者。 影响：全存档；标记：常规。 |
+| `/function rpg:bossgen/admin/give_medal` | 发放十字军旧勋章（另有 give_summons / give_case7 / give_ring / give_feather / give_all_embers / give_all_remains）。 | 必须由玩家执行；发放单个召唤道具或整套余烬/遗骸。 影响：自身背包；标记：常规。 |
+| `/function rpg:bossgen/admin/reset_cd` | 重置全部首领生成的全服冷却与执行者个人冷却。 | 方便连续联调测试。 影响：首领调度；标记：常规。 |
+| `/function rpg:bossgen/admin/clear_all` | 取消所有进行中的预兆、清空队列并清扫全部 rpg.bg.fx 视觉实体。 | 测试收尾或卡住时使用。 影响：首领调度；标记：清理。 |
 
 ## 七柱罪仆
 

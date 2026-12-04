@@ -1,3 +1,4 @@
+function rpg:guide/done/boss_human
 scoreboard players add @s rpg_bk_saul 1
 function rpg:force/x/l/drop_saul
 execute if score @s rpg_bk_saul matches 1 run return run function rpg:sephira/boss/first_saul

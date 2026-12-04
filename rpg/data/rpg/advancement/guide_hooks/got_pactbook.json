@@ -1,0 +1,24 @@
+{
+ "criteria": {
+  "pact": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{pact_tag:1b}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "pact"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_pactbook"
+ }
+}

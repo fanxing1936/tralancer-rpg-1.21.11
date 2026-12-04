@@ -21,3 +21,4 @@ effect give @s minecraft:absorption 180 1 true
 title @s times 10 70 20
 title @s title ["",{"text":"圣 痕","italic":false,"color":"gold","bold":true}]
 title @s subtitle ["",{"text":"负与负相乘，污染发生反转","italic":false,"color":"yellow"}]
+execute if entity @s[tag=rpg.gd.was_full] run function rpg:guide/hooks/taint_survived

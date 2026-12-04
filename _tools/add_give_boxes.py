@@ -224,8 +224,20 @@ def main():
     shards = ["[恶魔]罪印碎片 · " + p["who"] for p in ui.PILLARS]
     bps = ["%s图纸 · %s" % (WI.TIER_TAG[w[2]], w[1]) for w in WI.WEAPONS]
     trial = ["[传说]试炼之匙", "[传说]灾厄试炼之匙", "[传说]不死图腾", "[食物]压缩肉干"]
+    bossgen_names = []
+    bg_root = os.path.join(DATA, "rpg", "loot_table", "bossgen")
+    if os.path.isdir(bg_root):
+        for p in sorted(glob.glob(os.path.join(bg_root, "**", "*.json"), recursive=True)):
+            doc = json.load(io.open(p, encoding="utf-8"))
+            for pool in doc.get("pools", []):
+                for ent in pool.get("entries", []):
+                    nm = name_of(ent)
+                    if nm and nm not in bossgen_names:
+                        bossgen_names.append(nm)
     cats = [("lime", "锻造原料", raw, 64), ("green", "遗物", prod, 64), ("gray", "世界材料", world, 64),
             ("red", "罪印碎片", shards, 64), ("brown", "锻造图纸", bps, 1), ("cyan", "试炼物资", trial, 16)]
+    if bossgen_names:
+        cats.append(("magenta", "首领生成", bossgen_names, 16))
     lines = [MARK, ""]
     kinds = boxes = 0
     placed = set()

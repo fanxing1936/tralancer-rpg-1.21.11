@@ -17,3 +17,5 @@ execute if entity @s[tag=rpg.pl.in] if score #rain rpg_pl matches 1.. run loot g
 execute if predicate {condition:"minecraft:random_chance",chance:0.1} run loot give @s loot rpg:potion/any_epic
 function rpg:paths/champ
 execute if score @s rpg_ps_21 matches 3 if predicate {condition:"minecraft:random_chance",chance:0.1} run loot give @s loot rpg:elite/end_champion
+# 首领调度：精英 8% 掉罪仆遗骸（add_bossgen.py）
+execute if predicate {condition:"minecraft:random_chance",chance:0.08} run loot give @s loot rpg:bossgen/remains/any

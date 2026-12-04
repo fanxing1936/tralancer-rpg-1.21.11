@@ -1,0 +1,2 @@
+execute if score #vacant rpg_bg matches 1 unless score #st_usurper rpg_bg matches 1.. unless score #fight rpg_ub matches 1 as @a[distance=..22,scores={rpg_ob=100,rpg_sef=6..},gamemode=!spectator,limit=1,sort=nearest] run return run function rpg:bossgen/usurper/lair_enter
+execute if score #vacant rpg_bg matches 0 unless score #st_pope rpg_bg matches 1.. unless score #stage rpg_pf matches 1.. as @a[distance=..22,scores={rpg_ob=100},tag=rpg.bg.case7,gamemode=!spectator,limit=1,sort=nearest] run function rpg:bossgen/pope/lair_enter

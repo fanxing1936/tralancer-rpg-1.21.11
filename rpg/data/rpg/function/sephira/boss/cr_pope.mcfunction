@@ -1,3 +1,4 @@
+function rpg:guide/done/boss_human
 scoreboard players add @s rpg_bk_pope 1
 function rpg:force/x/l/drop_pope
 execute if score @s rpg_bk_pope matches 1 run return run function rpg:sephira/boss/first_pope

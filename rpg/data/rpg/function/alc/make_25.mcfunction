@@ -13,3 +13,4 @@ execute at @e[type=minecraft:marker,tag=rpg.fg.fire,distance=..8,limit=1,sort=ne
 playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 1 1.2
 scoreboard players add @s rpg_alc_made 1
 tellraw @s ["",{"text":"[制器]","color":"#8FD0C0","bold":true,"italic":false},{"text":"　做成：","color":"gray","bold":false,"italic":false},{"text":"[驱魔]","color":"#FFD85A","bold":true,"italic":false},{"text":"银质圣钉","color":"#FFFFFF","bold":false,"italic":false}]
+function rpg:guide/done/bench

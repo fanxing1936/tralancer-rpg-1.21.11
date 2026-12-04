@@ -1,0 +1,284 @@
+{
+ "criteria": {
+  "bp_azure_seeker": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"azure_seeker\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_boaz": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"boaz\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_chainsaw": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"chainsaw\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_crystal_roar": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"crystal_roar\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_dark_sun": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"dark_sun\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_earth_spine": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"earth_spine\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_flame_pride": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"flame_pride\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_gale_bow": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"gale_bow\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_grave_bane": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"grave_bane\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_harp_crossbow": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"harp_crossbow\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_jachin": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"jachin\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_leviathan_song": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"leviathan_song\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_mischief_bow": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"mischief_bow\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_molten_hammer": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"molten_hammer\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_mountain_roar": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"mountain_roar\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_starry": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"starry\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_truth_blade": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"truth_blade\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_venom_fang": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"venom_fang\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_vine_whip": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"vine_whip\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_wind_bone": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"wind_bone\"}"
+      }
+     }
+    ]
+   }
+  },
+  "bp_wind_echo": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "predicates": {
+       "minecraft:custom_data": "{rpg_bp:\"wind_echo\"}"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "bp_azure_seeker",
+   "bp_boaz",
+   "bp_chainsaw",
+   "bp_crystal_roar",
+   "bp_dark_sun",
+   "bp_earth_spine",
+   "bp_flame_pride",
+   "bp_gale_bow",
+   "bp_grave_bane",
+   "bp_harp_crossbow",
+   "bp_jachin",
+   "bp_leviathan_song",
+   "bp_mischief_bow",
+   "bp_molten_hammer",
+   "bp_mountain_roar",
+   "bp_starry",
+   "bp_truth_blade",
+   "bp_venom_fang",
+   "bp_vine_whip",
+   "bp_wind_bone",
+   "bp_wind_echo"
+  ]
+ ],
+ "rewards": {
+  "function": "rpg:guide/hooks/on_blueprint"
+ }
+}
