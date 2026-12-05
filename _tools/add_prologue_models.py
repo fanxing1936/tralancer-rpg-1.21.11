@@ -44,8 +44,11 @@ LOOKS = {
     "lucifer": dict(label="路西法（序章）", tag="rpg.prlu",
                     clips=HERO_BASE + [("address", 1, False), ("look_up", 1, False), ("seized", 1, False),
                                        ("pierced", 1, False), ("tear", 1, False), ("reach", 1, False),
-                                       ("stomped", 1, False), ("pit_rise", 1, False)],
-                    hold=("look_up", "seized", "reach", "stomped", "pit_rise", "tear")),
+                                       ("stomped", 1, False), ("pit_rise", 1, False),
+                                       # 路西法终战（GPT 2026-12-05 补）：跪下 / 跪着 / 起身、献力、转身
+                                       ("kneel_down", 1, False), ("kneel_idle", 2, True), ("kneel_up", 1, False),
+                                       ("offer_power", 1, False), ("turn_away", 1, False)],
+                    hold=("look_up", "seized", "reach", "stomped", "pit_rise", "tear", "kneel_down", "offer_power")),
     "michael": dict(label="米迦勒（序章）", tag="rpg.prmi",
                     clips=HERO_BASE + [("land", 1, False), ("rise", 1, False), ("hero", 2, False), ("hurt", 1, False),
                                        ("slash1", 1, False), ("slash2", 1, False), ("sweep", 1, False), ("fold", 2, False),
@@ -101,8 +104,19 @@ def lucifer_possessed(rp, dp):
         wj(os.path.join(rp, "assets", "rpg", "models", "prologue_lucifer_possessed", p + ".json"), m)
         wj(os.path.join(rp, "assets", "rpg", "items", "prologue_lucifer_possessed", p + ".json"),
            {"model": {"type": "minecraft:model", "model": "rpg:prologue_lucifer_possessed/%s" % p}})
+    # 路西法终战的两套演员图集（GPT 2026-12-05，lufinal_ref/art）：只剩权的灰白虚影、褪去光芒的凡人
+    for name in ("phantom", "mortal"):
+        Image.open(os.path.join(HERE, "lufinal_ref", "art", "lucifer_%s.png" % name)).save(os.path.join(tex, "atlas_%s.png" % name))
+        atlas_n = "rpg:item/prologue_lucifer/atlas_%s" % name
+        for p in parts:
+            m = json.load(io.open(os.path.join(rp, "assets", "rpg", "models", "prologue_lucifer", p + ".json"), encoding="utf-8"))
+            m["textures"] = {k: atlas_n for k in m.get("textures", {})} or {"0": atlas_n, "particle": atlas_n}
+            wj(os.path.join(rp, "assets", "rpg", "models", "prologue_lucifer_%s" % name, p + ".json"), m)
+            wj(os.path.join(rp, "assets", "rpg", "items", "prologue_lucifer_%s" % name, p + ".json"),
+               {"model": {"type": "minecraft:model", "model": "rpg:prologue_lucifer_%s/%s" % (name, p)}})
     func = os.path.join(dp, "data", "rpg", "function", "prologue_lucifer", "look")
-    for name, folder in (("possessed", "prologue_lucifer_possessed"), ("normal", "prologue_lucifer")):
+    for name, folder in (("possessed", "prologue_lucifer_possessed"), ("normal", "prologue_lucifer"),
+                         ("phantom", "prologue_lucifer_phantom"), ("mortal", "prologue_lucifer_mortal")):
         wf(os.path.join(func, name + ".mcfunction"), ["# 路西法：%s（as 载体）。由 add_prologue_models.py 生成。"
                                                        % ("被敌基督占据" if name == "possessed" else "常态")] +
            ['execute on passengers if entity @s[tag=rpg.prlu.p.%s] run data modify entity @s '

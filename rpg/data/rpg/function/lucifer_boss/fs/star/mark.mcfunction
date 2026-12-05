@@ -1,4 +1,3 @@
-# 落点（at 玩家脚下）：淡绿的预警圈，半径 3 格
 summon minecraft:marker ~ ~ ~ {Tags:["rpg.lu2f.fx","rpg.lu2f.pnew","rpg.lub.star"]}
 scoreboard players set @e[tag=rpg.lu2f.pnew] rpg_l2_k 11
 scoreboard players set @e[tag=rpg.lu2f.pnew] rpg_l2_t 32

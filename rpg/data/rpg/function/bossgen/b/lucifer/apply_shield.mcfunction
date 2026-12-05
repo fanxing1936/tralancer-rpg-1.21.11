@@ -1,7 +1,2 @@
-execute unless score #nat_lucifer rpg_bg matches 1 run return 0
-scoreboard players set #pc rpg_bg 0
-execute as @a[distance=..40,gamemode=!spectator,gamemode=!creative] run scoreboard players add #pc rpg_bg 1
-execute if score #pc rpg_bg matches ..1 run return run function rpg:bossgen/b/lucifer/shield_0
-execute if score #pc rpg_bg matches 2 run return run function rpg:bossgen/b/lucifer/shield_2
-execute if score #pc rpg_bg matches 3 run return run function rpg:bossgen/b/lucifer/shield_3
-function rpg:bossgen/b/lucifer/shield_4
+# 路西法终战四阶段采用多人减伤（-10% ~ -40%），不再叠吸收护盾。
+return 0

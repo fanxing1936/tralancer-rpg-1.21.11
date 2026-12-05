@@ -7,3 +7,6 @@ execute if score @s rpg_lu_anim matches 5 run return run function rpg:lucifer_lo
 execute if score @s rpg_lu_anim matches 6 run return run function rpg:lucifer_lord/anim/stun/tick
 execute if score @s rpg_lu_anim matches 7 run return run function rpg:lucifer_lord/anim/rise/tick
 execute if score @s rpg_lu_anim matches 8 run return run function rpg:lucifer_lord/anim/slash/tick
+execute if score @s rpg_lu_anim matches 9 run return run function rpg:lucifer_lord/anim/descend/tick
+execute if score @s rpg_lu_anim matches 10 run return run function rpg:lucifer_lord/anim/spear_plant/tick
+execute if score @s rpg_lu_anim matches 11 run return run function rpg:lucifer_lord/anim/look_up/tick

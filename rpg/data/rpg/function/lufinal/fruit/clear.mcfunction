@@ -1,0 +1,8 @@
+kill @e[tag=rpg.luf.fruit]
+kill @e[tag=rpg.luf.gapple]
+kill @e[tag=rpg.luf.frh2]
+kill @e[tag=rpg.luf.frh3]
+kill @e[tag=rpg.luf.frh4]
+kill @e[tag=rpg.luf.frh5]
+kill @e[tag=rpg.luf.frh6]
+kill @e[tag=rpg.luf.frh7]

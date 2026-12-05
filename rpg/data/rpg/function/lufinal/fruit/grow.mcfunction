@@ -1,0 +1,21 @@
+scoreboard players set #on rpg_luf_life 1
+# 二阶段：树冠结出 6 颗青涩的罪果（嫉妒…贪婪各一）+ 正中一枚金苹果（伏笔，打不掉）
+function rpg:lufinal/fruit/clear
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~1.6 ~9 ~2.77 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr2"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr2] rpg_luf_lord 2
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~3.2 ~9.8 ~0 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr3"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr3] rpg_luf_lord 3
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~1.6 ~9 ~-2.77 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr4"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr4] rpg_luf_lord 4
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~-1.6 ~9.8 ~-2.77 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr5"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr5] rpg_luf_lord 5
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~-3.2 ~9 ~-0 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr6"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr6] rpg_luf_lord 6
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~-1.6 ~9.8 ~2.77 {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.fruit","rpg.luf.fr7"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[2.75f,2.75f,2.75f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fr7] rpg_luf_lord 7
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run summon minecraft:text_display ~ ~10.6 ~ {Tags:["rpg.luf.fx","rpg.luf.fxnew","rpg.luf.gapple"],text:{text:"",font:"rpg:lufinal_fx",color:"#FFFFFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:4f,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[3.25f,3.25f,3.25f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[tag=rpg.luf.fxnew] rpg_luf_life 100000000
+scoreboard players set @e[tag=rpg.luf.fxnew] rpg_luf_kd 0
+tag @e[tag=rpg.luf.fxnew] remove rpg.luf.fxnew
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run particle minecraft:dust{color:[0.37,0.84,0.55],scale:1.4} ~ ~9 ~ 3 1 3 0 30 force @a[distance=..96]
+execute at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run playsound minecraft:block.azalea.place hostile @a[distance=..160,gamemode=!spectator] ~ ~9 ~ 1.5 0.7

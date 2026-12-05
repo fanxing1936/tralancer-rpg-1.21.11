@@ -37,7 +37,7 @@ CLIP = "rpg:lucifer_p2/play/jungleabomination_"
 # ---------------------------------------------------------------------------
 FINAL_TAG = "rpg.lub"     # 最终 Boss 路西法的载体标签（docs/LUCIFER-BOSS-DESIGN.md）；领主没有它，不会变身
 P2_AT = 580             # 生命值降到这里以下变成树（总量 700）
-P3_AT = 420             # 预留：三阶段古龙（tag rpg.lu.phase3），目前不触发
+P3_AT = 1               # 三阶段「撒旦（侵染之心）」（tag rpg.lu.phase3），由 add_lucifer_boss.py 接管
 SCALE = 2.5             # 二阶段体型；载体座位实测随之从 2.0 升到 5.0
 SLOW = -0.4             # 二阶段移速倍率修正
 GAP = 30                # 每招结束后到下一招的最短间隔（刻）
@@ -276,6 +276,8 @@ def build_core():
     # 状态：2 自由、3 出招、4 破绽、5 捆绑。变身期间挂 rpg.lu2f.morph。
     w("tick", [
         "# 路西法每刻（as 领主 at 领主，由 taint/advent_tick 在 inquest/boss_tick 之后调用）。",
+        "execute if entity @s[tag=rpg.lu.phase3] run return 0",
+        "execute if entity @s[tag=rpg.lu.phase4] run return 0",
         "scoreboard players add @s rpg_l2_st 0",
         "execute if entity @s[tag=!rpg.lu.phase2,tag=!rpg.lu2f.morph] run function %s/morph/check" % F,
         "execute if entity @s[tag=rpg.lu2f.morph] run return run function %s/morph/tick" % F,
@@ -420,6 +422,7 @@ def build_core():
         "function %s/free" % F,
         "scoreboard players set @s rpg_l2_mc 30",
         "scoreboard players set @s rpg_dm_cd %d" % GAP,
+        "execute if entity @s[tag=%s] run function rpg:lucifer_boss/p2/fruit/init" % FINAL_TAG,
     ])
 
 
@@ -663,11 +666,15 @@ def build_tempt():
         "particle %s ~ ~0.3 ~ 3 0.2 3 0.1 50" % ROOT,
     ])
     w("tempt/one", [
+        "# 最终 Boss 严守罪仆总上限 4",
+        "execute if entity @e[tag=%s,limit=1] store result score #lub_u rpg_l2_v if entity @e[tag=rpg.lub.unit]" % FINAL_TAG,
+        "execute if entity @e[tag=%s,limit=1] if score #lub_u rpg_l2_v matches 4.. run return 0" % FINAL_TAG,
         "execute store result score #s rpg_l2_v run random value 1..5",
     ] + ["execute if score #s rpg_l2_v matches %d run function rpg:minion/summon/lucifer/%s" % (i, s)
          for i, s in enumerate(SPIRITS, 1)] + [
         "tag @e[tag=rpg.demon.minion,tag=!rpg.lu2f.minion,distance=..2,limit=1,sort=nearest] add rpg.lu2f.new_minion",
         "scoreboard players operation @e[tag=rpg.lu2f.new_minion] rpg_l2_id = #id rpg_l2_id",
+        "execute if entity @e[tag=%s,limit=1] run tag @e[tag=rpg.lu2f.new_minion] add rpg.lub.unit" % FINAL_TAG,
         "tag @e[tag=rpg.lu2f.new_minion] add rpg.lu2f.minion",
         "tag @e[tag=rpg.lu2f.new_minion] remove rpg.lu2f.new_minion",
         "particle %s ~ ~0.4 ~ 0.6 0.3 0.6 0.1 30" % ROOT,
@@ -801,9 +808,11 @@ def build_ult():
     ] + [at(30 + t, "function %s/ult/ring%d" % (F, i)) for i, (t, _, _) in enumerate(ULT_RINGS, 1)] + [
         at(68, "function %svineattackidle" % CLIP),
         at(80, "function %svineattacksucessful" % CLIP),
+        at(80, "execute if entity @s[tag=%s] run function rpg:lucifer_boss/p2/ult_done" % FINAL_TAG),
         at(117, "function %s/free" % F),
     ])
     w("ult/resolve", dart_summons(16, 11.25) + own_new(DART_LIFE) + [
+        "execute if entity @s[tag=%s] run function rpg:lucifer_boss/p2/fruit/drop_all_half" % FINAL_TAG,
         "function %svineattack" % CLIP,
         "playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..40] ~ ~ ~ 0.9 0.6",
         "particle %s ~ ~1 ~ 5 1 5 0.04 120" % ui.pillar_transition(1, 2.8),
@@ -1110,7 +1119,10 @@ def build_p1_skills():
         "data modify storage rpg:demon uuid set from entity @s UUID",
         "function rpg:taint/ult1_fangs with storage rpg:demon",
         "tag @s add rpg.dm.cast",
+        "execute if entity @s[tag=%s,tag=rpg.lub.m1_shield] run scoreboard players set #borrow_pct rpg_lub 50" % FINAL_TAG,
         "execute as @a[distance=..10,%s] run function rpg:taint/ult1_hit" % SURV,
+        "execute if entity @s[tag=%s,tag=rpg.lub.m1_shield] run scoreboard players set #borrow_pct rpg_lub 0" % FINAL_TAG,
+        "tag @s remove rpg.lub.m1_shield",
         "tag @s remove rpg.dm.cast",
         "particle %s ~ ~1 ~ 5 1 5 0.04 72" % ui.pillar_transition(1, 3),
         "particle end_rod ~ ~2 ~ 2.5 1.5 2.5 0.05 60",

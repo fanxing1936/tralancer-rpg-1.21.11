@@ -1,0 +1,15 @@
+execute if score @s rpg_lub_t matches 24 run function rpg:lucifer_boss/p4/sins_one/warn_2
+execute if score @s rpg_lub_t matches 40 run function rpg:lucifer_boss/p4/sins_one/fire_2
+execute if score @s rpg_lub_t matches 64 run function rpg:lucifer_boss/p4/sins_one/warn_3
+execute if score @s rpg_lub_t matches 80 run function rpg:lucifer_boss/p4/sins_one/fire_3
+execute if score @s rpg_lub_t matches 104 run function rpg:lucifer_boss/p4/sins_one/warn_4
+execute if score @s rpg_lub_t matches 120 run function rpg:lucifer_boss/p4/sins_one/fire_4
+execute if score @s rpg_lub_t matches 144 run function rpg:lucifer_boss/p4/sins_one/warn_5
+execute if score @s rpg_lub_t matches 160 run function rpg:lucifer_boss/p4/sins_one/fire_5
+execute if score @s rpg_lub_t matches 184 run function rpg:lucifer_boss/p4/sins_one/warn_6
+execute if score @s rpg_lub_t matches 200 run function rpg:lucifer_boss/p4/sins_one/fire_6
+execute if score @s rpg_lub_t matches 224 run function rpg:lucifer_boss/p4/sins_one/warn_7
+execute if score @s rpg_lub_t matches 240 run function rpg:lucifer_boss/p4/sins_one/fire_7
+execute if score @s rpg_lub_t matches 264 run function rpg:lucifer_boss/p4/sins_one/warn_1
+execute if score @s rpg_lub_t matches 280 run function rpg:lucifer_boss/p4/sins_one/fire_1
+execute if score @s rpg_lub_t matches 320.. run function rpg:lucifer_boss/p4/free

@@ -149,6 +149,13 @@ def q(p, sd=0.28):
 VOLCANOES = [(3.0, 1.9, 0.42), (-2.6, 3.6, 0.45), (-4.1, 2.0, 0.36)]   # 中心 x, z, 半径 —— 东南大岛北部、西南大陆两座
 VOLC_PEAK, VOLC_FLOOR = 250.0, 160.0                                  # 火山口沿与火山口底（相对海平面，格）
 WAR = (2.7, 3.55, 0.8)                                               # 战争前线：东南大岛南部
+# 无底坑（路西法终战战场，2026-12-05 策划书「战场 · 无底坑群系」）：紧贴东南大岛北部那座火山锥的西麓，
+# 设定是火山口塌陷后露出的无底坑（待定问题 15 的默认）。坑和火山锥都不看陆地噪声，所以换种子也一定落在陆地上。单位千格。
+ABYSS = (2.44, 1.71)
+AB_FLOOR, AB_RIM, AB_BIO = 0.060, 0.112, 0.220                       # 坑底平地半径、坑沿半径（坑壁到这里为止）、群系半径
+AB_FLOOR_H, AB_RIM_H = -103, 7                                        # 相对海平面：坑底 y = 63 - 103 = -40，坑沿 y 约 70
+AB_RAMP = (-0.819, -0.574)                                            # 坡道朝向（指向出生点）：从坑外切进坑壁，直通坑底
+AB_FLOOR_Y = SEA + AB_FLOOR_H                                         # 坑底地面这一层（站在 AB_FLOOR_Y 上）
 T_EDGES = (-0.5, -0.2, 0.2)                                         # 寒 | 凉 | 温 | 热
 H_EDGES = (-0.12, 0.12)                                               # 干 | 中 | 湿
 W_EDGE = 0.05                                                         # 怪异度：变体
@@ -311,6 +318,31 @@ def terrain(g):
     crat = add(un("square", g.noise(n_cr1, 1.16)), un("square", g.noise(n_cr2, 1.16)))
     S_war = add(mul(0.25, h0), lin(crat, [(0.0, -7.0), (0.006, -6.0), (0.014, 0.6), (0.02, 0.0)]))
 
+    # ---- 无底坑：坑底平地 + 只外倾的坑壁 + 一道切进坑壁的坡道；坑外一圈是战争前线式的焦土。
+    #      高度是纯二维的（坑附近不加三维噪声），所以坑壁任何一处都不会悬到坑底上方
+    au, av = add(x, -ABYSS[0]), add(z, -ABYSS[1])
+    ab_d2 = g.df("abyss_d2", fc(add(un("square", au), un("square", av))))
+    r_ = lambda r: r * r
+    # 坑壁半径扰动约 ±4 格（坑底那一圈不扰动：坑底永远是正圆）
+    ab_w = add(ab_d2, mul(0.0012, wob, lin(ab_d2, [(r_(AB_FLOOR + 0.006), 0.0), (r_(0.078), 1.0), (r_(0.13), 1.0), (r_(0.15), 0.0)])))
+    # 坑壁从 64 格起：密度按 4 格一格插值，坑壁起点会往里渗 3～4 格，留出余量坑底 60 格内才一格不起伏（2026-12-05 实测）
+    wall = clamp(lin(ab_w, [(r_(r), h) for r, h in ((0.0, -103), (AB_FLOOR + 0.002, -103), (AB_FLOOR + 0.004, -103), (0.067, -100), (0.070, -95), (0.074, -85),
+                                                    (0.078, -73), (0.083, -59), (0.088, -45), (0.093, -32), (0.098, -19), (0.103, -7), (0.107, 1), (0.110, 5), (AB_RIM, 6), (0.116, 7))]),
+                 float(AB_FLOOR_H), float(AB_RIM_H))
+    # 坡道：朝出生点方向的一条楔形豁口，从坑外 170 格处的地面一路以约 45° 切到坑底边缘（只往下切，取较低者）
+    ra = add(mul(AB_RAMP[0], au), mul(AB_RAMP[1], av))                     # 沿坡道方向
+    rb = un("abs", add(mul(-AB_RAMP[1], au), mul(AB_RAMP[0], av)))          # 离坡道中线
+    ramp_h = clamp(lin(ab_d2, [(r_(r), h) for r, h in ((AB_FLOOR + 0.004, -103), (0.084, -83), (0.104, -63), (0.124, -43), (0.144, -23), (0.164, -3), (0.174, 7))]),
+                   float(AB_FLOOR_H), float(AB_RIM_H))
+    out_w = clamp(mul(1000.0, add(rb, mul(-0.08, ra), -0.003)), 0.0, 1.0)  # 楔形外 = 1（宽度从坑底边约 16 格到坑外约 33 格）
+    # 坑外：焊平的焦土 + 弹坑（坑沿 20 格内不放弹坑，坑沿保持一条清楚的边）
+    outer = add(float(AB_RIM_H), mul(lin(ab_d2, [(r_(0.125), 0.0), (r_(0.145), 1.0)]), add(mul(0.25, h0), lin(crat, [(0.0, -7.0), (0.006, -6.0), (0.014, 0.6), (0.02, 0.0)]))))
+    cut = add(ramp_h, mul(400.0, out_w))
+    H_ab = add(mul(lin(ab_d2, [(r_(0.114), 1.0), (r_(0.118), 0.0)]), mn(wall, cut)), mul(lin(ab_d2, [(r_(0.114), 0.0), (r_(0.118), 1.0)]), mn(outer, cut)))
+    ab_dw = g.df("abyss_dw", fc(add(ab_d2, mul(0.004, wob))))             # 群系外沿扰动约 ±6 格
+    # 1 = 完全按坑的高度；0 = 原来的地形。190 格内必须整片高于海平面（见下面含水层的说明），往外 70 格慢慢接回原地形
+    ab_mix = lin(ab_dw, [(r_(0.196), 1.0), (r_(0.26), 0.0)])
+
     # ---- 海岸断崖（只在海岸带：land 0.08..0.6）
     n_cl = N("cliff", -10, [1.0, 0.5])
     cl_n = g.df("cliff_n", fc(lin(g.noise(n_cl, 1.46), [(q(55), 0.0), (q(70), 1.0)])))
@@ -327,7 +359,9 @@ def terrain(g):
     v = lin(rv, [(0.012, 0.0), (0.022, 0.12), (0.036, 0.6), (0.06, 1.0)])
     v = add(1.0, mul(add(1.0, mul(-1.0, v)), lin(land, [(-0.05, 0.0), (0.06, 1.0)]), -1.0))
     bed = -6.0
-    height = g.df("height", fc(clamp(add(bed, mul(add(h_land, -bed), v), cones), -60.0, 900.0)))
+    height_n = clamp(add(bed, mul(add(h_land, -bed), v), cones), -60.0, 900.0)
+    # 无底坑盖过一切（河、海、火山光环）：群系外沿 27 格内渐变回原来的地形
+    height = g.df("height", fc(add(mul(add(1.0, mul(-1.0, ab_mix)), height_n), mul(ab_mix, H_ab))))
     dist = add(float(SEA), height, mul(-1.0, "minecraft:y"))
     # 3D：冰尖（巨大冰原）、石柱（石林）、高山挑檐
     n_icol, n_ireg, n_scol, n_sreg, n_rough = N("ice_col", -5, [1.0, 0.5]), N("ice_reg", -8, [1.0, 0.5]), N("stone_col", -4, [1.0, 0.5]), N("stone_reg", -8, [1.0, 0.5]), N("rough", -5, [1.0, 0.6, 0.36])
@@ -338,15 +372,26 @@ def terrain(g):
     spires = sel(ice_m, mul(6.5, ice_m, ycol([(60, 1.0), (150, 1.0), (230, 0.0)])))
     pillars = sel(st_m, mul(2.8, st_m, ycol([(58, 1.0), (100, 1.0), (128, 0.0)])))
     rough = sel(alp, mul(0.9, alp, g.noise(n_rough, 1.07, 1.7)))
-    sloped = g.df("sloped", add(mul(4.0, un("quarter_negative", mul(0.04, dist))), mul(0.25, "minecraft:overworld/base_3d_noise"), spires, pillars, rough))
+    sloped_n = add(mul(4.0, un("quarter_negative", mul(0.04, dist))), mul(0.25, "minecraft:overworld/base_3d_noise"), spires, pillars, rough)
+    # 无底坑 185 格内：纯二维高度，不加三维噪声和石柱冰尖（坑底一格不起伏、坑壁不悬挑）
+    ab_in = lambda r, a, b: {"type": "minecraft:range_choice", "input": ab_d2, "min_inclusive": 0.0, "max_exclusive": r * r, "when_in_range": a, "when_out_of_range": b}
+    sloped = g.df("sloped", ab_in(0.185, mul(4.0, un("quarter_negative", mul(0.04, dist))), sloped_n))
     river_ix = g.df("river_ix", fc(lin(rv, [(0.012, 1.0), (0.02, 0.4), (0.03, -1.0)])))
     # ---- 特殊分区编码（群系参数 depth）：海岸断崖 0.15，高山 0.3，焦木林 0.5，火山 0.7，战争前线 0.9
     step = lambda v_, a_: spline(v_, [(a_ - 0.03, 0.0), (a_ + 0.03, 1.0)])
     cliff_code = mul(0.15, step(mul(cl_n, lin(land, [(0.05, 1.0), (0.45, 1.0), (0.6, 0.0)])), 0.5))
     volc_code = lin(vf, [(0.4, 0.0), (0.6, 0.5), (1.4, 0.5), (1.9, 0.7)])
     war_code = lin(wf, [(0.4, 0.0), (0.6, 0.5), (1.4, 0.5), (1.6, 0.9)])
-    code = g.df("special", fc(mx(mx(cliff_code, mul(step(alp, 0.45), add(0.3, alp_tier))), mx(volc_code, war_code))))
-    return dict(sloped=sloped, land=land, temp=temp_b, hum=hum_b, weird=weird, river=river_ix, special=code)
+    # 无底坑：坑壁以内 1.4（abyss_pit，不放任何地物），坑外一圈 1.2（abyss）；边界都是一步到位，不留过渡带
+    ab_code = mul(lin(ab_dw, [(r_(AB_BIO - 0.002), 1.0), (r_(AB_BIO), 0.0)]), lin(ab_d2, [(r_(AB_RIM - 0.001), 1.4), (r_(AB_RIM + 0.001), 1.2)]))
+    code = g.df("special", fc(mx(mx(mx(cliff_code, mul(step(alp, 0.45), add(0.3, alp_tier))), mx(volc_code, war_code)), ab_code)))
+    # 坑底低于海平面：开含水层，坑里（含坡道）的「水位」设为没有；别处与之前一样按海平面灌水。
+    # 初始地表高度只在坑附近抬到 83（含水层判断「是否在地表以上很远」用它），别处仍是 MIN_Y（含水层直接跳过）
+    # 注意（2026-12-05 实测）：含水层对一格空气要看周围 3 个区块内的初始地表高度，只要有一处是 MIN_Y 就判成「没有水」。
+    # 所以抬高的范围（190 格）里除了坑和坡道必须全是实心地面，海水不能伸进来，否则那里会出现低于海平面的干坑
+    prelim = ab_in(0.190, float(SEA + 20), float(MIN_Y))
+    flood = ab_in(0.178, -1.0, 1.0)
+    return dict(sloped=sloped, land=land, temp=temp_b, hum=hum_b, weird=weird, river=river_ix, special=code, prelim=prelim, flood=flood)
 
 
 def noise_settings(g, T):
@@ -358,10 +403,12 @@ def noise_settings(g, T):
     fd = un("interpolated", mul(fd, {"type": "minecraft:y_clamped_gradient", "from_y": top - 16, "to_y": top, "from_value": 1.0, "to_value": 0.0}))
     r["final_density"] = fd
     ns["noise"]["height"] = HEIGHT
-    r["preliminary_surface_level"] = float(MIN_Y)      # 含水层已关、没有洞穴：地表规则整列可用，省掉一整棵高度树
-    for k in ("barrier", "fluid_level_floodedness", "fluid_level_spread", "lava", "vein_toggle", "vein_ridged", "vein_gap"):
+    # 没有洞穴：初始地表高度平时是常数 MIN_Y（省掉一整棵高度树）；只在无底坑附近抬高，配合含水层让坑里不灌水
+    r["preliminary_surface_level"] = T["prelim"]
+    for k in ("barrier", "fluid_level_spread", "lava", "vein_toggle", "vein_ridged", "vein_gap"):
         r[k] = 0.0
-    ns["aquifers_enabled"] = False
+    r["fluid_level_floodedness"] = T["flood"]
+    ns["aquifers_enabled"] = True
     ns["ore_veins_enabled"] = False
     r["continents"] = T["land"]
     r["temperature"] = T["temp"]
@@ -384,7 +431,9 @@ GRID = {("cold", "dry", "plain"): "snowfield", ("cold", "dry", "odd"): "glacier_
         ("cool", "dry", None): "warped_plateau", ("cool", "mid", "field"): "wildfield", ("cool", "mid", "maple"): "maple_forest", ("cool", "wet", None): "lavender_forest",
         ("mild", "dry", None): "plains", ("mild", "mid", None): "forest", ("mild", "wet", None): "golden_forest",
         ("hot", "dry", "plain"): "desert", ("hot", "dry", "odd"): "eroded_desert", ("hot", "mid", None): "mesa_valley", ("hot", "wet", None): "stone_forest"}
-SPECIAL = {"sea_cliffs": 0.15, "alpine": 0.3, "alpine_slope": 0.34, "alpine_rock": 0.38, "alpine_cliff": 0.42, "ashwood": 0.5, "volcano": 0.7, "war_front": 0.9}
+SPECIAL = {"sea_cliffs": 0.15, "alpine": 0.3, "alpine_slope": 0.34, "alpine_rock": 0.38, "alpine_cliff": 0.42, "ashwood": 0.5, "volcano": 0.7, "war_front": 0.9,
+           "abyss": 1.2, "abyss_pit": 1.4}
+ANYLAND = ("volcano", "war_front", "abyss", "abyss_pit")      # 这些特殊区不看大陆度（可以伸进海里）
 
 
 def biome_source():
@@ -395,7 +444,7 @@ def biome_source():
     for (tb, hb, wb), b in GRID.items():
         e(b, T_BANDS[tb], H_BANDS[hb], (0.08, 1.0), (-1.0, 0.5), W_BANDS[wb] if wb else (-1.0, 1.0))
     for b, d in SPECIAL.items():      # 火山、战争前线可以伸进海里；特殊区盖过河
-        e(b, (-1.0, 1.0), (-1.0, 1.0), (-1.0, 1.0) if b in ("volcano", "war_front") else (0.08, 1.0), (-1.0, 1.0), d=d)
+        e(b, (-1.0, 1.0), (-1.0, 1.0), (-1.0, 1.0) if b in ANYLAND else (0.08, 1.0), (-1.0, 1.0), d=d)
     for tb in T_BANDS:
         cold = tb == "cold"
         e("frozen_river" if cold else "river", T_BANDS[tb], (-1.0, 1.0), (0.03, 1.0), (0.5, 1.0), d=[0.0, 0.1])
@@ -429,6 +478,9 @@ BIOMES = {
     "volcano": ("badlands", "#6b5a45", "#5a4a38", "#5a4a38", "#a08070", "#8a6658", ("minecraft:ash", 0.02)),
     "ashwood": ("savanna", "#7a7050", "#6a6040", "#6a5a40", "#a8a090", "#9a9080", ("minecraft:ash", 0.008)),
     "war_front": ("plains", "#8a7a52", "#7a6a48", "#7a6448", "#c85024", "#d87034", ("minecraft:white_ash", 0.02)),
+    # 无底坑：和战争前线同一风格（用户 2026-12-05），灰烬更稀（远处的特效要看得清）。abyss_pit = 坑壁以内（坑底 + 坑壁），不放任何地物
+    "abyss": ("plains", "#8a7a52", "#7a6a48", "#7a6448", "#c85024", "#d87034", ("minecraft:white_ash", 0.006)),
+    "abyss_pit": ("plains", "#8a7a52", "#7a6a48", "#7a6448", "#c85024", "#d87034", ("minecraft:white_ash", 0.006)),
     "sea_cliffs": ("stony_shore", None, None, None, None, None, None),
     "river": ("river",) + (None,) * 6, "frozen_river": ("frozen_river",) + (None,) * 6, "beach": ("beach",) + (None,) * 6,
     "snowy_beach": ("snowy_beach",) + (None,) * 6, "ocean": ("ocean",) + (None,) * 6, "deep_ocean": ("deep_ocean",) + (None,) * 6,
@@ -436,7 +488,7 @@ BIOMES = {
 }
 # 水色、水下雾色（只给要改的群系；其余照底子原版群系）
 WATER = {"maple_forest": ("#4a7486", "#2f4c58")}
-TEMPS = {"maple_forest": 0.6, "alpine": 0.4, "alpine_slope": 0.4, "alpine_rock": 0.4, "alpine_cliff": 0.4, "stone_forest": 0.95, "war_front": 0.9, "volcano": 2.0, "ashwood": 1.2, "glacier_spires": 0.0, "warped_plateau": 0.3, "geyser_taiga": 0.1}
+TEMPS = {"abyss": 0.9, "abyss_pit": 0.9, "maple_forest": 0.6, "alpine": 0.4, "alpine_slope": 0.4, "alpine_rock": 0.4, "alpine_cliff": 0.4, "stone_forest": 0.95, "war_front": 0.9, "volcano": 2.0, "ashwood": 1.2, "glacier_spires": 0.0, "warped_plateau": 0.3, "geyser_taiga": 0.1}
 # 植被（各群系；顺序按 VEG_ORDER 统一，避免地物顺序循环）
 VEG = {
     "plains": ["patch_tall_grass_2", "patch_bush", "flower_plains", "patch_grass_plain", "patch_pumpkin", "patch_sugar_cane", "patch_firefly_bush_near_water"],
@@ -459,6 +511,8 @@ VEG = {
     "volcano": [],          # 岩浆湖放在 feats[1]（湖泊阶段）
     "ashwood": ["rpg:ow/ash_trunk", "patch_dead_bush_2", "patch_grass_badlands"],
     "war_front": ["rpg:ow/war_stump", "rpg:ow/war_web", "rpg:ow/war_skull", "patch_dead_bush_2", "patch_grass_badlands"],
+    "abyss": ["rpg:ow/war_stump", "rpg:ow/war_web", "rpg:ow/war_skull", "patch_dead_bush_2", "patch_grass_badlands"],
+    "abyss_pit": [],        # 坑底以上不留任何方块（策划书）
     "sea_cliffs": ["patch_grass_plain"],
     "river": ["patch_sugar_cane", "seagrass_river"], "frozen_river": [], "beach": [], "snowy_beach": [],
     "ocean": ["seagrass_normal", "kelp_cold"], "deep_ocean": ["seagrass_deep", "kelp_cold"], "frozen_ocean": [],
@@ -508,6 +562,15 @@ def biomes(g):
                                         {"type": "minecraft:creeper", "weight": 60, "minCount": 1, "maxCount": 2}, {"type": "minecraft:spider", "weight": 60, "minCount": 1, "maxCount": 2}]
         if name == "stone_forest":
             o["spawners"] = _vanilla("worldgen/biome/plains.json")["spawners"]
+        if name in ("abyss", "abyss_pit"):
+            o["has_precipitation"] = False          # 不下雨不下雪：雨雪会挡特效
+            o["spawners"] = {k: [] for k in o["spawners"]}
+            o["spawn_costs"] = {}
+            if name == "abyss":                     # 坑外照战争前线刷怪；坑里不自然刷怪（终战战场）
+                o["spawners"]["monster"] = [
+                    {"type": "minecraft:zombie", "weight": 100, "minCount": 2, "maxCount": 4}, {"type": "minecraft:skeleton", "weight": 100, "minCount": 1, "maxCount": 3},
+                    {"type": "minecraft:husk", "weight": 40, "minCount": 1, "maxCount": 3}, {"type": "minecraft:creeper", "weight": 60, "minCount": 1, "maxCount": 2},
+                    {"type": "minecraft:spider", "weight": 60, "minCount": 1, "maxCount": 2}]
         if name == "volcano":
             o["spawners"]["creature"] = []
             o["spawners"]["monster"] = o["spawners"].get("monster", []) + [{"type": "minecraft:magma_cube", "weight": 60, "minCount": 1, "maxCount": 3}]
@@ -711,8 +774,30 @@ def surface(vanilla_rule):
         cond(bio("eroded_desert", "desert"), cond(yab(SEA - 2), sandstone)),
         cond(bio("alpine_cliff"), calcite), cond(bio("alpine_rock"), seq(cond(nt(A, 0.0, 9.0), cobble), stone)), cond(bio("alpine_slope"), b("cyan_terracotta")),
         cond(bio("stone_forest", "alpine", "sea_cliffs"), cond(yab(SEA - 8), seq(cond(nt(A, 0.3, 9.0), andesite), cond(nt(Bn, 0.45, 9.0), diorite), stone)))))
+    # 无底坑：坑壁露出深色岩层（按高度分层，每层 5～7 格），坑底只铺焦土；坑外一圈照战争前线。
+    # 放在「初始地表高度以上」那层判断之外：坑附近的初始地表高度被抬到了 83（见 terrain 的 prelim）
+    layers = [("deepslate", 5), ("tuff", 6), ("cobbled_deepslate", 5), ("blackstone", 7), ("deepslate", 6), ("basalt", 5), ("tuff", 6),
+              ("smooth_basalt", 5), ("deepslate", 7), ("blackstone", 5), ("tuff", 6), ("cobbled_deepslate", 6), ("deepslate", 5), ("basalt", 6),
+              ("tuff", 5), ("blackstone", 6), ("deepslate", 7), ("smooth_basalt", 5), ("tuff", 6), ("deepslate", 8)]
+    lb = lambda n: b(n, axis="y") if n in ("deepslate", "basalt") else b(n)
+    strata, y_ = [], SEA + 12
+    for n_, h_ in layers:
+        strata.append(cond(yab(y_), seq(cond(nt(C, 0.5, 9.0), b("cobbled_deepslate")), lb(n_))))
+        y_ -= h_
+    strata = seq(*(strata + [lb("deepslate")]))
+    ab_floor = seq(cond(nt(A, 0.38, 9.0), gravel), cond(nt(Bn, 0.45, 9.0), b("soul_soil")), muddy)
+    ab_rule = cond(bio("abyss", "abyss_pit"), seq(
+        cond(bio("abyss_pit"), seq(
+            cond(depth(False), cond(no(steep), cond(no(yab(AB_FLOOR_Y + 3)), ab_floor))),                       # 坑底
+            cond(depth(False), cond(no(steep), seq(cond(nt(A, 0.1, 9.0), tuff), gravel))),                      # 坡道与坑壁上的缓台
+            cond(depth(True), cond(no(yab(AB_FLOOR_Y + 3)), seq(cond(nt(Bn, 0.2, 9.0), b("soul_soil")), coarse))),
+            strata)),
+        cond(steep, strata),
+        cond(depth(False), seq(cond(no(yab(SEA + 1)), seq(cond(nt(A, 0.1, 9.0), tuff), gravel)), ab_floor)),   # 坡道在坑外那一段（海平面以下）只铺碎石
+        cond(depth(True), dirt),
+        strata))
     bedrock, deepslate = vanilla_rule["sequence"][0], vanilla_rule["sequence"][2]
-    return seq(bedrock, cond({"type": "minecraft:above_preliminary_surface"}, seq(cond(depth(False), top), cond(depth(True), under),
+    return seq(bedrock, ab_rule, cond({"type": "minecraft:above_preliminary_surface"}, seq(cond(depth(False), top), cond(depth(True), under),
                                                                                   cond(bio("desert", "beach", "snowy_beach", "eroded_desert"), cond(depth(True, 6), sandstone)))),
                body, deepslate)
 

@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "0": "rpg:item/eschaton/atlas",
+    "particle": "rpg:item/eschaton/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        8.0,
+        6.7488,
+        7.2881
+      ],
+      "to": [
+        8.0,
+        9.2512,
+        8.7119
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2.7266,
+            1.6172,
+            2.8203,
+            1.7813
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            2.8203,
+            1.6172,
+            2.7266,
+            1.7813
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

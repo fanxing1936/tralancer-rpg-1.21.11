@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "0": "rpg:item/leaper/atlas",
+    "particle": "rpg:item/leaper/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        8.0,
+        7.8288,
+        7.8288
+      ],
+      "to": [
+        8.0,
+        8.1712,
+        8.1712
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12.125,
+            4.0,
+            11.7812,
+            4.3438
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            12.125,
+            4.3438,
+            11.7812,
+            4.0
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

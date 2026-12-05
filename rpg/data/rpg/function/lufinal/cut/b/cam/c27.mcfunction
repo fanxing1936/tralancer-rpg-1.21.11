@@ -1,0 +1,1 @@
+execute if score #ct rpg_lufinal matches 540 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~-37.645 ~3.000 ~-26.384 -54.98 0.61

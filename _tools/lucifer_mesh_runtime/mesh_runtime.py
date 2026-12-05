@@ -20,6 +20,9 @@ import display_mob as dm
 
 KEY='lucifer_lord'; TAG='rpg.lu'; SCORE='rpg_lu'; SEAT=2.0
 ORDER=['idle','walk','attack','strong','cast','laugh','stun','rise']
+EXTRA=['descend','spear_plant','look_up']
+LOOPS={'idle','walk','descend'}
+HOLDS={'spear_plant','look_up'}
 SKILLS={'sk1_1':'attack','sk1_2':'attack','sk1_3':'cast','sk1_4':'strong','sk1_5':'strong','ult1_warn':'laugh','ult1':'strong'}
 DECIMAL=re.compile(r'^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$')
 JAR=None
@@ -102,11 +105,13 @@ class NativeRig:
         if extra_bones and (({self.binding[mesh['uuid']]for mesh in wings}-{self.byname['J_L_Spine']})!=extra_bones or sum(self.binding[mesh['uuid']]==self.byname['J_L_Spine']for mesh in wings)!=1):raise ValueError('articulated wings require one Spine-owned inner mesh and one outer mesh per added hinge')
         self.clips={}
         native_order=[a['name'].removeprefix('animation.')for a in self.doc['animations']]
-        if native_order not in [ORDER[:8],ORDER[:8]+['slash']]:raise ValueError('unexpected clip order')
+        # 终战补动作（GPT 2026-12-05）：可在原 8/9 段之后追加 descend / spear_plant / look_up
+        base_n=9 if native_order[8:9]==['slash'] else 8
+        if native_order[:8]!=ORDER[:8] or native_order[base_n:]!=EXTRA[:len(native_order)-base_n]:raise ValueError('unexpected clip order')
         ORDER[:]=native_order
         for a in self.doc['animations']:
             name=a['name'].removeprefix('animation.');tracks={}
-            if (a['loop']=='loop')!=(name in ['idle','walk']):raise ValueError('clip loop mismatch')
+            if (a['loop']=='loop')!=(name in LOOPS) or (a['loop']=='hold')!=(name in HOLDS):raise ValueError('clip loop mismatch')
             for uid,animator in a['animators'].items():
                 if uid not in self.bones or animator.get('type')!='armature_bone':raise ValueError('unsupported animator')
                 if animator.get('rotation_global')or animator.get('quaternion_interpolation'):raise ValueError('unsupported rotation sampling mode')
@@ -115,7 +120,7 @@ class NativeRig:
                     if c not in ['rotation','position']or mode not in ['linear','catmullrom','step']:raise ValueError('unsupported channel/interpolation')
                     if len(k['data_points'])!=1:raise ValueError('split key is not supported without an explicit interpolation adapter')
                     dp=k['data_points'][0];tracks.setdefault((uid,c),[]).append((numeric(k['time']),[numeric(dp[axis])for axis in 'xyz'],mode))
-            self.clips[name]={'length':numeric(a['length']),'loop':name in ['idle','walk'],'tracks':{k:sorted(v)for k,v in tracks.items()}}
+            self.clips[name]={'length':numeric(a['length']),'loop':name in LOOPS,'hold':name in HOLDS,'tracks':{k:sorted(v)for k,v in tracks.items()}}
         self.images=[]
         for texture in self.doc['textures']:
             data=base64.b64decode(texture['source'].split(',',1)[1]);im=Image.open(io.BytesIO(data)).convert('RGBA')
@@ -436,7 +441,7 @@ def bake(rig,parts,weapon,model_scale):
             M=G@D@weapon['native_bind_from_generated_pixels']@np.linalg.inv(weapon['engine_from_generated_pixels'])
             c=components(M,previous.get('weapon'));frame['weapon']=c;previous['weapon']=c;matframe.append(M)
             frames.append((tick,frame));mats.append(matframe)
-        output[name]={'ticks':ticks,'step':1,'loop':a['loop'],'frames':frames};references[name]=np.array(mats)
+        output[name]={'ticks':ticks,'step':1,'loop':a['loop'],'hold':a.get('hold',False),'frames':frames};references[name]=np.array(mats)
     return output,references
 
 def export_runtime(rig,rp,dp,parts,weapon,model_scale):
@@ -450,7 +455,7 @@ def export_runtime(rig,rp,dp,parts,weapon,model_scale):
             for part in names:lines.append(f'execute on passengers if entity @s[tag={TAG}.p.{part}] run data merge entity @s {{start_interpolation:0,interpolation_duration:{duration},transformation:{snbt(frame[part])}}}')
             write(base/f'anim/{name}/f{tick}.mcfunction','\n'.join(lines)+'\n');leaves.append((tick+1,f'rpg:{KEY}/anim/{name}/f{tick}'))
         proxy=type('Writer',(),{'t_score':SCORE+'_t'})();dm.dispatch_tree(proxy,str(base/f'anim/{name}/at'),f'rpg:{KEY}/anim/{name}/at',leaves)
-        end=(f'execute if score @s {SCORE}_t matches {clip["ticks"]}.. run scoreboard players set @s {SCORE}_t 0'if clip['loop']else f'execute if score @s {SCORE}_t matches {clip["ticks"]+1}.. run return run function rpg:{KEY}/anim/enter/idle')
+        end=(f'execute if score @s {SCORE}_t matches {clip["ticks"]}.. run scoreboard players set @s {SCORE}_t 0'if clip['loop']else f'execute if score @s {SCORE}_t matches {clip["ticks"]+1}.. run return 0'if clip['hold']else f'execute if score @s {SCORE}_t matches {clip["ticks"]+1}.. run return run function rpg:{KEY}/anim/enter/idle')
         write(base/f'anim/{name}/tick.mcfunction',end+f'\nscoreboard players add @s {SCORE}_t 1\nfunction rpg:{KEY}/anim/{name}/at\n')
         write(base/f'anim/enter/{name}.mcfunction',f'scoreboard players set @s {SCORE}_anim {ci}\nscoreboard players set @s {SCORE}_t 0\nreturn run function rpg:{KEY}/anim/{name}/tick\n')
         write(base/f'debug/anim/{name}.mcfunction',f'execute as @e[tag={TAG}.candidate] run function rpg:{KEY}/anim/enter/{name}\n')

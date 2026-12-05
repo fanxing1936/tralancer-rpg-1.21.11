@@ -1,4 +1,4 @@
-# 一名罪仆从根须里爬出来（at 落点）：路西法柱下五名随机一名，穿苔藓骷髅（add_lord_servants.py）
+# 一名罪仆从根须里爬出来（at 落点）：路西法柱下五名随机一名，遵循上限 4
 execute store result score #n rpg_lub if entity @e[tag=rpg.lub.unit]
 execute if score #n rpg_lub matches 4.. run return 0
 execute store result score #s rpg_lub run random value 1..5

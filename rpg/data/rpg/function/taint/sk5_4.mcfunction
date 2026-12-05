@@ -1,5 +1,5 @@
 # 携圣器亲历这一招，记下一份不可重复的罪证。
-execute at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/5_4
+execute if entity @s[tag=rpg.advent] at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/5_4
 execute at @s as @e[tag=rpg.unit.f,distance=..14] run function rpg:hud/demon/m24
 # 血猎 —— 他循着最近的血气突入，不给伤者喘息。
 playsound minecraft:entity.vex.charge hostile @a[distance=..32] ~ ~ ~ 1 0.55

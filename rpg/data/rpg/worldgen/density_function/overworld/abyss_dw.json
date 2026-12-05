@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:flat_cache",
+ "argument": {
+  "type": "minecraft:add",
+  "argument1": "rpg:overworld/abyss_d2",
+  "argument2": {
+   "type": "minecraft:mul",
+   "argument1": 0.004,
+   "argument2": "rpg:overworld/edge_wobble"
+  }
+ }
+}

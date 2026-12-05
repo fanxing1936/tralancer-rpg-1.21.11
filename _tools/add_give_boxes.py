@@ -234,10 +234,24 @@ def main():
                     nm = name_of(ent)
                     if nm and nm not in bossgen_names:
                         bossgen_names.append(nm)
+    # 路西法终战首杀奖励（lucifer_final_weapon.py 写的掉落表；player_name 只是读名字的探针，不算物品）
+    luf_names = []
+    luf_root = os.path.join(DATA, "rpg", "loot_table", "lufinal")
+    for p in sorted(glob.glob(os.path.join(luf_root, "*.json"))):
+        if os.path.basename(p) == "player_name.json":
+            continue
+        doc = json.load(io.open(p, encoding="utf-8"))
+        for pool in doc.get("pools", []):
+            for ent in pool.get("entries", []):
+                nm = name_of(ent)
+                if nm and nm not in luf_names:
+                    luf_names.append(nm)
     cats = [("lime", "锻造原料", raw, 64), ("green", "遗物", prod, 64), ("gray", "世界材料", world, 64),
             ("red", "罪印碎片", shards, 64), ("brown", "锻造图纸", bps, 1), ("cyan", "试炼物资", trial, 16)]
     if bossgen_names:
         cats.append(("magenta", "首领生成", bossgen_names, 16))
+    if luf_names:
+        cats.append(("purple", "终战奖励", luf_names, 1))
     lines = [MARK, ""]
     kinds = boxes = 0
     placed = set()

@@ -310,6 +310,13 @@ python add_overworld.py ../rpg ../resourcepack
 python add_locate.py ../rpg
 # BOSS 生成的前端画面（分工交接书 2026-12-03）：#rpg:bossgen_fx/<事件> 视觉钩子，逻辑 rpg:bossgen/*（Antigravity）调用；标签空着也能跑
 python add_bossgen_fx.py ../rpg ../resourcepack
+# 路西法终战（四阶段，用户 2026-12-05「动工」）前端挂钩空壳：只写还不存在的函数，Antigravity 按 _tools/lufinal_ref/HOOKS.md 调用
+# 路西法终战的四个原作模型（GPT 2026-12-05：撒旦、艾斯卡顿、低语者、跃叶）；要在空壳之前，空壳只补缺的函数
+python add_lufinal_models.py ../resourcepack ../rpg
+# 路西法终战的前端（Claude）：贴图（GPT lufinal_ref/art）、画面挂钩、七柱环、罪果、字幕与配音、三四阶段血条、米迦勒虚影、四段过场
+python add_lufinal_fx_art.py ../resourcepack
+python add_lufinal_fx.py ../rpg ../resourcepack
+python add_lufinal_hooks.py ../rpg
 # 武技 · 格斗模式（用户 2026-12-01「照默认动工」）：双击 F 进入、1–5 放技能、F 换手放切手技、Shift+F 退出。
 # 要在 add_forge / add_sephira / add_force 之后（补锻造符石的 F、原质页按钮、HUD），在 prologue_multi 之前（序章原树的 iso/save 补退出）
 python add_arts_fx_art.py ../resourcepack

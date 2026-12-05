@@ -205,13 +205,34 @@ def paradise_fns():
     fn("paradise", out)
 
 
+def abyss_fn():
+    """无底坑（路西法终战战场）：坐标由世界生成写死（overworld_world.ABYSS），直接报坑心。"""
+    import overworld_world as OW
+    cx, cz, y = int(round(OW.ABYSS[0] * 1000)), int(round(OW.ABYSS[1] * 1000)), OW.AB_FLOOR_Y
+    out = common_head(False) + [
+        'data modify storage rpg:locate m.d set value ""',
+        "execute unless dimension minecraft:overworld run return run function %s/abyss_line with storage rpg:locate m" % P,
+        "execute store result score #px %s run data get entity @s Pos[0]" % O,
+        "execute store result score #pz %s run data get entity @s Pos[2]" % O,
+        "scoreboard players set #best %s %d" % (O, cx), "scoreboard players operation #best %s -= #px %s" % (O, O),
+        "scoreboard players operation #best %s *= #best %s" % (O, O),
+        "scoreboard players set #t %s %d" % (O, cz), "scoreboard players operation #t %s -= #pz %s" % (O, O),
+        "scoreboard players operation #t %s *= #t %s" % (O, O), "scoreboard players operation #best %s += #t %s" % (O, O),
+        "function %s/dist" % P,
+        "function %s/abyss_line with storage rpg:locate m" % P]
+    fn("abyss", out)
+    fn("abyss_line", ["$tellraw @s " + J([TAG, seg(ui.GAP), seg("无底坑", ui.BROADCAST_NAME, True), seg(" " + ui.fraktur("The Abyss"), ui.BROADCAST_GLOSS),
+                                          seg("  坑底正中  "), tp_link("%d, %d, %d" % (cx, y, cz), "/execute in minecraft:overworld run tp @s %d.5 %d %d.5" % (cx, y, cz)),
+                                          seg("  $(d)"), seg("（紧挨火山的西麓；群系 rpg:abyss）", ui.MUTED)])])
+
+
 def help_fn(ids, groups):
     lines = ["scoreboard objectives add %s dummy" % O,
              "tellraw @s " + J([TAG, seg(ui.GAP), seg("查找结构", ui.BROADCAST_NAME, True), seg(" " + ui.fraktur("Locate"), ui.BROADCAST_GLOSS)]),
              "tellraw @s " + J([TAG, seg(ui.GAP + "运行时建的（/locate 找不到）：")]),
              "tellraw @s " + J([TAG, seg(ui.GAP + "　"), run_link("[最近的城镇]", "/function %s/town" % P), seg("  "),
                                 run_link("[全部城镇与营地]", "/function %s/list" % P), seg("  "), run_link("[地标]", "/function %s/landmark" % P), seg("  "),
-                                run_link("[失乐园]", "/function %s/paradise" % P)]),
+                                run_link("[失乐园]", "/function %s/paradise" % P), seg("  "), run_link("[无底坑]", "/function %s/abyss" % P)]),
              "tellraw @s " + J([TAG, seg(ui.GAP + "世界生成的（原版 /locate，在结构所在维度执行）：")])]
     tags = [("#rpg:groves", "任意树丛"), ("#rpg:paradise", "失乐园结构"), ("#rpg:remains", "遗骸"), ("#rpg:all", "本包全部")]
     lines.append("tellraw @s " + J([TAG, seg(ui.GAP + "　")] + sum([[tp_link(label, "/locate structure " + tag, "点一下把 /locate 填进聊天框"), seg("  ")] for tag, label in tags], [])))
@@ -226,6 +247,7 @@ def main():
     sqrt_fn()
     entry_fns(ts)
     paradise_fns()
+    abyss_fn()
     help_fn(ids, groups)
     print("locate: %d functions, %d structures tagged, %d towns/landmarks" % (COUNT[0], len(ids), len(ts)))
 

@@ -1,0 +1,837 @@
+{
+ "model_scale": 7.194918902795097,
+ "actor_scale": 1.3,
+ "effective_model_scale": 9.353394573633626,
+ "source_units": "UE centimetres; GLB import converted to UE cm",
+ "blocks_per_source_cm": 0.008633902683354115,
+ "source_height_cm": 767.6225036848336,
+ "height_blocks": 8.615851392677737,
+ "height_is_measured_not_guessed": true,
+ "merge": {},
+ "display_parts": 92,
+ "source": {
+  "mesh": "Dungeons/Content/Actors/Characters/Enemies/PerfectForm/SK_PerfectForm",
+  "export_root": "\\\\?\\D:\\agent\\dungeons_extract\\upgrade\\eschaton",
+  "mesh_sha256": "df44e3efaa6e1d4fdce039fef80549e6f7a90a40625c4313b8e27d03b1f7f6c8",
+  "blueprint": "BP_PerfectFormCharacter CharacterMesh RelativeScale3D=(1.3,1.3,1.3)"
+ },
+ "eyes_top_to_bottom": [
+  {
+   "bone": "J_Eye_01",
+   "source_bone": "J_Eye_01",
+   "uuid": "f1f8e0c7-4950-5f49-894f-0606aac63ca0",
+   "centroid_internal_pixels": [
+    -3.4046173095703123e-06,
+    11.507954864501952,
+    -6.352424926757812
+   ],
+   "centroid_source_ue_cm": [
+    0.0001773238182067871,
+    330.85546493530273,
+    599.3726491928101
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 1
+  },
+  {
+   "bone": "J_Eye_01_04",
+   "source_bone": "J_Eye_01_04",
+   "uuid": "ebe8c7a2-228a-5fd6-bf47-74f979696a1c",
+   "centroid_internal_pixels": [
+    1.3432800006866454,
+    11.502480468749999,
+    -5.205632057189941
+   ],
+   "centroid_source_ue_cm": [
+    -69.96250003576279,
+    271.12666964530945,
+    599.0875244140625
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 2
+  },
+  {
+   "bone": "J_Eye_01_02",
+   "source_bone": "J_Eye_01_02",
+   "uuid": "cd056dd5-c67d-5ea2-a3b7-ea7f03870f0c",
+   "centroid_internal_pixels": [
+    -1.3199983692169188,
+    11.495928955078124,
+    -5.19034309387207
+   ],
+   "centroid_source_ue_cm": [
+    68.7499150633812,
+    270.33036947250366,
+    598.7462997436523
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 3
+  },
+  {
+   "bone": "J_Eye_01_03",
+   "source_bone": "J_Eye_01_03",
+   "uuid": "4cd6617d-a3b8-5098-9d64-f228ab8cb572",
+   "centroid_internal_pixels": [
+    -0.013687527179718016,
+    11.478097686767578,
+    -4.051460838317871
+   ],
+   "centroid_source_ue_cm": [
+    0.7128920406103134,
+    211.0135853290558,
+    597.817587852478
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 4
+  },
+  {
+   "bone": "J_Eye_02_02",
+   "source_bone": "J_Eye_02_02",
+   "uuid": "5b68e581-7b68-5138-a4ee-baca7d8ae1e7",
+   "centroid_internal_pixels": [
+    -1.0865610694885253,
+    9.864305419921875,
+    -5.2094993591308585
+   ],
+   "centroid_source_ue_cm": [
+    56.59172236919403,
+    271.3280916213989,
+    513.7659072875977
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 5
+  },
+  {
+   "bone": "J_Eye_02_03",
+   "source_bone": "J_Eye_02_03",
+   "uuid": "5210e60d-9be9-52b7-a835-564fe1833dd1",
+   "centroid_internal_pixels": [
+    0.23844110727310178,
+    9.409953689575195,
+    -3.9315525054931637
+   ],
+   "centroid_source_ue_cm": [
+    -12.418807670474052,
+    204.7683596611023,
+    490.10175466537476
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 6
+  },
+  {
+   "bone": "J_Eye_02",
+   "source_bone": "J_Eye_02",
+   "uuid": "bcceb1a4-6920-5a1d-bd25-085257908239",
+   "centroid_internal_pixels": [
+    0.24000162363052366,
+    9.408841094970702,
+    -6.474644966125488
+   ],
+   "centroid_source_ue_cm": [
+    -12.500084564089775,
+    337.2210919857025,
+    490.0438070297241
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 7
+  },
+  {
+   "bone": "J_Eye_02_04",
+   "source_bone": "J_Eye_02_04",
+   "uuid": "88aeaddc-2bed-51c6-942f-7e3435bd7b76",
+   "centroid_internal_pixels": [
+    1.586375799179077,
+    9.407101364135741,
+    -5.265607452392578
+   ],
+   "centroid_source_ue_cm": [
+    -82.62373954057693,
+    274.2503881454468,
+    489.9531960487366
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 8
+  },
+  {
+   "bone": "J_Eye_03",
+   "source_bone": "J_Eye_03",
+   "uuid": "bc136c0d-bca2-51ef-9b79-935464da971d",
+   "centroid_internal_pixels": [
+    0.0895649242401123,
+    6.467949485778808,
+    -6.4746473693847655
+   ],
+   "centroid_source_ue_cm": [
+    -4.664839804172516,
+    337.22121715545654,
+    336.8723690509796
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 9
+  },
+  {
+   "bone": "J_Eye_04",
+   "source_bone": "J_Eye_04",
+   "uuid": "1479bf24-b029-5a69-a9f1-e39e2e61c377",
+   "centroid_internal_pixels": [
+    0.005951142311096191,
+    4.368839607238769,
+    -6.4746473693847655
+   ],
+   "centroid_source_ue_cm": [
+    -0.30995532870292664,
+    337.22121715545654,
+    227.5437295436859
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 10
+  },
+  {
+   "bone": "J_Eye_05",
+   "source_bone": "J_Eye_05",
+   "uuid": "7ac910ea-e4f4-55ed-a4c9-a7b7cc8ddc92",
+   "centroid_internal_pixels": [
+    -0.18108385562896728,
+    1.9638979339599607,
+    -6.4746473693847655
+   ],
+   "centroid_source_ue_cm": [
+    9.431450814008713,
+    337.22121715545654,
+    102.2863507270813
+   ],
+   "vertex_count": 4,
+   "order_top_to_bottom": 11
+  }
+ ],
+ "segment_source_mapping": {
+  "J_Spine_12": "segment_J_Spine_12",
+  "J_Spine_13": "segment_J_Spine_13",
+  "J_Spine_14": "segment_J_Spine_14",
+  "J_Spine_15": "segment_J_Spine_15",
+  "J_Spine_16": "segment_J_Spine_16",
+  "J_Spine_17": "segment_J_Spine_17",
+  "J_Spine_18": "segment_J_Spine_18",
+  "J_Spine_19": "segment_J_Spine_19",
+  "J_Spine_20": "segment_J_Spine_20",
+  "J_Spine_21": "segment_J_Spine_21",
+  "J_Spine_11": "segment_J_Spine_11",
+  "J_Spine_10": "segment_J_Spine_10",
+  "J_Spine_09": "segment_J_Spine_09",
+  "J_Spine_08": "segment_J_Spine_08",
+  "J_Spine_07": "segment_J_Spine_07",
+  "J_Spine_06": "segment_J_Spine_06",
+  "J_Spine_05": "segment_J_Spine_05",
+  "J_Spine_04": "segment_J_Spine_04",
+  "J_Spine_03": "segment_J_Spine_03",
+  "J_Spine_02": "segment_J_Spine_02",
+  "J_Spine_01": "segment_J_Spine_01"
+ },
+ "clips": [
+  {
+   "clip": "charge",
+   "source": "PerfectForm_Charge",
+   "seconds": 0.4722222,
+   "loop": true,
+   "ticks": 10,
+   "max_bone_error_px": 0.054058583527566643,
+   "max_vertex_error_px": 0.14903997144690329,
+   "notifies": [
+    [
+     0.0001,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.0075,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.230055345845096
+  },
+  {
+   "clip": "charge_in",
+   "source": "PerfectForm_Charge_In",
+   "seconds": 0.6666667,
+   "loop": false,
+   "ticks": 14,
+   "max_bone_error_px": 0.033550906935913234,
+   "max_vertex_error_px": 0.041117037217453696,
+   "notifies": [
+    [
+     0.375,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.375,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.375,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "max_combined_error_px": 0.04180626993974021
+  },
+  {
+   "clip": "death",
+   "source": "PerfectForm_Death",
+   "seconds": 3.625,
+   "loop": false,
+   "ticks": 73,
+   "max_bone_error_px": 0.0542409404479991,
+   "max_vertex_error_px": 0.1452030239833038,
+   "notifies": [
+    [
+     0.0257,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0326,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.1797,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.1901,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.8935,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     1.0051,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     1.0051,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     1.0157,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     1.5914,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     1.8011,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.2202336579154882
+  },
+  {
+   "clip": "endermitefeast_in",
+   "source": "PerfectForm_EndermiteFeast_In",
+   "seconds": 0.5833333,
+   "loop": false,
+   "ticks": 12,
+   "max_bone_error_px": 0.020139078113382013,
+   "max_vertex_error_px": 0.03402239426907755,
+   "notifies": [
+    [
+     0.0936,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.3752,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.3752,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.3758,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "max_combined_error_px": 0.034377203228290534
+  },
+  {
+   "clip": "endermitefeast_loop",
+   "source": "PerfectForm_EndermiteFeast_Loop",
+   "seconds": 1.25,
+   "loop": true,
+   "ticks": 25,
+   "max_bone_error_px": 0.11546775349396737,
+   "max_vertex_error_px": 0.1957056792980671,
+   "notifies": [
+    [
+     0.0375,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.18205976135467053
+  },
+  {
+   "clip": "endermitefeast_out",
+   "source": "PerfectForm_EndermiteFeast_Out",
+   "seconds": 0.625,
+   "loop": false,
+   "ticks": 13,
+   "max_bone_error_px": 0.007159941324422805,
+   "max_vertex_error_px": 0.012949263496767038,
+   "notifies": [
+    [
+     0.0517,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.019861046430602228
+  },
+  {
+   "clip": "endermitescatter_in",
+   "source": "PerfectForm_EndermiteScatter_In",
+   "seconds": 0.375,
+   "loop": false,
+   "ticks": 8,
+   "max_bone_error_px": 0.10988779834087548,
+   "max_vertex_error_px": 0.1378131250935489,
+   "notifies": [
+    [
+     0.2119,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.3749,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.3749,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.3749,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "max_combined_error_px": 0.21958020315901966
+  },
+  {
+   "clip": "endermitescatter_loop",
+   "source": "PerfectForm_EndermiteScatter_Loop",
+   "seconds": 1.2083334,
+   "loop": true,
+   "ticks": 25,
+   "max_bone_error_px": 3.7944461508924356e-06,
+   "max_vertex_error_px": 5.6138944569806e-06,
+   "notifies": [],
+   "max_combined_error_px": 0.18395761160396207
+  },
+  {
+   "clip": "endermitescatter_out",
+   "source": "PerfectForm_EndermiteScatter_Out",
+   "seconds": 0.625,
+   "loop": false,
+   "ticks": 13,
+   "max_bone_error_px": 0.10198262332780622,
+   "max_vertex_error_px": 0.1396655169404608,
+   "notifies": [
+    [
+     0.0218,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.20864376535001558
+  },
+  {
+   "clip": "idle",
+   "source": "PerfectForm_Idle",
+   "seconds": 5.6666665,
+   "loop": true,
+   "ticks": 114,
+   "max_bone_error_px": 0.059611967057056486,
+   "max_vertex_error_px": 0.11708810077905797,
+   "notifies": [],
+   "max_combined_error_px": 0.11708831003211934
+  },
+  {
+   "clip": "intro",
+   "source": "PerfectForm_Intro",
+   "seconds": 1.8333334,
+   "loop": false,
+   "ticks": 37,
+   "max_bone_error_px": 0.012575194635821296,
+   "max_vertex_error_px": 0.01968101702295579,
+   "notifies": [],
+   "max_combined_error_px": 0.020749575492810365
+  },
+  {
+   "clip": "laserpinwheel_in",
+   "source": "PerfectForm_LaserPinwheel_In",
+   "seconds": 3.4166667,
+   "loop": false,
+   "ticks": 69,
+   "max_bone_error_px": 0.002757709631997845,
+   "max_vertex_error_px": 0.007935436262325436,
+   "notifies": [
+    [
+     0.5277,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     3.0003,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     3.0003,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     3.0003,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "max_combined_error_px": 0.03968987453321712
+  },
+  {
+   "clip": "laserpinwheel_loop",
+   "source": "PerfectForm_LaserPinwheel_Loop",
+   "seconds": 4.0,
+   "loop": true,
+   "ticks": 80,
+   "max_bone_error_px": 0.009423905669800415,
+   "max_vertex_error_px": 0.011327766125299578,
+   "notifies": [
+    [
+     0.0671,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.012118925137995153
+  },
+  {
+   "clip": "laserpinwheel_out",
+   "source": "PerfectForm_LaserPinwheel_Out",
+   "seconds": 1.25,
+   "loop": false,
+   "ticks": 25,
+   "max_bone_error_px": 0.0019159759193767179,
+   "max_vertex_error_px": 0.004283902802493477,
+   "notifies": [
+    [
+     0.2932,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.0042863442575211755
+  },
+  {
+   "clip": "turn_anticlockwise",
+   "source": "PerfectForm_Turn_AntiClockwise",
+   "seconds": 1.125,
+   "loop": false,
+   "ticks": 23,
+   "max_bone_error_px": 2.6605031856351807e-07,
+   "max_vertex_error_px": 0.009727505703100025,
+   "notifies": [
+    [
+     0.0516,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.5719,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.014466920825777857
+  },
+  {
+   "clip": "turn_clockwise",
+   "source": "PerfectForm_Turn_Clockwise",
+   "seconds": 1.125,
+   "loop": false,
+   "ticks": 23,
+   "max_bone_error_px": 2.6605031856351807e-07,
+   "max_vertex_error_px": 0.009982982215705347,
+   "notifies": [
+    [
+     0.0773,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.6663,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.014134893320620883
+  },
+  {
+   "clip": "voidpool_enter",
+   "source": "PerfectForm_VoidPool_Enter",
+   "seconds": 1.5833334,
+   "loop": false,
+   "ticks": 32,
+   "max_bone_error_px": 0.11903959436958253,
+   "max_vertex_error_px": 0.16578338581443633,
+   "notifies": [
+    [
+     0.1166,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.1249,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.1820433366726955
+  },
+  {
+   "clip": "voidpool_exit",
+   "source": "PerfectForm_VoidPool_Exit",
+   "seconds": 2.9166667,
+   "loop": false,
+   "ticks": 59,
+   "max_bone_error_px": 0.02952224267423,
+   "max_vertex_error_px": 0.14660707500964798,
+   "notifies": [
+    [
+     0.061,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0988,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.23822200298291113
+  },
+  {
+   "clip": "voidpull_in",
+   "source": "PerfectForm_VoidPull_In",
+   "seconds": 0.7916667,
+   "loop": false,
+   "ticks": 16,
+   "max_bone_error_px": 0.013504316207668217,
+   "max_vertex_error_px": 0.0311254613659919,
+   "notifies": [
+    [
+     0.0166,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.047344777591946365
+  },
+  {
+   "clip": "voidpull_loop",
+   "source": "PerfectForm_VoidPull_Loop",
+   "seconds": 0.6666667,
+   "loop": true,
+   "ticks": 14,
+   "max_bone_error_px": 0.07809290979981896,
+   "max_vertex_error_px": 0.1682110576341162,
+   "notifies": [
+    [
+     0.0107,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0266,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.1771008474963567
+  },
+  {
+   "clip": "voidpull_out",
+   "source": "PerfectForm_VoidPull_Out",
+   "seconds": 0.41666666,
+   "loop": false,
+   "ticks": 9,
+   "max_bone_error_px": 0.02074176919880095,
+   "max_vertex_error_px": 0.034592756853672565,
+   "notifies": [
+    [
+     0.0071,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.034729877729485596
+  },
+  {
+   "clip": "voidspew_in",
+   "source": "PerfectForm_VoidSpew_In",
+   "seconds": 0.625,
+   "loop": false,
+   "ticks": 13,
+   "max_bone_error_px": 0.021175427384497247,
+   "max_vertex_error_px": 0.08827226663000794,
+   "notifies": [
+    [
+     0.0897,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.4168,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.4168,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.4168,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "max_combined_error_px": 0.08827410762439719
+  },
+  {
+   "clip": "voidspew_loop",
+   "source": "PerfectForm_VoidSpew_Loop",
+   "seconds": 1.0416666,
+   "loop": true,
+   "ticks": 21,
+   "max_bone_error_px": 0.06975410086226266,
+   "max_vertex_error_px": 0.16293822530416727,
+   "notifies": [],
+   "max_combined_error_px": 0.18804015164812748
+  },
+  {
+   "clip": "voidspew_out",
+   "source": "PerfectForm_VoidSpew_Out",
+   "seconds": 0.5833333,
+   "loop": false,
+   "ticks": 12,
+   "max_bone_error_px": 0.004114987607268735,
+   "max_vertex_error_px": 0.021962591977988607,
+   "notifies": [
+    [
+     0.0366,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.09075367712425929
+  },
+  {
+   "clip": "walk",
+   "source": "PerfectForm_Walk",
+   "seconds": 0.75,
+   "loop": true,
+   "ticks": 15,
+   "max_bone_error_px": 0.054058583526954605,
+   "max_vertex_error_px": 0.13093966413996677,
+   "notifies": [
+    [
+     0.0702,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.4974,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.14904136759372
+  },
+  {
+   "clip": "walkreverse",
+   "source": "PerfectForm_WalkReverse",
+   "seconds": 0.75,
+   "loop": true,
+   "ticks": 15,
+   "max_bone_error_px": 0.054058583526954605,
+   "max_vertex_error_px": 0.13093966413996677,
+   "notifies": [
+    [
+     0.0702,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.4974,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "max_combined_error_px": 0.14904136759372
+  }
+ ],
+ "conversion": {
+  "name": "eschaton",
+  "source_mesh_sha256": "df44e3efaa6e1d4fdce039fef80549e6f7a90a40625c4313b8e27d03b1f7f6c8",
+  "triangles": 1799,
+  "all_triangles_covered_once": true,
+  "bones": 39,
+  "plane_groups": 53,
+  "display_parts": 92,
+  "elements": 846,
+  "direct_uv_elements": 512,
+  "baked_elements": 334,
+  "glow_groups": 85,
+  "textures": {
+   "MI_PerfectForm_2": 0,
+   "MI_PerfectForm_Linear_Gradient": 1,
+   "MI_PerfectForm_Glow_2": 2,
+   "MI_PerfectForm_Glow": 3
+  },
+  "atlas": [
+   2048,
+   2048
+  ],
+  "display_parts_before_material_separation": 40,
+  "six_faces_normalized": true
+ },
+ "materials": "material_config.json",
+ "combined_animation_audit": {
+  "file": "validation/interpolation_refined/final-audit.json",
+  "sample_hz": 120,
+  "max_error_visual_pixels": 0.23822200298291113,
+  "source_raw_unchanged": true
+ }
+}

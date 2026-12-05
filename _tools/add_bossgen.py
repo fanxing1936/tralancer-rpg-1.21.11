@@ -164,13 +164,13 @@ BOSSES = {
         summon="rpg:lucifer_boss/summon", clear="rpg:lucifer_boss/clear",
         lose="rpg:lucifer_boss/lose", victory="rpg:lucifer_boss/victory",
         lose_rel="lucifer_boss/lose.mcfunction", vic_rel="lucifer_boss/victory.mcfunction",
-        stage_hooks=[("lucifer_boss/stage/end1.mcfunction", "type=minecraft:vindicator,tag=rpg.lub")],
+        stage_hooks=[],
         center="rpg.lub.center",
         unit="type=minecraft:vindicator,tag=rpg.lub",
         max_hp=1000, g_cd=0, p_cd=3 * DAY, r_cd=DAY,
         retreat_line="「你还会回来的，你们都会。」",
-        announce_line="火山口裂开了。晨星自无底坑升起。",
-        global_bc=True, flat_mode="volcano",
+        announce_line="无底坑深处传来了晨星的回响。",
+        global_bc=True, flat_mode="abyss",
         mat_id="morningstar_core", mat_zh="晨星余烬核", mat_base="minecraft:blaze_powder",
         mat_col=ui.pillar(1)["lit"], mat_lore="从无底坑终战里凝出的漆黑晨星余核。",
         cur_bonus=10,
@@ -695,17 +695,18 @@ def build_core():
         "execute if loaded ~ ~ ~ run summon minecraft:marker ~ ~ ~ {Tags:[\"rpg.bg.drop\",\"rpg.bg.drop.new\"]}",
         "execute if entity @e[type=minecraft:marker,tag=rpg.bg.drop.new] run scoreboard players set #fok %s 1" % O,
     ])
-    # 路西法火山口专用选址（先走通用平地，火山口找不到时放宽到外缘坡下 36 格）
+    # 路西法终战无底坑定位：直接取 storage rpg:abyss center，不现场搜索、不强加载区块
+    fn("flat/find_abyss", [
+        "scoreboard players set #fok %s 0" % O,
+        "kill @e[type=minecraft:marker,tag=rpg.bg.drop.new]",
+        "function %s with storage rpg:abyss center" % X("flat/place_abyss_m"),
+    ])
+    fn("flat/place_abyss_m", [
+        "$execute in minecraft:overworld positioned $(x) $(y) $(z) if loaded ~ ~ ~ run function %s" % X("flat/place_fallback"),
+    ])
+    # 兼容别名（旧火山口入口转无底坑）
     fn("flat/find_volcano", [
-        "function %s" % X("flat/find"),
-        "execute if score #fok %s matches 1 run return 0" % O,
-        "execute positioned ~36 ~ ~ if loaded ~ ~ ~ positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ #rpg:town_wet run return run function %s"
-        % X("flat/place_fallback"),
-        "execute positioned ~-36 ~ ~ if loaded ~ ~ ~ positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ #rpg:town_wet run return run function %s"
-        % X("flat/place_fallback"),
-        "execute positioned ~ ~ ~36 if loaded ~ ~ ~ positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ #rpg:town_wet run return run function %s"
-        % X("flat/place_fallback"),
-        "execute if loaded ~ ~ ~ run function %s" % X("flat/place_fallback"),
+        "function %s" % X("flat/find_abyss"),
     ])
     fn("flat/place_fallback", [
         "summon minecraft:marker ~ ~ ~ {Tags:[\"rpg.bg.drop\",\"rpg.bg.drop.new\"]}",
@@ -830,7 +831,7 @@ def build_boss_machine(b, cfg):
             say_sys("@s", "首领调度", "当前已有一场%s战，你已进入队列（第 %d / 3 位）。" % (cfg["zh"], slot)),
         ])
 
-    flat_fn = {"michael": "flat/find_michael", "volcano": "flat/find_volcano"}.get(cfg.get("flat_mode"), "flat/find")
+    flat_fn = {"michael": "flat/find_michael", "volcano": "flat/find_volcano", "abyss": "flat/find_abyss"}.get(cfg.get("flat_mode"), "flat/find")
     fn("%s/try_place" % bp, [
         "kill @e[type=minecraft:marker,tag=%s]" % drop_tag,
         "scoreboard players operation #chk_lair %s = #lair_%s %s" % (O, b, O),
@@ -957,15 +958,18 @@ def build_boss_machine(b, cfg):
     s2 = int(round(cfg["max_hp"] * 0.35))
     s3 = int(round(cfg["max_hp"] * 0.70))
     s4 = int(round(cfg["max_hp"] * 1.05))
-    sh_head = ([pro_g] if pro_g else []) + [
-        "execute unless score #nat_%s %s matches 1 run return 0" % (b, O),
-        "scoreboard players set #pc %s 0" % O,
-        "execute as @a[distance=..40,gamemode=!spectator,gamemode=!creative] run scoreboard players add #pc %s 1" % O,
-        "execute if score #pc %s matches ..1 run return run function %s" % (O, X("%s/shield_0" % bp)),
-        "execute if score #pc %s matches 2 run return run function %s" % (O, X("%s/shield_2" % bp)),
-        "execute if score #pc %s matches 3 run return run function %s" % (O, X("%s/shield_3" % bp)),
-        "function %s" % X("%s/shield_4" % bp),
-    ]
+    sh_head = ([pro_g] if pro_g else []) + (
+        ["# 路西法终战四阶段采用多人减伤（-10% ~ -40%），不再叠吸收护盾。", "return 0"]
+        if b == "lucifer" else [
+            "execute unless score #nat_%s %s matches 1 run return 0" % (b, O),
+            "scoreboard players set #pc %s 0" % O,
+            "execute as @a[distance=..40,gamemode=!spectator,gamemode=!creative] run scoreboard players add #pc %s 1" % O,
+            "execute if score #pc %s matches ..1 run return run function %s" % (O, X("%s/shield_0" % bp)),
+            "execute if score #pc %s matches 2 run return run function %s" % (O, X("%s/shield_2" % bp)),
+            "execute if score #pc %s matches 3 run return run function %s" % (O, X("%s/shield_3" % bp)),
+            "function %s" % X("%s/shield_4" % bp),
+        ]
+    )
     fn("%s/apply_shield" % bp, sh_head)
     for n_p, amt in ((0, 0), (2, s2), (3, s3), (4, s4)):
         sh_lines = [
@@ -1016,13 +1020,15 @@ def build_boss_machine(b, cfg):
         % (drop_tag, X("%s/do_spawn" % bp)),
         "function %s" % X("%s/omen_cancel" % bp),
     ])
-    fn("%s/st_active" % bp, ([pro_g] if pro_g else []) + [
+    arena_r = 62 if b == "lucifer" else 40
+    cut_g = ["execute unless score #cut rpg_lufinal matches 0 run return 0"] if b == "lucifer" else []
+    fn("%s/st_active" % bp, ([pro_g] if pro_g else []) + cut_g + [
         "execute unless score %s %s matches %s run return run function %s" % (l_who, l_obj, l_val, X("%s/fight_end" % bp)),
         "scoreboard players set #hon %s 0" % O,
         "execute as @a if score @s rpg_bg_id = #h_%s %s run scoreboard players set #hon %s 1" % (b, O, O),
         "execute if score #hon %s matches 1 run return 0" % O,
-        "execute at @e[%s] unless entity @a[distance=..40,gamemode=!spectator,gamemode=!creative] run function %s"
-        % (center_sel, cfg["lose"]),
+        "execute at @e[%s] unless entity @a[distance=..%d,gamemode=!spectator,gamemode=!creative] run function %s"
+        % (center_sel, arena_r, cfg["lose"]),
     ])
     fend = [
         "scoreboard players set #st_%s %s 0" % (b, O),
@@ -1108,9 +1114,10 @@ def build_boss_machine(b, cfg):
     elif b == "lucifer":
         on_vic.append("execute at @e[%s] run function %s" % (center_sel, X("lucifer/on_victory_extra")))
 
+    vic_r = 96 if b == "lucifer" else 48
     on_vic += [
         "execute unless score #nat_%s %s matches 1 run return 0" % (b, O),
-        "execute at @e[%s] as @a[distance=..48,gamemode=!spectator] run function %s" % (center_sel, X("%s/nat_bonus" % bp)),
+        "execute at @e[%s] as @a[distance=..%d,gamemode=!spectator] run function %s" % (center_sel, vic_r, X("%s/nat_bonus" % bp)),
         "function %s" % X("%s/fight_end" % bp),
     ]
     fn("%s/on_victory" % bp, on_vic)
@@ -2208,7 +2215,7 @@ def build_thrones_and_lucifer():
             "minecraft:blaze_powder", "[恶魔]", "七罪余烬 · %s" % who, lit,
             [
                 [seg("亲手驱魔%s（%s）后收拢的一簇不熄余烬。" % (who, sin), ui.GRAY)],
-                [seg("集齐七枚余烬，在火山口（rpg:volcano）边缘长按献祭，开启路西法终战。", ui.MUTED)],
+                [seg("集齐七枚余烬，在无底坑（rpg:abyss）长按献祭，开启路西法终战。", ui.MUTED)],
                 [seg("只在终战胜利时消耗，判负保留。", ui.MUTED)],
             ],
             {"rpg_bg_id": "ember_%s" % slug, "rpg_bg_ember": n},
@@ -2571,7 +2578,7 @@ def build_thrones_and_lucifer():
                say_sys("@a[distance=..64]", "事件" + ui.TAG_JOIN + "罪潮领主", "潮退之际，%s循着罪气降临了！" % p["who"], p["lit"]),
            ])
 
-    # 5. 路西法（最终）火山口七罪余烬献祭
+    # 5. 路西法（最终）无底坑七罪余烬献祭
     wj(os.path.join(ADV, "bossgen", "use_ember.json"), {
         "criteria": {
             "e%d" % n: {
@@ -2587,17 +2594,11 @@ def build_thrones_and_lucifer():
         "advancement revoke @s only rpg:bossgen/use_ember",
         "execute if score @s rpg_bg_u matches 1.. run return 0",
         "scoreboard players set @s rpg_bg_u 10",
-        "execute unless dimension minecraft:overworld run return run %s"
-        % say_sys("@s", "撒旦出坑", "七罪余烬只能在主世界的火山口（rpg:volcano）边缘献祭。", ui.WARN),
-        "# 检查是否在火山群系 64 格内（自身或 48 格四向任一为 rpg:volcano）",
-        "scoreboard players set #in_volc %s 0" % O,
-        "execute if biome ~ ~ ~ rpg:volcano run scoreboard players set #in_volc %s 1" % O,
-        "execute positioned ~48 ~ ~ if loaded ~ ~ ~ if biome ~ ~ ~ rpg:volcano run scoreboard players set #in_volc %s 1" % O,
-        "execute positioned ~-48 ~ ~ if loaded ~ ~ ~ if biome ~ ~ ~ rpg:volcano run scoreboard players set #in_volc %s 1" % O,
-        "execute positioned ~ ~ ~48 if loaded ~ ~ ~ if biome ~ ~ ~ rpg:volcano run scoreboard players set #in_volc %s 1" % O,
-        "execute positioned ~ ~ ~-48 if loaded ~ ~ ~ if biome ~ ~ ~ rpg:volcano run scoreboard players set #in_volc %s 1" % O,
-        "execute if score #in_volc %s matches 0 run return run %s"
-        % (O, say_sys("@s", "撒旦出坑", "余烬未能共鸣——需在火山群系（rpg:volcano）64 格内献祭。", ui.WARN)),
+        "# 检查是否在主世界无底坑（rpg:abyss 或 rpg:abyss_pit）内；别处献祭播 U06",
+        "scoreboard players set #in_abyss %s 0" % O,
+        "execute if dimension minecraft:overworld if biome ~ ~ ~ rpg:abyss run scoreboard players set #in_abyss %s 1" % O,
+        "execute if dimension minecraft:overworld if biome ~ ~ ~ rpg:abyss_pit run scoreboard players set #in_abyss %s 1" % O,
+        "execute if score #in_abyss %s matches 0 run return run function rpg:lufinal/say/u06" % O,
         "# 核对是否集齐全部 7 枚不同柱位的七罪余烬（不在此刻消耗；只在胜利时消耗）",
         "scoreboard players set #em_have %s 0" % O,
     ]
@@ -2609,32 +2610,53 @@ def build_thrones_and_lucifer():
     use_em += [
         "execute unless score #em_have %s matches 7 run return run %s"
         % (O, say_sys("@s", "撒旦出坑", "七罪余烬尚未齐备（需集齐全部七位领主各一枚）。", ui.WARN)),
-        "scoreboard players set #req_via %s %d" % (O, VIA_CODE["ritual"]),
-        "scoreboard players set #req_lair %s 0" % O,
-        "scoreboard players set #req_item %s 1" % O,
-        "function %s" % X("b/lucifer/request"),
-        "execute unless score #req_ok %s matches 1..2 run return 0" % O,
+        "execute if score #fight rpg_lub matches 1 run return run %s"
+        % say_sys("@s", "撒旦出坑", "无底坑中已经有一场终战正在进行。", ui.WARN),
+        "execute unless score #cut rpg_lufinal matches 0 run return run %s"
+        % say_sys("@s", "撒旦出坑", "终战过场正在进行中。", ui.WARN),
+        "scoreboard players add @s rpg_bg_cd_lucifer 0",
+        "execute if score @s rpg_bg_cd_lucifer > #now %s run return run function %s" % (O, X("b/lucifer/msg_pcd")),
+        "# 献祭成功：记录调度状态、给无底坑群系内所有玩家 30 秒跳坑免摔伤（U05），再播过场 A（cut_end A 在坑心生成一阶段）",
+        "scoreboard players add #seq %s 1" % O,
+        "scoreboard players operation #seq_lucifer %s = #seq %s" % (O, O),
+        "scoreboard players set #nat_lucifer %s 1" % O,
+        "scoreboard players set #st_lucifer %s 5" % O,
+        "scoreboard players operation #h_lucifer %s = @s rpg_bg_id" % O,
+        "function %s" % X("b/lucifer/set_pcd"),
         "tag @s add rpg.bg.luc_sacrifice",
+        "scoreboard players set #abyss_spawn rpg_lub 1",
+        "execute as @a at @s if dimension minecraft:overworld run function %s" % X("lucifer/grant_abyss_nofall"),
+        "function rpg:lufinal/cut/play {id:\"A\"}",
     ] + fx_lines("item_use", "lucifer", "ritual")
     fn("lucifer/use_ember", use_em)
+    fn("lucifer/grant_abyss_nofall", [
+        "execute if biome ~ ~ ~ rpg:abyss run return run function rpg:lucifer_boss/nofall/grant",
+        "execute if biome ~ ~ ~ rpg:abyss_pit run return run function rpg:lucifer_boss/nofall/grant",
+    ])
 
-    # 路西法终战胜利：消耗 7 枚余烬 + 首杀全服播报与称号
+    # 路西法终战胜利：只在胜利时消耗 7 枚余烬 + 首杀全服播报 U15、称号与传说武器「始与终」
     consume_7 = [
         "tag @s remove rpg.bg.luc_sacrifice",
     ] + [
         "clear @s minecraft:blaze_powder[minecraft:custom_data~{rpg_bg_ember:%d}] 1" % n for n in range(1, 8)
     ] + [
-        say_sys("@s", "撒旦出坑", "七枚七罪余烬在晨星坠落后化作飞灰。", ui.pillar(1)["lit"]),
+        say_sys("@s", "撒旦出坑", "七枚七罪余烬在艾斯卡顿陨落后化作飞灰。", ui.pillar(1)["lit"]),
     ]
     fn("lucifer/consume_embers", consume_7)
     fn("lucifer/on_victory_extra", [
-        "execute as @a[tag=rpg.bg.luc_sacrifice,distance=..64,limit=1] run function %s" % X("lucifer/consume_embers"),
-        "execute as @a[distance=..48,gamemode=!spectator,scores={rpg_bk_lucifer=1}] run function %s" % X("lucifer/first_kill_glory"),
+        "# 坑底半径 60 格，为站在 48..96 格内的参战者补上原质首杀记分（与 sephira/boss/lucifer 不重复）",
+        "execute as @a[tag=rpg.lub.part,distance=48.01..96,gamemode=!spectator] run function rpg:sephira/boss/cr_lucifer",
+        "execute as @a[tag=rpg.bg.luc_sacrifice,distance=..96,limit=1] run function %s" % X("lucifer/consume_embers"),
+        "scoreboard players set #fk_any %s 0" % O,
+        "execute as @a[distance=..96,gamemode=!spectator,scores={rpg_bk_lucifer=1}] run function %s" % X("lucifer/first_kill_glory"),
+        "execute if score #fk_any %s matches 1 run function rpg:lucifer_boss/fk/broadcast" % O,
     ])
     fn("lucifer/first_kill_glory", [
         "execute if entity @s[tag=rpg.t.morningstar] run return 0",
         "tag @s add rpg.t.morningstar",
-        say_host_bc("@a", "终战首杀", "在火山口击退了最终的路西法！获得称号【晨星终结者】。", ui.pillar(1)["lit"]),
+        "scoreboard players set #fk_any %s 1" % O,
+        "loot give @s loot rpg:lufinal/begin_end",
+        say_sys("@s", "终战首杀", "你在哈米吉多顿击败了艾斯卡顿！获得称号【晨星终结者】与传说武器「始与终」。", ui.pillar(1)["lit"]),
     ])
 
 

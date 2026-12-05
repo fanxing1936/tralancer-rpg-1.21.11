@@ -1,0 +1,80 @@
+{
+  "textures": {
+    "0": "rpg:item/satan_heart/atlas",
+    "particle": "rpg:item/satan_heart/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.88,
+        8.0,
+        8.0
+      ],
+      "to": [
+        8.36,
+        8.0,
+        8.24
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.2812,
+            0.3281,
+            6.2188,
+            0.375
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            6.2812,
+            0.375,
+            6.2188,
+            0.3281
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.64,
+        8.0,
+        7.76
+      ],
+      "to": [
+        8.12,
+        8.0,
+        8.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6.2812,
+            0.3281,
+            6.2187,
+            0.375
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            6.2813,
+            0.375,
+            6.2187,
+            0.3281
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

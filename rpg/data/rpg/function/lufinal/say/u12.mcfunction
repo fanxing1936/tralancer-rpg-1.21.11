@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"〖艾斯卡顿〗","color":"#A98BFF","bold":true,"italic":false},{"text":"  虚空池扩大到 ","color":"#9C9A94","bold":false,"italic":false},{"text":"$(n)","color":"#E070FF","bold":true,"italic":false},{"text":" 格——污染没有尽头","color":"#9C9A94","bold":false,"italic":false}]

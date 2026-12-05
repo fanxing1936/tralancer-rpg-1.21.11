@@ -4,8 +4,29 @@ scoreboard objectives add rpg_lub_c dummy
 scoreboard objectives add rpg_lub_s dummy
 scoreboard objectives add rpg_lub_k dummy
 scoreboard objectives add rpg_lub_j dummy
+scoreboard objectives add rpg_lub_b dummy
+scoreboard objectives add rpg_lub_t dummy
+scoreboard objectives add rpg_lub_st dummy
+scoreboard objectives add rpg_lub_sk dummy
+scoreboard objectives add rpg_lub_cd dummy
+scoreboard objectives add rpg_lub_mc dummy
+scoreboard objectives add rpg_lub_id dummy
+scoreboard objectives add rpg_lub_hp dummy
+scoreboard objectives add rpg_lub_stag dummy
+scoreboard objectives add rpg_lub_m2 dummy
+scoreboard objectives add rpg_lub_ap dummy
+scoreboard objectives add rpg_lub_vm dummy
+scoreboard objectives add rpg_lub_nf dummy
+scoreboard objectives add rpg_lub_ent dummy
+scoreboard objectives add rpg_lub_v dummy
+scoreboard objectives add rpg_lub_dd minecraft.custom:minecraft.damage_dealt
+scoreboard objectives add rpg_lub_dd0 dummy
+scoreboard objectives add rpg_lub_dead deathCount
+scoreboard objectives add rpg_lufinal dummy
+scoreboard objectives add rpg_luf_lord dummy
+scoreboard objectives add rpg_abyss dummy
+execute unless score #cut rpg_lufinal matches -2147483648.. run scoreboard players set #cut rpg_lufinal 0
 bossbar add rpg:lucifer_boss "路西法"
-# 粉色档的原版贴图已由教皇战改成全透明：只显示名字里的位图横幅。
 bossbar set rpg:lucifer_boss color pink
 bossbar set rpg:lucifer_boss style notched_10
 bossbar set rpg:lucifer_boss visible false

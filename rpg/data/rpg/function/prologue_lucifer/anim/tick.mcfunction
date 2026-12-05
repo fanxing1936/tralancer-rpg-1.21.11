@@ -16,3 +16,8 @@ execute if score @s rpg_prlu_anim matches 7 run return run function rpg:prologue
 execute if score @s rpg_prlu_anim matches 8 run return run function rpg:prologue_lucifer/anim/reach/tick
 execute if score @s rpg_prlu_anim matches 9 run return run function rpg:prologue_lucifer/anim/stomped/tick
 execute if score @s rpg_prlu_anim matches 10 run return run function rpg:prologue_lucifer/anim/pit_rise/tick
+execute if score @s rpg_prlu_anim matches 11 run return run function rpg:prologue_lucifer/anim/kneel_down/tick
+execute if score @s rpg_prlu_anim matches 12 run return run function rpg:prologue_lucifer/anim/kneel_idle/tick
+execute if score @s rpg_prlu_anim matches 13 run return run function rpg:prologue_lucifer/anim/kneel_up/tick
+execute if score @s rpg_prlu_anim matches 14 run return run function rpg:prologue_lucifer/anim/offer_power/tick
+execute if score @s rpg_prlu_anim matches 15 run return run function rpg:prologue_lucifer/anim/turn_away/tick

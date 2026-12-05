@@ -8,4 +8,5 @@ execute if score @s rpg_l2_t matches 48 run function rpg:lucifer_fight/ult/ring2
 execute if score @s rpg_l2_t matches 54 run function rpg:lucifer_fight/ult/ring3
 execute if score @s rpg_l2_t matches 68 run function rpg:lucifer_p2/play/jungleabomination_vineattackidle
 execute if score @s rpg_l2_t matches 80 run function rpg:lucifer_p2/play/jungleabomination_vineattacksucessful
+execute if score @s rpg_l2_t matches 80 run execute if entity @s[tag=rpg.lub] run function rpg:lucifer_boss/p2/ult_done
 execute if score @s rpg_l2_t matches 117 run function rpg:lucifer_fight/free

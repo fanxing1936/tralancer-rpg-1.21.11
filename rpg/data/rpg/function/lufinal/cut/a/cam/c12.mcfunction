@@ -1,0 +1,11 @@
+execute if score #ct rpg_lufinal matches 240 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.333 -180.00 -1.03
+execute if score #ct rpg_lufinal matches 241 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.284 -180.00 -1.09
+execute if score #ct rpg_lufinal matches 242 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.238 -180.00 -1.15
+execute if score #ct rpg_lufinal matches 243 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.193 -180.00 -1.20
+execute if score #ct rpg_lufinal matches 244 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.150 -180.00 -1.25
+execute if score #ct rpg_lufinal matches 245 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.109 -180.00 -1.30
+execute if score #ct rpg_lufinal matches 246 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.070 -180.00 -1.35
+execute if score #ct rpg_lufinal matches 247 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.034 -180.00 -1.39
+execute if score #ct rpg_lufinal matches 248 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~4.000 -180.00 -1.43
+execute if score #ct rpg_lufinal matches 249 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~3.966 -180.00 -1.47
+execute if score #ct rpg_lufinal matches 250 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~2.500 ~3.932 -180.00 -1.51

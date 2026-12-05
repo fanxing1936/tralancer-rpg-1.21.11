@@ -29,6 +29,12 @@ def configured_mob(ref):
     walking = {"idle", "walk", "run"} | RIB_LOCOMOTION
     clips = [(row["clip"], 2 if row["clip"] in walking else 1, row["loop"])
              for row in cfg["clips"]]
+    # 路西法终战场 D 的两段（GPT 2026-12-05 补在 .bbmodel 里，model_config 没登记）：举起巨型脊骨（停在末帧）、往下掷
+    have = {name for name, _, _ in clips}
+    doc = json.loads((ref / f"{KEY}.bbmodel").read_text(encoding="utf-8"))
+    clips += [(a["name"].removeprefix("animation."), 1, False) for a in doc["animations"]
+              if a["name"].removeprefix("animation.") in ("raise_spine", "throw_down")
+              and a["name"].removeprefix("animation.") not in have]
     if not (SPINE_CLIPS | RIB_CLIPS).issubset(name for name, _, _ in clips):
         raise ValueError("Michael needs locomotion and the original attack sequence for each loadout")
     if not set(WEAPONS).issubset(row["name"] for row in parts):
@@ -38,6 +44,7 @@ def configured_mob(ref):
               seat=2.0, tag=TAG, score="rpg_mis", clips=clips,
               model_scale=cfg["model_scale"], face_rotation=True, tick_rounding="ceil")
     mob.turn = cfg.get("turn", 0)
+    mob.hold_clips = {"raise_spine"}
     parts = dungeons_variant.fold(mob, parts, cfg.get("merge", {}))
     mob.parts = [(row["name"], row["bones"]) for row in parts]
     return mob

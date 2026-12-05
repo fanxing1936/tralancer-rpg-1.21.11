@@ -1,0 +1,10 @@
+execute positioned ~ ~1.5 ~ rotated -180.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated -144.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated -108.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated -72.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated -36.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated 0.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated 36.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated 72.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated 108.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt
+execute positioned ~ ~1.5 ~ rotated 144.0 0 run function rpg:lucifer_boss/p4/pinwheel/spawn_bolt

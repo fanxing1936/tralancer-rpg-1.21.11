@@ -1,0 +1,233 @@
+{
+  "key": "satan_heart",
+  "model_scale": 7.194918902795097,
+  "height_blocks": 1.2383874493580056,
+  "source_height_cm": 143.4331025928259,
+  "unit_scale_java_pixels_per_ue_cm": 0.0192,
+  "source_origin_offset_pixels": [
+    0,
+    0.6121329426045017,
+    0
+  ],
+  "source_origin_reason": "Uniform coordinate-basis translation grounds source idle first visible sole; original animation channel values unchanged",
+  "common_blocks_per_source_cm": 0.008633902683354115,
+  "source": {
+    "mesh": "Dungeons/Content/Actors/Characters/Enemies/PerfectForm/ImperfectForm/SK_ImperfectForm",
+    "export_root": "\\\\?\\D:\\agent\\dungeons_extract\\upgrade\\satan_heart"
+  },
+  "merge": {},
+  "display_parts": 32,
+  "clips": [
+    {
+      "clip": "idle",
+      "source": "ImperfectForm_Idle",
+      "seconds": 4.5416665,
+      "loop": true,
+      "ticks": 91,
+      "max_bone_error_px": 0.17568992255328805,
+      "max_vertex_error_px": 0.1913155477261746,
+      "notifies": [],
+      "max_combined_error_px": 0.1515124982745648
+    },
+    {
+      "clip": "walk",
+      "source": "ImperfectForm_Walk",
+      "seconds": 1.0833334,
+      "loop": true,
+      "ticks": 22,
+      "max_bone_error_px": 0.1748218881674559,
+      "max_vertex_error_px": 0.19523616430655905,
+      "notifies": [
+        [
+          0.0463,
+          "PlaySound",
+          "AnimNotify_DungeonsPlaySound"
+        ],
+        [
+          0.2113,
+          "PlaySound",
+          "AnimNotify_DungeonsPlaySound"
+        ]
+      ],
+      "max_combined_error_px": 0.15820850230117137
+    },
+    {
+      "clip": "pounce",
+      "source": "original custom choreography, not a recovered Dungeons clip",
+      "seconds": 0.9,
+      "loop": false,
+      "mode": "once",
+      "ticks": 18,
+      "notifies": []
+    },
+    {
+      "clip": "burrow",
+      "source": "original custom choreography, not a recovered Dungeons clip",
+      "seconds": 1.5,
+      "loop": false,
+      "mode": "hold",
+      "ticks": 30,
+      "notifies": []
+    },
+    {
+      "clip": "emerge",
+      "source": "original custom choreography, not a recovered Dungeons clip",
+      "seconds": 2,
+      "loop": false,
+      "mode": "once",
+      "ticks": 40,
+      "notifies": []
+    },
+    {
+      "clip": "stagger",
+      "source": "original custom choreography, not a recovered Dungeons clip",
+      "seconds": 4,
+      "loop": true,
+      "mode": "loop",
+      "ticks": 80,
+      "notifies": []
+    }
+  ],
+  "eyes_top_to_bottom": [
+    {
+      "bone": "eye_left_02",
+      "source": "derived control over ORIGINAL source eye faces, no invented eye geometry",
+      "source_triangle_indices": [
+        1630,
+        1631,
+        1632,
+        1633
+      ],
+      "source_surface_ids": [
+        800,
+        801
+      ],
+      "source_uv_island_bbox": [
+        86,
+        21,
+        90,
+        25
+      ],
+      "parent": "satan_heart_j_head_060",
+      "elements": [
+        "bd93041a-162e-5bbe-83bf-62d2442f64b3",
+        "9b88d459-e5f0-5bbe-b5de-348a937b3c5f"
+      ],
+      "local_center": [
+        -1.079999885559082,
+        0.6250389330945263,
+        0.9495337172926716
+      ],
+      "rest_world_center": [
+        -1.079999885559082,
+        1.561666834282358,
+        -0.012905859053134917
+      ]
+    },
+    {
+      "bone": "eye_right_01",
+      "source": "derived control over ORIGINAL source eye faces, no invented eye geometry",
+      "source_triangle_indices": [
+        1634,
+        1635,
+        1636,
+        1637
+      ],
+      "source_surface_ids": [
+        802,
+        803
+      ],
+      "source_uv_island_bbox": [
+        86,
+        21,
+        90,
+        25
+      ],
+      "parent": "satan_heart_j_head_060",
+      "elements": [
+        "7c49f5d8-5a0f-515c-9cfc-1da4bd06aa70",
+        "64918bf0-86df-5e1e-a572-c689f81db53d"
+      ],
+      "local_center": [
+        1.0800000572204587,
+        0.6250389330945263,
+        0.9495337172926716
+      ],
+      "rest_world_center": [
+        1.0800000572204587,
+        1.561666834282358,
+        -0.012905859053134917
+      ]
+    }
+  ],
+  "eye_bones": [
+    "eye_left_02",
+    "eye_right_01"
+  ],
+  "conversion": {
+    "name": "satan_heart",
+    "source_mesh_sha256": "758177698ca9dc5d6de14215df7c444945f011b2cd218f5c1d1df65d353944cd",
+    "triangles": 1658,
+    "all_triangles_covered_once": true,
+    "bones": 24,
+    "plane_groups": 66,
+    "display_parts": 32,
+    "elements": 828,
+    "direct_uv_elements": 646,
+    "baked_elements": 165,
+    "glow_groups": 23,
+    "textures": {
+      "MI_PerfectForm_Linear_Gradient": 0,
+      "MI_PerfectForm_Glow_2": 1,
+      "MI_PerfectForm_Glow": 2,
+      "MI_ImPerfectForm": 3
+    },
+    "atlas": [
+      1024,
+      1024
+    ],
+    "source_conversion_display_parts": 30,
+    "derived_eye_parts": 2
+  },
+  "rebuild": "python _tools/satan_heart_dungeons_ref/rebuild.py; imports unchanged dungeons_models/generic conversion APIs, because shared CLI has no new-key registration.",
+  "custom_animation_metadata": {
+    "sample_hz": 120,
+    "channels": [
+      "rotation",
+      "position"
+    ],
+    "burrow_root_down_model_units": 9.520039821104291,
+    "burrow_root_down_blocks": 4.280994654014082,
+    "emerge_idle_hold_seconds": 0.5,
+    "stagger_crack_groups": [
+      "satan_heart_j_spine_02_050",
+      "satan_heart_j_spine_03_049",
+      "satan_heart_j_spine_04_048",
+      "satan_heart_j_spine_05_047",
+      "satan_heart_j_spine_06_046",
+      "satan_heart_j_spine_07_051",
+      "satan_heart_j_spine_08_043",
+      "satan_heart_j_spine_09_045",
+      "satan_heart_j_spine_10_044",
+      "satan_heart_j_spine_11_042",
+      "satan_heart_j_spine_12_041",
+      "satan_heart_j_spine_13_040",
+      "satan_heart_j_spine_14_039",
+      "satan_heart_j_spine_15_059",
+      "satan_heart_j_spine_16_058"
+    ],
+    "source_idle_endpoint_protection": true,
+    "source_idle_surface_min_y_model_units": 1.1102230246251565e-16,
+    "ground_taper_seconds": 0.05
+  },
+  "combined_animation_audit": {
+    "file": "validation/interpolation_refined/final-audit.json",
+    "max_error_visual_pixels": 0.15820850230117137,
+    "sample_hz": 120,
+    "offsetC_identical_both_sides": [
+      0.0,
+      0.6121329426045017,
+      0.0
+    ]
+  }
+}

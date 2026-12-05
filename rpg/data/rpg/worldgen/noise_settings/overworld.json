@@ -1,5 +1,5 @@
 {
- "aquifers_enabled": false,
+ "aquifers_enabled": true,
  "default_block": {
   "Name": "minecraft:stone"
  },
@@ -46,10 +46,24 @@
     }
    }
   },
-  "fluid_level_floodedness": 0.0,
+  "fluid_level_floodedness": {
+   "type": "minecraft:range_choice",
+   "input": "rpg:overworld/abyss_d2",
+   "min_inclusive": 0.0,
+   "max_exclusive": 0.031684,
+   "when_in_range": -1.0,
+   "when_out_of_range": 1.0
+  },
   "fluid_level_spread": 0.0,
   "lava": 0.0,
-  "preliminary_surface_level": -64.0,
+  "preliminary_surface_level": {
+   "type": "minecraft:range_choice",
+   "input": "rpg:overworld/abyss_d2",
+   "min_inclusive": 0.0,
+   "max_exclusive": 0.0361,
+   "when_in_range": 83.0,
+   "when_out_of_range": -64.0
+  },
   "ridges": "rpg:overworld/weird",
   "temperature": "rpg:overworld/temp_biome",
   "vegetation": "rpg:overworld/hum_biome",
@@ -105,6 +119,2882 @@
      "result_state": {
       "Name": "minecraft:bedrock"
      }
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "if_true": {
+     "type": "minecraft:biome",
+     "biome_is": [
+      "rpg:abyss",
+      "rpg:abyss_pit"
+     ]
+    },
+    "then_run": {
+     "type": "minecraft:sequence",
+     "sequence": [
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+         "rpg:abyss_pit"
+        ]
+       },
+       "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:stone_depth",
+           "offset": 0,
+           "add_surface_depth": false,
+           "secondary_depth_range": 0,
+           "surface_type": "floor"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:not",
+            "invert": {
+             "type": "minecraft:steep"
+            }
+           },
+           "then_run": {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:not",
+             "invert": {
+              "type": "minecraft:y_above",
+              "anchor": {
+               "absolute": -37
+              },
+              "surface_depth_multiplier": 0,
+              "add_stone_depth": false
+             }
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_a",
+                "min_threshold": 0.38,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:gravel"
+                }
+               }
+              },
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_b",
+                "min_threshold": 0.45,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:soul_soil"
+                }
+               }
+              },
+              {
+               "type": "minecraft:sequence",
+               "sequence": [
+                {
+                 "type": "minecraft:condition",
+                 "if_true": {
+                  "type": "minecraft:noise_threshold",
+                  "noise": "rpg:ow/s_a",
+                  "min_threshold": 0.3,
+                  "max_threshold": 9.0
+                 },
+                 "then_run": {
+                  "type": "minecraft:block",
+                  "result_state": {
+                   "Name": "minecraft:coarse_dirt"
+                  }
+                 }
+                },
+                {
+                 "type": "minecraft:condition",
+                 "if_true": {
+                  "type": "minecraft:noise_threshold",
+                  "noise": "rpg:ow/s_b",
+                  "min_threshold": 0.42,
+                  "max_threshold": 9.0
+                 },
+                 "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                   "type": "minecraft:water",
+                   "offset": -1,
+                   "surface_depth_multiplier": 0,
+                   "add_stone_depth": false
+                  },
+                  "then_run": {
+                   "type": "minecraft:block",
+                   "result_state": {
+                    "Name": "minecraft:grass_block",
+                    "Properties": {
+                     "snowy": "false"
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "type": "minecraft:sequence",
+                 "sequence": [
+                  {
+                   "type": "minecraft:condition",
+                   "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "rpg:ow/s_c",
+                    "min_threshold": 0.0,
+                    "max_threshold": 9.0
+                   },
+                   "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                     {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                       "type": "minecraft:noise_threshold",
+                       "noise": "rpg:ow/s_b",
+                       "min_threshold": 0.0,
+                       "max_threshold": 9.0
+                      },
+                      "then_run": {
+                       "type": "minecraft:block",
+                       "result_state": {
+                        "Name": "minecraft:muddy_mangrove_roots",
+                        "Properties": {
+                         "axis": "y"
+                        }
+                       }
+                      }
+                     },
+                     {
+                      "type": "minecraft:block",
+                      "result_state": {
+                       "Name": "minecraft:mud"
+                      }
+                     }
+                    ]
+                   }
+                  },
+                  {
+                   "type": "minecraft:sequence",
+                   "sequence": [
+                    {
+                     "type": "minecraft:condition",
+                     "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "rpg:ow/s_b",
+                      "min_threshold": 0.0,
+                      "max_threshold": 9.0
+                     },
+                     "then_run": {
+                      "type": "minecraft:block",
+                      "result_state": {
+                       "Name": "minecraft:mud"
+                      }
+                     }
+                    },
+                    {
+                     "type": "minecraft:block",
+                     "result_state": {
+                      "Name": "minecraft:muddy_mangrove_roots",
+                      "Properties": {
+                       "axis": "y"
+                      }
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:stone_depth",
+           "offset": 0,
+           "add_surface_depth": false,
+           "secondary_depth_range": 0,
+           "surface_type": "floor"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:not",
+            "invert": {
+             "type": "minecraft:steep"
+            }
+           },
+           "then_run": {
+            "type": "minecraft:sequence",
+            "sequence": [
+             {
+              "type": "minecraft:condition",
+              "if_true": {
+               "type": "minecraft:noise_threshold",
+               "noise": "rpg:ow/s_a",
+               "min_threshold": 0.1,
+               "max_threshold": 9.0
+              },
+              "then_run": {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             },
+             {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:gravel"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:stone_depth",
+           "offset": 0,
+           "add_surface_depth": true,
+           "secondary_depth_range": 0,
+           "surface_type": "floor"
+          },
+          "then_run": {
+           "type": "minecraft:condition",
+           "if_true": {
+            "type": "minecraft:not",
+            "invert": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -37
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            }
+           },
+           "then_run": {
+            "type": "minecraft:sequence",
+            "sequence": [
+             {
+              "type": "minecraft:condition",
+              "if_true": {
+               "type": "minecraft:noise_threshold",
+               "noise": "rpg:ow/s_b",
+               "min_threshold": 0.2,
+               "max_threshold": 9.0
+              },
+              "then_run": {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:soul_soil"
+               }
+              }
+             },
+             {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:coarse_dirt"
+              }
+             }
+            ]
+           }
+          }
+         },
+         {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 75
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 70
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 64
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:cobbled_deepslate"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 59
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:blackstone"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 52
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 46
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:basalt",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 41
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 35
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:smooth_basalt"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 30
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 23
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:blackstone"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 18
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 12
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:cobbled_deepslate"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 6
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": 1
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:basalt",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -5
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -10
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:blackstone"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -16
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -23
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:smooth_basalt"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -28
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:tuff"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:y_above",
+             "anchor": {
+              "absolute": -34
+             },
+             "surface_depth_multiplier": 0,
+             "add_stone_depth": false
+            },
+            "then_run": {
+             "type": "minecraft:sequence",
+             "sequence": [
+              {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "rpg:ow/s_c",
+                "min_threshold": 0.5,
+                "max_threshold": 9.0
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:cobbled_deepslate"
+                }
+               }
+              },
+              {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:deepslate",
+                "Properties": {
+                 "axis": "y"
+                }
+               }
+              }
+             ]
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:steep"
+       },
+       "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 75
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 70
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:tuff"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 64
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 59
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:blackstone"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 52
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 46
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:basalt",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 41
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:tuff"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 35
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:smooth_basalt"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 30
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 23
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:blackstone"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 18
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:tuff"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 12
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 6
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": 1
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:basalt",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -5
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:tuff"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -10
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:blackstone"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -16
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -23
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:smooth_basalt"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -28
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:tuff"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:y_above",
+           "anchor": {
+            "absolute": -34
+           },
+           "surface_depth_multiplier": 0,
+           "add_stone_depth": false
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_c",
+              "min_threshold": 0.5,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:cobbled_deepslate"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:deepslate",
+              "Properties": {
+               "axis": "y"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:block",
+          "result_state": {
+           "Name": "minecraft:deepslate",
+           "Properties": {
+            "axis": "y"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 0,
+        "add_surface_depth": false,
+        "secondary_depth_range": 0,
+        "surface_type": "floor"
+       },
+       "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+         {
+          "type": "minecraft:condition",
+          "if_true": {
+           "type": "minecraft:not",
+           "invert": {
+            "type": "minecraft:y_above",
+            "anchor": {
+             "absolute": 64
+            },
+            "surface_depth_multiplier": 0,
+            "add_stone_depth": false
+           }
+          },
+          "then_run": {
+           "type": "minecraft:sequence",
+           "sequence": [
+            {
+             "type": "minecraft:condition",
+             "if_true": {
+              "type": "minecraft:noise_threshold",
+              "noise": "rpg:ow/s_a",
+              "min_threshold": 0.1,
+              "max_threshold": 9.0
+             },
+             "then_run": {
+              "type": "minecraft:block",
+              "result_state": {
+               "Name": "minecraft:tuff"
+              }
+             }
+            },
+            {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:gravel"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_a",
+             "min_threshold": 0.38,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:gravel"
+             }
+            }
+           },
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_b",
+             "min_threshold": 0.45,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:soul_soil"
+             }
+            }
+           },
+           {
+            "type": "minecraft:sequence",
+            "sequence": [
+             {
+              "type": "minecraft:condition",
+              "if_true": {
+               "type": "minecraft:noise_threshold",
+               "noise": "rpg:ow/s_a",
+               "min_threshold": 0.3,
+               "max_threshold": 9.0
+              },
+              "then_run": {
+               "type": "minecraft:block",
+               "result_state": {
+                "Name": "minecraft:coarse_dirt"
+               }
+              }
+             },
+             {
+              "type": "minecraft:condition",
+              "if_true": {
+               "type": "minecraft:noise_threshold",
+               "noise": "rpg:ow/s_b",
+               "min_threshold": 0.42,
+               "max_threshold": 9.0
+              },
+              "then_run": {
+               "type": "minecraft:condition",
+               "if_true": {
+                "type": "minecraft:water",
+                "offset": -1,
+                "surface_depth_multiplier": 0,
+                "add_stone_depth": false
+               },
+               "then_run": {
+                "type": "minecraft:block",
+                "result_state": {
+                 "Name": "minecraft:grass_block",
+                 "Properties": {
+                  "snowy": "false"
+                 }
+                }
+               }
+              }
+             },
+             {
+              "type": "minecraft:sequence",
+              "sequence": [
+               {
+                "type": "minecraft:condition",
+                "if_true": {
+                 "type": "minecraft:noise_threshold",
+                 "noise": "rpg:ow/s_c",
+                 "min_threshold": 0.0,
+                 "max_threshold": 9.0
+                },
+                "then_run": {
+                 "type": "minecraft:sequence",
+                 "sequence": [
+                  {
+                   "type": "minecraft:condition",
+                   "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "rpg:ow/s_b",
+                    "min_threshold": 0.0,
+                    "max_threshold": 9.0
+                   },
+                   "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": {
+                     "Name": "minecraft:muddy_mangrove_roots",
+                     "Properties": {
+                      "axis": "y"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "type": "minecraft:block",
+                   "result_state": {
+                    "Name": "minecraft:mud"
+                   }
+                  }
+                 ]
+                }
+               },
+               {
+                "type": "minecraft:sequence",
+                "sequence": [
+                 {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                   "type": "minecraft:noise_threshold",
+                   "noise": "rpg:ow/s_b",
+                   "min_threshold": 0.0,
+                   "max_threshold": 9.0
+                  },
+                  "then_run": {
+                   "type": "minecraft:block",
+                   "result_state": {
+                    "Name": "minecraft:mud"
+                   }
+                  }
+                 },
+                 {
+                  "type": "minecraft:block",
+                  "result_state": {
+                   "Name": "minecraft:muddy_mangrove_roots",
+                   "Properties": {
+                    "axis": "y"
+                   }
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "minecraft:condition",
+       "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 0,
+        "add_surface_depth": true,
+        "secondary_depth_range": 0,
+        "surface_type": "floor"
+       },
+       "then_run": {
+        "type": "minecraft:block",
+        "result_state": {
+         "Name": "minecraft:dirt"
+        }
+       }
+      },
+      {
+       "type": "minecraft:sequence",
+       "sequence": [
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 75
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 70
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 64
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:cobbled_deepslate"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 59
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:blackstone"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 52
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 46
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:basalt",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 41
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 35
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:smooth_basalt"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 30
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 23
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:blackstone"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 18
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 12
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:cobbled_deepslate"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 6
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": 1
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:basalt",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -5
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -10
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:blackstone"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -16
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -23
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:smooth_basalt"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -28
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:tuff"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:condition",
+         "if_true": {
+          "type": "minecraft:y_above",
+          "anchor": {
+           "absolute": -34
+          },
+          "surface_depth_multiplier": 0,
+          "add_stone_depth": false
+         },
+         "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+           {
+            "type": "minecraft:condition",
+            "if_true": {
+             "type": "minecraft:noise_threshold",
+             "noise": "rpg:ow/s_c",
+             "min_threshold": 0.5,
+             "max_threshold": 9.0
+            },
+            "then_run": {
+             "type": "minecraft:block",
+             "result_state": {
+              "Name": "minecraft:cobbled_deepslate"
+             }
+            }
+           },
+           {
+            "type": "minecraft:block",
+            "result_state": {
+             "Name": "minecraft:deepslate",
+             "Properties": {
+              "axis": "y"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "minecraft:block",
+         "result_state": {
+          "Name": "minecraft:deepslate",
+          "Properties": {
+           "axis": "y"
+          }
+         }
+        }
+       ]
+      }
+     ]
     }
    },
    {

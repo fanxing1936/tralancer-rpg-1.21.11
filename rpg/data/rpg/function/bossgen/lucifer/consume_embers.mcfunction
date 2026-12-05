@@ -6,4 +6,4 @@ clear @s minecraft:blaze_powder[minecraft:custom_data~{rpg_bg_ember:4}] 1
 clear @s minecraft:blaze_powder[minecraft:custom_data~{rpg_bg_ember:5}] 1
 clear @s minecraft:blaze_powder[minecraft:custom_data~{rpg_bg_ember:6}] 1
 clear @s minecraft:blaze_powder[minecraft:custom_data~{rpg_bg_ember:7}] 1
-tellraw @s ["",{"text":"〖撒旦出坑〗","color":"#5FD68C","bold":true,"italic":false},{"text":"  七枚七罪余烬在晨星坠落后化作飞灰。","color":"#9C9A94","bold":false,"italic":false}]
+tellraw @s ["",{"text":"〖撒旦出坑〗","color":"#5FD68C","bold":true,"italic":false},{"text":"  七枚七罪余烬在艾斯卡顿陨落后化作飞灰。","color":"#9C9A94","bold":false,"italic":false}]

@@ -1,0 +1,6 @@
+data modify entity @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] teleport_duration set value 0
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~45.000 ~30.000 ~-0.000 90.00 12.53
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run summon minecraft:text_display ~ ~2 ~ {Tags:["rpg.luf.fx","rpg.luf.fxnew"],text:{text:"",font:"rpg:lufinal_fx",color:"#A98BFF"},background:0,billboard:"center",brightness:{sky:15,block:15},teleport_duration:1,interpolation_duration:3,view_range:8f,transformation:{translation:[0f,60f,0f],left_rotation:[0f,0f,0f,1f],scale:[20f,20f,20f],right_rotation:[0f,0f,0f,1f]}}
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run scoreboard players set @e[tag=rpg.luf.fxnew] rpg_luf_life 12
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run scoreboard players set @e[tag=rpg.luf.fxnew] rpg_luf_kd 17
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run tag @e[tag=rpg.luf.fxnew] remove rpg.luf.fxnew

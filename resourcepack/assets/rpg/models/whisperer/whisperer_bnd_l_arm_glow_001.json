@@ -1,0 +1,80 @@
+{
+  "textures": {
+    "0": "rpg:item/whisperer/atlas",
+    "particle": "rpg:item/whisperer/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        8.0,
+        8.0,
+        7.9942
+      ],
+      "to": [
+        8.1158,
+        8.1158,
+        8.0058
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0625,
+            0.0,
+            8.0,
+            0.0625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            8.0625,
+            0.0625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.8842,
+        7.8842,
+        7.9942
+      ],
+      "to": [
+        8.0,
+        8.0,
+        8.0058
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.0,
+            8.0625,
+            0.0625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            8.0625,
+            0.0,
+            8.125,
+            0.0625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "textures": {
+    "0": "rpg:item/leaper/atlas",
+    "particle": "rpg:item/leaper/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5733,
+        8.5143,
+        7.5123
+      ],
+      "to": [
+        8.4267,
+        8.5143,
+        8.4877
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.9688,
+            2.7188,
+            3.1875,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            3.1875,
+            2.7188,
+            2.9687,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.5733,
+        7.4857,
+        7.5123
+      ],
+      "to": [
+        8.4267,
+        7.4857,
+        8.4877
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3.5938,
+            2.7188,
+            3.375,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            3.375,
+            2.7188,
+            3.5938,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.5733,
+        7.4857,
+        7.5123
+      ],
+      "to": [
+        8.4267,
+        8.5143,
+        7.5123
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.1875,
+            2.5625,
+            3.375,
+            2.7188
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            3.1875,
+            2.7187,
+            3.375,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        8.4267,
+        7.4857,
+        7.5123
+      ],
+      "to": [
+        8.4267,
+        8.5143,
+        8.4877
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2.9375,
+            2.4688,
+            2.6875,
+            2.7188
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            2.6875,
+            2.4687,
+            2.9375,
+            2.7188
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.5733,
+        7.4857,
+        8.4877
+      ],
+      "to": [
+        8.4267,
+        8.5143,
+        8.4877
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.7813,
+            2.5625,
+            3.5937,
+            2.7188
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            3.7813,
+            2.7187,
+            3.5937,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.5733,
+        7.4857,
+        7.5123
+      ],
+      "to": [
+        7.5733,
+        8.5143,
+        8.4877
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3.375,
+            2.375,
+            3.5937,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            3.5938,
+            2.375,
+            3.375,
+            2.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

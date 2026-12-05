@@ -1,0 +1,1 @@
+tellraw @s ["",{"text":"〖知善恶树〗","color":"#5FD68C","bold":true,"italic":false},{"text":"  ","color":"#9C9A94","bold":false,"italic":false},{"text":"嫉妒","color":"#4F9EF0","bold":true,"italic":false},{"text":"之果熟了——三下打掉它","color":"#9C9A94","bold":false,"italic":false}]

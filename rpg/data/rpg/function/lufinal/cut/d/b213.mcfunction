@@ -1,0 +1,2 @@
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:dust{color:[0.75,0.95,0.45],scale:2.4} ~-29.39 ~11.66 ~-21.67 0.4 0.4 0.4 0 10 force @a[tag=rpg.luf.cut]
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:dust{color:[1.0,0.85,0.35],scale:2.0} ~-26.45 ~12.66 ~-19.50 0.4 0.4 0.4 0 6 force @a[tag=rpg.luf.cut]

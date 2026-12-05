@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:flat_cache",
+ "argument": {
+  "type": "minecraft:add",
+  "argument1": {
+   "type": "minecraft:square",
+   "argument": {
+    "type": "minecraft:add",
+    "argument1": "rpg:overworld/x",
+    "argument2": -2.44
+   }
+  },
+  "argument2": {
+   "type": "minecraft:square",
+   "argument": {
+    "type": "minecraft:add",
+    "argument1": "rpg:overworld/z",
+    "argument2": -1.71
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 kill @e[type=minecraft:marker,tag=rpg.bg.drop.lucifer]
 scoreboard players operation #chk_lair rpg_bg = #lair_lucifer rpg_bg
-function rpg:bossgen/flat/find_volcano
+function rpg:bossgen/flat/find_abyss
 execute if score #fok rpg_bg matches 1 run return run function rpg:bossgen/b/lucifer/omen_begin
 scoreboard players add #retry_lucifer rpg_bg 1
 execute if score #retry_lucifer rpg_bg matches 3.. run return run function rpg:bossgen/b/lucifer/place_abort

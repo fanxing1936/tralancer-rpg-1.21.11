@@ -1,5 +1,5 @@
 # 携圣器亲历这一招，记下一份不可重复的罪证。
-execute at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/4_4
+execute if entity @s[tag=rpg.advent] at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/4_4
 execute at @s as @e[tag=rpg.unit.f,distance=..14] run function rpg:hud/demon/m19
 # 腐宴 —— 宴席先腐烂，宾客才知道自己已经坐在盘中。
 playsound minecraft:entity.generic.eat hostile @a[distance=..32] ~ ~ ~ 1 0.45

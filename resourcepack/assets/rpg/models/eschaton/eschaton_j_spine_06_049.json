@@ -1,0 +1,192 @@
+{
+  "textures": {
+    "0": "rpg:item/eschaton/atlas",
+    "particle": "rpg:item/eschaton/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.2535,
+        7.1549,
+        8.5571
+      ],
+      "to": [
+        8.7465,
+        8.8451,
+        8.5571
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.3828,
+            0.039,
+            2.2501,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            2.2501,
+            0.039,
+            2.3828,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.2535,
+        8.8451,
+        7.4429
+      ],
+      "to": [
+        8.7465,
+        8.8451,
+        8.5571
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.3828,
+            0.0859,
+            2.2501,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            2.3828,
+            0.1873,
+            2.2501,
+            0.0859
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.2535,
+        7.1549,
+        7.4429
+      ],
+      "to": [
+        7.2535,
+        8.8451,
+        8.5571
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2.3984,
+            0.1873,
+            2.2501,
+            0.0859
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            2.3984,
+            0.0859,
+            2.2501,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.2535,
+        7.1549,
+        7.4429
+      ],
+      "to": [
+        8.7465,
+        7.1549,
+        8.5571
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2.3828,
+            0.1873,
+            2.2501,
+            0.0859
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            2.3828,
+            0.0859,
+            2.2501,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        8.7465,
+        7.1549,
+        7.4429
+      ],
+      "to": [
+        8.7465,
+        8.8451,
+        8.5571
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2.3984,
+            0.0859,
+            2.2501,
+            0.1873
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            2.3984,
+            0.1873,
+            2.2501,
+            0.0859
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

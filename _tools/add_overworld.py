@@ -26,10 +26,30 @@ def hook_load(rpg, entry):
         fh.write("\n")
 
 
+def abyss_fns(rpg):
+    """无底坑坑心坐标（世界生成写死）：BOSS 生成直接定位到这里，不用现场搜索。"""
+    cx, cz = int(round(OW.ABYSS[0] * 1000)), int(round(OW.ABYSS[1] * 1000))
+    fr, rr, br = (int(round(v * 1000)) for v in (OW.AB_FLOOR, OW.AB_RIM, OW.AB_BIO))
+    lines = ["# 无底坑（rpg:abyss / rpg:abyss_pit）坑心：站在坑底正中的坐标。由 add_overworld.py 按 overworld_world.ABYSS 生成，别手改",
+             "data modify storage rpg:abyss center set value {x:%d,y:%d,z:%d,floor_r:%d,rim_r:%d,biome_r:%d}" % (cx, OW.AB_FLOOR_Y, cz, fr, rr, br),
+             "scoreboard objectives add rpg_abyss dummy",
+             "scoreboard players set #cx rpg_abyss %d" % cx, "scoreboard players set #cy rpg_abyss %d" % OW.AB_FLOOR_Y,
+             "scoreboard players set #cz rpg_abyss %d" % cz, "scoreboard players set #floor_r rpg_abyss %d" % fr]
+    p = os.path.join(rpg, "data", NS, "function", "abyss", "const.mcfunction")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with io.open(p, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    # 管理员测试用：传送到坑心
+    with io.open(os.path.join(rpg, "data", NS, "function", "abyss", "tp_center.mcfunction"), "w", encoding="utf-8") as fh:
+        fh.write("# 管理员测试：传送到无底坑坑底正中\nexecute in minecraft:overworld run tp @s %d.5 %d %d.5\n" % (cx, OW.AB_FLOOR_Y, cz))
+
+
 def main(rpg, rp=None):
     n = OW.write(rpg)
     hook_load(rpg, "%s:overworld/border" % NS)
-    msg = "overworld: %d worldgen files + grove templates; load hooks rpg:overworld/border" % n
+    abyss_fns(rpg)
+    hook_load(rpg, "%s:abyss/const" % NS)
+    msg = "overworld: %d worldgen files + grove templates; load hooks rpg:overworld/border, rpg:abyss/const" % n
     if rp:
         import overworld_trees, mc_env
         overworld_trees.yellow_leaves(rp, mc_env.JAR)

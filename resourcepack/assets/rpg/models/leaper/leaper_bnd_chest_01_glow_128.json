@@ -1,0 +1,80 @@
+{
+  "textures": {
+    "0": "rpg:item/leaper/atlas",
+    "particle": "rpg:item/leaper/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.9379,
+        6.72,
+        7.1579
+      ],
+      "to": [
+        8.0621,
+        8.183,
+        7.1694
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.2812,
+            5.3125,
+            4.9062,
+            5.3438
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4.9062,
+            5.3125,
+            5.2812,
+            5.3438
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.9382,
+        7.2076,
+        8.8306
+      ],
+      "to": [
+        8.0615,
+        9.28,
+        8.8421
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.9688,
+            5.3125,
+            6.4375,
+            5.3438
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            6.4375,
+            5.3125,
+            6.9688,
+            5.3438
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

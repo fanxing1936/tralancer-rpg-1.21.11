@@ -1,0 +1,306 @@
+{
+ "model_scale": 7.194918902795097,
+ "height_blocks": 2.4279942216020967,
+ "source_height_cm": 281.21630630412255,
+ "turn": 0,
+ "merge": {},
+ "held_bone": null,
+ "attachments": [],
+ "source": {
+  "mesh": "Dungeons/Content/Actors/Characters/Enemies/Leaper/SK_Leaper_02",
+  "export_root": "D:\\agent\\dungeons_extract\\upgrade\\leaper"
+ },
+ "clips": [
+  {
+   "clip": "Leaper_basicAttack",
+   "source": "Leaper_basicAttack",
+   "seconds": 1.3333334,
+   "loop": false,
+   "ticks": 27,
+   "max_bone_error_px": 0.12934141703763274,
+   "max_vertex_error_px": 0.15748130214744102,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.16870682778807053,
+   "final_total_source_error_px": 0.6539761179487039
+  },
+  {
+   "clip": "Leaper_Charge",
+   "source": "Leaper_Charge",
+   "seconds": 1.2083334,
+   "loop": false,
+   "ticks": 25,
+   "max_bone_error_px": 0.17781638376803216,
+   "max_vertex_error_px": 0.19325432516213156,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.19585483186153027,
+   "final_total_source_error_px": 3.501629863277444
+  },
+  {
+   "clip": "Leaper_FollowUpAttack_FirstHit",
+   "source": "Leaper_FollowUpAttack_FirstHit",
+   "seconds": 0.625,
+   "loop": false,
+   "ticks": 13,
+   "max_bone_error_px": 0.12158705860718852,
+   "max_vertex_error_px": 0.14448272595295122,
+   "notifies": [],
+   "final_authored_interpolation_component_px": 0.19326091450014865,
+   "final_total_source_error_px": 0.5855584622543968
+  },
+  {
+   "clip": "Leaper_FollowUpAttack_secondHit",
+   "source": "Leaper_FollowUpAttack_secondHit",
+   "seconds": 1.1666666,
+   "loop": false,
+   "ticks": 24,
+   "max_bone_error_px": 0.15241358091184565,
+   "max_vertex_error_px": 0.18554467845865846,
+   "notifies": [],
+   "final_authored_interpolation_component_px": 0.16382402075685515,
+   "final_total_source_error_px": 0.5802591436258351
+  },
+  {
+   "clip": "Leaper_heavyAttack",
+   "source": "Leaper_heavyAttack",
+   "seconds": 1.5,
+   "loop": false,
+   "ticks": 30,
+   "max_bone_error_px": 0.11893499205957052,
+   "max_vertex_error_px": 0.1444963038295522,
+   "notifies": [],
+   "final_authored_interpolation_component_px": 0.19667790245668318,
+   "final_total_source_error_px": 0.5918083798802084
+  },
+  {
+   "clip": "Leaper_Idle",
+   "source": "Leaper_Idle",
+   "seconds": 5.75,
+   "loop": true,
+   "ticks": 115,
+   "max_bone_error_px": 0.015129157373329517,
+   "max_vertex_error_px": 0.017439660370997333,
+   "notifies": [],
+   "final_authored_interpolation_component_px": 0.020733530116005594,
+   "final_total_source_error_px": 1.622610084687879
+  },
+  {
+   "clip": "Leaper_Leap",
+   "source": "Leaper_Leap",
+   "seconds": 1.5,
+   "loop": false,
+   "ticks": 30,
+   "max_bone_error_px": 0.11893499205957052,
+   "max_vertex_error_px": 0.1444963038295522,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.8526,
+     "PS_RedStoneMonstrosity_GroundSlamAttack",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.9753,
+     "CameraShakeNotify",
+     "CameraShakeNotify_C"
+    ],
+    [
+     0.9854,
+     "PS_RedStoneMonstrosity_GroundSlamAttack",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.19667790245668318,
+   "final_total_source_error_px": 0.5918083798802084
+  },
+  {
+   "clip": "Leaper_Rest",
+   "source": "Leaper_Rest",
+   "seconds": 1.9583334,
+   "loop": true,
+   "ticks": 40,
+   "max_bone_error_px": 0.0008116060205192538,
+   "max_vertex_error_px": 0.0009938499897609698,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.0010292150754033233,
+   "final_total_source_error_px": 2.5750365189743083
+  },
+  {
+   "clip": "Leaper_Walk",
+   "source": "Leaper_Walk",
+   "seconds": 0.9583333,
+   "loop": true,
+   "ticks": 20,
+   "max_bone_error_px": 0.1171143688469748,
+   "max_vertex_error_px": 0.14294725674614217,
+   "notifies": [
+    [
+     0.0905,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0905,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.5733,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.5822,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.1677094416252091,
+   "final_total_source_error_px": 0.7651405544008634
+  },
+  {
+   "clip": "Leaper_walkLeft",
+   "source": "Leaper_walkLeft",
+   "seconds": 1.0,
+   "loop": true,
+   "ticks": 20,
+   "max_bone_error_px": 0.09731369989637238,
+   "max_vertex_error_px": 0.13080603053567316,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.19604830231606135,
+   "final_total_source_error_px": 1.6812222705342954
+  },
+  {
+   "clip": "Leaper_walkRight",
+   "source": "Leaper_walkRight",
+   "seconds": 1.0,
+   "loop": true,
+   "ticks": 20,
+   "max_bone_error_px": 0.1522971913709739,
+   "max_vertex_error_px": 0.16561059482262952,
+   "notifies": [
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0001,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.19790423623658943,
+   "final_total_source_error_px": 1.6812207956835286
+  }
+ ],
+ "conversion": {
+  "name": "leaper",
+  "source_mesh_sha256": "1805d8bcf36a98ad7c236a0ded774ebb8b6043d1e99664661f1512bb5b935df5",
+  "triangles": 424,
+  "all_triangles_covered_once": true,
+  "bones": 33,
+  "plane_groups": 179,
+  "display_parts": 100,
+  "elements": 461,
+  "direct_uv_elements": 75,
+  "baked_elements": 138,
+  "glow_groups": 51,
+  "textures": {
+   "M_Leaper": 0
+  },
+  "atlas": [
+   512,
+   512
+  ]
+ },
+ "eye_bones": [],
+ "scale_basis": "继承已校准P2的0.008633902683354115 blocks/cm；BP组件无额外scale",
+ "blueprint_mesh_transform": {
+  "AnimClass": {
+   "ObjectName": "AnimBlueprintGeneratedClass'AnimBP_Leaper_C'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Leaper/AnimBP_Leaper.1"
+  },
+  "SkeletalMesh": {
+   "ObjectName": "SkeletalMesh'SK_Leaper_02'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Leaper/SK_Leaper_02.0"
+  },
+  "PhysicsAssetOverride": {
+   "ObjectName": "PhysicsAsset'Leaper_PhysicsAsset_01'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Leaper/Leaper_PhysicsAsset_01.0"
+  },
+  "AttachParent": {
+   "ObjectName": "CapsuleComponent'Default__BP_LeaperCharacter_C:CollisionCylinder'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Leaper/BP_LeaperCharacter.15"
+  },
+  "RelativeLocation": {
+   "X": -120.0,
+   "Y": 0.0,
+   "Z": -150.0
+  },
+  "RelativeRotation": {
+   "Pitch": 0.0,
+   "Yaw": -90.0,
+   "Roll": 0.0
+  }
+ },
+ "static_plane_approximation": "用户授权：仅静态plane helper投影至owner局部单轴±45°，保留动态骨和全部源动画",
+ "final_source_animation_audit": {
+  "file": "validation/final_source_audit/refined-audit.json",
+  "interpolation_component_px": 0.19790423623658943,
+  "final_total_px": 3.501629863277444,
+  "sample_hz_min": 120
+ }
+}

@@ -1,5 +1,5 @@
 # 携圣器亲历这一招，记下一份不可重复的罪证。
-execute at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/2_3
+execute if entity @s[tag=rpg.advent] at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/2_3
 execute at @s as @e[tag=rpg.unit.f,distance=..14] run function rpg:hud/demon/m8
 # 嫉羡 —— 你身上那些好东西，他也想要。
 playsound minecraft:entity.elder_guardian.hurt hostile @a[distance=..32] ~ ~ ~ 1 1.2

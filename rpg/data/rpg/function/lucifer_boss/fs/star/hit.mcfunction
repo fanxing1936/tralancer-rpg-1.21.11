@@ -1,4 +1,3 @@
-# 落地（as/at 落点标记）：圈内 14
 tag @e[type=minecraft:vindicator,tag=rpg.lub,limit=1,sort=nearest] add rpg.dm.cast
 execute as @e[tag=rpg.unit.f,distance=..3] run function rpg:lucifer_boss/fs/star/dmg
 tag @e[type=minecraft:vindicator,tag=rpg.lub] remove rpg.dm.cast

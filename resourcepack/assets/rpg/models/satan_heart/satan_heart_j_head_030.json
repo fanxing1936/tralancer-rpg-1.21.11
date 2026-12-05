@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "0": "rpg:item/satan_heart/atlas",
+    "particle": "rpg:item/satan_heart/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.6353,
+        8.0,
+        7.4
+      ],
+      "to": [
+        8.3647,
+        8.0,
+        8.6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.1249,
+            0.1473,
+            0.4993,
+            0.2905
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0.1249,
+            0.2905,
+            0.4993,
+            0.1473
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

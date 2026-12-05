@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "equipment": {
+              "mainhand": {
+                "items": "minecraft:netherite_sword",
+                "predicates": {
+                  "minecraft:custom_data": "{rpg_item:\"begin_end\"}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "rpg:lucifer_boss/weapon/on_hit"
+  }
+}

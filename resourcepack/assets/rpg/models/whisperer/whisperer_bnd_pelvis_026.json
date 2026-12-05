@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "0": "rpg:item/whisperer/atlas",
+    "particle": "rpg:item/whisperer/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.8263,
+        7.8263,
+        8.0
+      ],
+      "to": [
+        8.1737,
+        8.1737,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            3.75,
+            1.6875,
+            3.5625
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "south": {
+          "uv": [
+            1.5,
+            3.5625,
+            1.6875,
+            3.75
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

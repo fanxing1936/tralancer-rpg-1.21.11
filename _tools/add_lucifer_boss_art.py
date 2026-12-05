@@ -35,7 +35,17 @@ def rgb(hexcolour):
 P = ui.pillar(1)
 GREEN = [(200, 245, 214), rgb(P["lit"]), rgb(ui.pillar_mid(1)), rgb(P["deep"])]
 # 段号: (饰物文件, 标题文件)
-STAGES = {1: ("emblem_serpent", "title_en_star"), 2: ("emblem_tree", "title_en_tree")}
+STAGES = {1: ("emblem_serpent", "title_en_star"), 2: ("emblem_tree", "title_en_tree"),
+          # 终战三、四阶段（GPT 2026-12-05，lufinal_ref/art）：撒旦龙血红、艾斯卡顿侵染紫；花体标题还没画，先只有饰物
+          3: (os.path.join(HERE, "lufinal_ref", "art", "emblem_satan"), os.path.join(HERE, "lufinal_ref", "art", "title_en_adversary")),
+          4: (os.path.join(HERE, "lufinal_ref", "art", "emblem_eschaton"), os.path.join(HERE, "lufinal_ref", "art", "title_en_eschaton"))}
+# 花体标题还没到（lufinal_ref/BAR-TITLE-BRIEF.md 交给 GPT）：先只有饰物，图一到自动用上
+for _s in (3, 4):
+    if not os.path.isfile(STAGES[_s][1] + ".png"):
+        STAGES[_s] = (STAGES[_s][0], None)
+PALETTE = {1: GREEN, 2: GREEN,
+           3: [(255, 214, 205), (0xE0, 0x4A, 0x3C), (0xB8, 0x32, 0x2A), (0x5A, 0x12, 0x10)],
+           4: [(232, 222, 255), (0xC4, 0xAE, 0xFF), (0xA9, 0x8B, 0xFF), (0x3A, 0x1F, 0x60)]}
 
 
 def bar_code(stage, step):
@@ -49,19 +59,21 @@ def title_codes(stage):
 
 
 def bar_text(stage, step):
+    if STAGES[stage][1] is None:
+        return chr(bar_code(stage, step))
     t, back, on = title_codes(stage)
     return "".join(chr(c) for c in (bar_code(stage, step), back, t, on))
 
 
 def banner(stage, step):
-    a, shape = bar_body(GREEN)
+    a, shape = bar_body(PALETTE[stage])
     columns = np.flatnonzero(shape.any(axis=0))
     split = columns[0] + (columns[-1] + 1 - columns[0]) * step // STEPS
     lost = shape.copy()
     lost[:, :split] = False                 # 失去的部分从右往左变暗，轮廓保留
     a[lost, :3] = (a[lost, :3] * 0.16).astype(np.uint8) + 12
     out = Image.fromarray(a, "RGBA")
-    drawn = trimmed(os.path.join(BAR, STAGES[stage][0] + ".png"))
+    drawn = trimmed(STAGES[stage][0] + ".png" if os.path.isabs(STAGES[stage][0]) else os.path.join(BAR, STAGES[stage][0] + ".png"))
     width = max(1, round(drawn.width * float(BAR_H) / drawn.height))
     out.alpha_composite(solid(_box(drawn, width, BAR_H), 12), ((BAR_W - width) // 2, 0))
     return out
@@ -78,7 +90,9 @@ def main():
             save(banner(stage, step), os.path.join(out, stem + ".png"))
             providers.append({"type": "bitmap", "file": "rpg:font/lucifer_boss/%s.png" % stem,
                               "height": BAR_H, "ascent": BAR_ASCENT, "chars": [chr(bar_code(stage, step))]})
-        drawn = trimmed(os.path.join(BAR, title + ".png"))
+        if title is None:
+            continue
+        drawn = trimmed(title + ".png" if os.path.isabs(title) else os.path.join(BAR, title + ".png"))
         pixels = min(TITLE_PIXELS, TITLE_MAX_WIDTH * drawn.height // drawn.width)
         width = round(drawn.width * float(pixels) / drawn.height)
         letters = np.array(_box(drawn, width, pixels))

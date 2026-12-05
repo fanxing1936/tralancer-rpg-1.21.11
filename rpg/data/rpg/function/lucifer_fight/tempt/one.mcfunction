@@ -1,3 +1,6 @@
+# 最终 Boss 严守罪仆总上限 4
+execute if entity @e[tag=rpg.lub,limit=1] store result score #lub_u rpg_l2_v if entity @e[tag=rpg.lub.unit]
+execute if entity @e[tag=rpg.lub,limit=1] if score #lub_u rpg_l2_v matches 4.. run return 0
 execute store result score #s rpg_l2_v run random value 1..5
 execute if score #s rpg_l2_v matches 1 run function rpg:minion/summon/lucifer/bael
 execute if score #s rpg_l2_v matches 2 run function rpg:minion/summon/lucifer/agares
@@ -6,6 +9,7 @@ execute if score #s rpg_l2_v matches 4 run function rpg:minion/summon/lucifer/sa
 execute if score #s rpg_l2_v matches 5 run function rpg:minion/summon/lucifer/marbas
 tag @e[tag=rpg.demon.minion,tag=!rpg.lu2f.minion,distance=..2,limit=1,sort=nearest] add rpg.lu2f.new_minion
 scoreboard players operation @e[tag=rpg.lu2f.new_minion] rpg_l2_id = #id rpg_l2_id
+execute if entity @e[tag=rpg.lub,limit=1] run tag @e[tag=rpg.lu2f.new_minion] add rpg.lub.unit
 tag @e[tag=rpg.lu2f.new_minion] add rpg.lu2f.minion
 tag @e[tag=rpg.lu2f.new_minion] remove rpg.lu2f.new_minion
 particle block{block_state:{Name:"minecraft:rooted_dirt"}} ~ ~0.4 ~ 0.6 0.3 0.6 0.1 30

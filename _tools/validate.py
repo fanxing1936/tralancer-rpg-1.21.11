@@ -138,6 +138,9 @@ for dirpath, _d, files in os.walk(ROOT):
                             if ref.startswith("minecraft:"):
                                 continue
                             if ref not in pool:
+                                # 宏行里拼出来的路径（function rpg:x/on/$(lord)）：至少要有一个以这个前缀开头的
+                                if st.startswith("$") and ref.endswith("/") and any(str(k).startswith(ref) for k in pool):
+                                    continue
                                 problems.append("%s: missing %s %s" % (where, kind, ref))
         elif fn.endswith(".json"):
             try:

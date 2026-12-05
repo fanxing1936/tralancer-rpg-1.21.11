@@ -29,3 +29,5 @@ execute if score @s rpg_mis_anim matches 18 run return run function rpg:michael_
 execute if score @s rpg_mis_anim matches 19 run return run function rpg:michael_spirit/anim/hurt/tick
 execute if score @s rpg_mis_anim matches 20 run return run function rpg:michael_spirit/anim/fall/tick
 execute if score @s rpg_mis_anim matches 21 run return run function rpg:michael_spirit/anim/down/tick
+execute if score @s rpg_mis_anim matches 22 run return run function rpg:michael_spirit/anim/raise_spine/tick
+execute if score @s rpg_mis_anim matches 23 run return run function rpg:michael_spirit/anim/throw_down/tick

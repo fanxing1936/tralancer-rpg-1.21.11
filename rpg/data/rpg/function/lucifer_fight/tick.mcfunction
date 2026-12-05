@@ -1,4 +1,6 @@
 # 路西法每刻（as 领主 at 领主，由 taint/advent_tick 在 inquest/boss_tick 之后调用）。
+execute if entity @s[tag=rpg.lu.phase3] run return 0
+execute if entity @s[tag=rpg.lu.phase4] run return 0
 scoreboard players add @s rpg_l2_st 0
 execute if entity @s[tag=!rpg.lu.phase2,tag=!rpg.lu2f.morph] run function rpg:lucifer_fight/morph/check
 execute if entity @s[tag=rpg.lu2f.morph] run return run function rpg:lucifer_fight/morph/tick

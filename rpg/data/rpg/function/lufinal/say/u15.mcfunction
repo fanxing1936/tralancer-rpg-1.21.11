@@ -1,0 +1,1 @@
+$tellraw @a ["",{"text":"〖终战〗","color":"#FFD85A","bold":true,"italic":false},{"text":" 𝔄𝔯𝔪𝔞𝔤𝔢𝔡𝔡𝔬𝔫","color":"#8F7430","bold":false,"italic":false},{"text":"  ","color":"#9C9A94","bold":false,"italic":false},{"text":"$(players)","color":"#E6DFCF","bold":true,"italic":false},{"text":" 在哈米吉多顿击败了艾斯卡顿。路西法皈依，米迦勒归于沉睡。","color":"#9C9A94","bold":false,"italic":false}]

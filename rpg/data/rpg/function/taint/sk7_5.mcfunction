@@ -1,5 +1,5 @@
 # 携圣器亲历这一招，记下一份不可重复的罪证。
-execute at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/7_5
+execute if entity @s[tag=rpg.advent] at @s as @e[tag=rpg.unit.ns,tag=rpg.holy,distance=..18] run function rpg:inquest/clue/7_5
 execute at @s as @e[tag=rpg.unit.f,distance=..14] run function rpg:hud/demon/m35
 # 金牢 —— 黄金不是奖赏，是把脚钉在账本上的铆钉。
 playsound minecraft:block.anvil.land hostile @a[distance=..32] ~ ~ ~ 0.8 1.35

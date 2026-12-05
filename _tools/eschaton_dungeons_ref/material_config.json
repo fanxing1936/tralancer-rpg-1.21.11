@@ -1,0 +1,3999 @@
+{
+ "atlas_preview": "atlas.png",
+ "atlas_runtime": "atlas_animated.png",
+ "frame_size": [
+  2048,
+  2048
+ ],
+ "frames": 8,
+ "frametime": 2,
+ "interpolate": false,
+ "emissive_bones": [
+  "J_Eye_01",
+  "J_Eye_01_02",
+  "J_Eye_01_03",
+  "J_Eye_01_04",
+  "J_Eye_02",
+  "J_Eye_02_02",
+  "J_Eye_02_03",
+  "J_Eye_02_04",
+  "J_Eye_03",
+  "J_Eye_04",
+  "J_Eye_05",
+  "eschaton_j_eye_01_026",
+  "eschaton_j_eye_01_02_003",
+  "eschaton_j_eye_01_03_004",
+  "eschaton_j_eye_01_04_005",
+  "eschaton_j_eye_02_023",
+  "eschaton_j_eye_02_02_000",
+  "eschaton_j_eye_02_03_001",
+  "eschaton_j_eye_02_04_002",
+  "eschaton_j_eye_03_022",
+  "eschaton_j_eye_04_020",
+  "eschaton_j_eye_05_016",
+  "eschaton_j_jaw_027_1",
+  "eschaton_j_jaw_027_2",
+  "eschaton_j_jaw_027_3",
+  "eschaton_j_l_backleg_010_1",
+  "eschaton_j_l_backleg_035",
+  "eschaton_j_l_frontleg_018_1",
+  "eschaton_j_l_frontleg_038",
+  "eschaton_j_r_backleg_011_1",
+  "eschaton_j_r_backleg_036",
+  "eschaton_j_r_frontleg_017_1",
+  "eschaton_j_r_frontleg_037",
+  "eschaton_j_spine_01_007_0",
+  "eschaton_j_spine_01_007_2",
+  "eschaton_j_spine_01_008",
+  "eschaton_j_spine_01_009",
+  "eschaton_j_spine_02_043",
+  "eschaton_j_spine_03_025_1",
+  "eschaton_j_spine_03_025_2",
+  "eschaton_j_spine_03_025_3",
+  "eschaton_j_spine_03_042",
+  "eschaton_j_spine_04_050",
+  "eschaton_j_spine_05_024_1",
+  "eschaton_j_spine_05_024_2",
+  "eschaton_j_spine_05_024_3",
+  "eschaton_j_spine_06_049",
+  "eschaton_j_spine_07_021_1",
+  "eschaton_j_spine_07_021_2",
+  "eschaton_j_spine_07_021_3",
+  "eschaton_j_spine_07_034",
+  "eschaton_j_spine_07_041",
+  "eschaton_j_spine_08_048",
+  "eschaton_j_spine_09_019_1",
+  "eschaton_j_spine_09_019_2",
+  "eschaton_j_spine_09_019_3",
+  "eschaton_j_spine_09_039",
+  "eschaton_j_spine_09_040",
+  "eschaton_j_spine_10_047",
+  "eschaton_j_spine_11_015_1",
+  "eschaton_j_spine_11_015_2",
+  "eschaton_j_spine_11_015_3",
+  "eschaton_j_spine_11_029_1",
+  "eschaton_j_spine_11_030_1",
+  "eschaton_j_spine_12_046",
+  "eschaton_j_spine_13_014_1",
+  "eschaton_j_spine_13_014_2",
+  "eschaton_j_spine_13_014_3",
+  "eschaton_j_spine_14_045",
+  "eschaton_j_spine_15_006_0",
+  "eschaton_j_spine_15_006_2",
+  "eschaton_j_spine_15_006_3",
+  "eschaton_j_spine_15_031",
+  "eschaton_j_spine_15_032",
+  "eschaton_j_spine_15_033",
+  "eschaton_j_spine_16_044",
+  "eschaton_j_spine_17_013_1",
+  "eschaton_j_spine_17_013_2",
+  "eschaton_j_spine_17_013_3",
+  "eschaton_j_spine_18_051",
+  "eschaton_j_spine_19_028_1",
+  "eschaton_j_spine_20_052",
+  "eschaton_j_spine_21_012_1",
+  "eschaton_j_spine_21_012_2",
+  "eschaton_j_spine_21_012_3"
+ ],
+ "element_materials": {
+  "c2545487-7d80-5f96-ac50-ab9d5c91de76": "MI_PerfectForm_2",
+  "2a83937c-fe8a-57c6-98f1-fd3a9d78d9c7": "MI_PerfectForm_2",
+  "98aa95ff-ed3f-595d-aa31-2b7ca71fb5d1": "MI_PerfectForm_2",
+  "d1f84f61-5f16-588c-b643-c14daf4d7792": "MI_PerfectForm_2",
+  "d3d4d4e2-ee12-555e-8dc8-7c0b241cc479": "MI_PerfectForm_2",
+  "a02a6974-4011-5814-bd0d-98a569f8663c": "MI_PerfectForm_2",
+  "f1bb686a-a246-518a-ba3c-ac85ce776c56": "MI_PerfectForm_Glow",
+  "b1e6576e-7d8f-5153-accf-13c4bedb3d9e": "MI_PerfectForm_Glow",
+  "3da25c34-785b-594c-bfb3-fbe30994d69b": "MI_PerfectForm_Glow",
+  "d81fdabf-a004-5ad4-9f0f-c52916b16a2e": "MI_PerfectForm_Glow",
+  "1f4c7efa-39c1-52aa-9596-bc27923c4454": "MI_PerfectForm_2",
+  "1d2843fe-4ce0-55a9-bffa-12f6ba5fa079": "MI_PerfectForm_2",
+  "2dcd548c-7823-55fb-8c56-b6803a562be9": "MI_PerfectForm_2",
+  "3f91a2db-7fd7-57f6-9a3a-454ce2b37bf3": "MI_PerfectForm_2",
+  "5e1c702f-505b-5a71-86c2-d9feb83b451f": "MI_PerfectForm_2",
+  "af221a01-3033-5f30-8ce1-eec41dd042cc": "MI_PerfectForm_2",
+  "182aa0da-fb3a-595a-8f12-0a4cabb4a23a": "MI_PerfectForm_2",
+  "3936823f-3ec3-5893-8d13-90a8f3d199a2": "MI_PerfectForm_2",
+  "3ea2214b-b184-5c8d-a674-48be0d3fa5f5": "MI_PerfectForm_2",
+  "9641e1e4-cff4-5a26-a839-05f53f8bdec0": "MI_PerfectForm_2",
+  "c2d0d989-8feb-5feb-9825-dec782289bbe": "MI_PerfectForm_2",
+  "9c35d3c7-8b51-5b88-9444-8b251455b15e": "MI_PerfectForm_2",
+  "af9defa1-fdb3-5605-93d8-804ce1725027": "MI_PerfectForm_2",
+  "5af01145-b50f-5359-a20f-26b09dd02ed9": "MI_PerfectForm_2",
+  "c2e82d0d-3b13-584f-9942-3089bf89bf5c": "MI_PerfectForm_2",
+  "1a8a89cd-b56a-5421-b167-fdeaf4d75e83": "MI_PerfectForm_2",
+  "8779dbab-faab-5735-bc5b-34c09bddb3f6": "MI_PerfectForm_2",
+  "ce214bbb-dab5-5a61-b1b0-e796ae6f09f4": "MI_PerfectForm_2",
+  "6b1a1b44-9535-51a8-99c6-81dbf27b5a12": "MI_PerfectForm_2",
+  "547e5df8-9df6-5b65-a1bf-6d8cfaf58b98": "MI_PerfectForm_2",
+  "6f6c4554-0b91-58b7-99ac-220a201c418c": "MI_PerfectForm_2",
+  "3c545a49-ada4-5352-816d-bcb8e0587aaa": "MI_PerfectForm_2",
+  "3c95b449-a2fa-5d14-b375-ba3e7fbc7b31": "MI_PerfectForm_2",
+  "c57fd632-86ee-5174-bb0d-18d9e7f2ecdd": "MI_PerfectForm_2",
+  "74825974-69ec-5fa2-8130-51b4198df46a": "MI_PerfectForm_2",
+  "7d289008-630c-5809-91c4-43df66f41195": "MI_PerfectForm_2",
+  "4ab4587e-5c43-58f7-a9ff-9601a1c4fd3e": "MI_PerfectForm_2",
+  "b20ef0a0-b32a-5486-b3ab-ac3bbdb71109": "MI_PerfectForm_2",
+  "6d4d82ba-795e-5c30-935f-1a40679dfe76": "MI_PerfectForm_2",
+  "07587851-2f37-5f5f-8478-496eeec8bb10": "MI_PerfectForm_2",
+  "fa576c31-1dfb-54b7-9839-e34ba94f3e41": "MI_PerfectForm_2",
+  "78e8fed6-19ce-5406-a97c-89d2313ced82": "MI_PerfectForm_2",
+  "1f99bfa8-ab9b-5eed-8ac0-62c8da6a629c": "MI_PerfectForm_2",
+  "6099ec84-b501-5d50-bfa4-d6fbf4f97794": "MI_PerfectForm_2",
+  "9dec21de-493e-5135-a82c-c657b19c0d64": "MI_PerfectForm_2",
+  "3febe032-c25e-5061-ad33-7cdfe7e78baf": "MI_PerfectForm_2",
+  "5b8948d8-f11d-532e-a5db-7ee7a6b8e948": "MI_PerfectForm_2",
+  "67353923-edfb-5b47-a70b-3aa48f6a82c6": "MI_PerfectForm_2",
+  "ed1b1802-2d21-57f2-a16b-0730c0f38f7c": "MI_PerfectForm_2",
+  "f55f9652-dfd8-51b5-8c40-1e8698960126": "MI_PerfectForm_2",
+  "1048e824-4b98-5d30-a714-fcb2fd618418": "MI_PerfectForm_2",
+  "65519b4f-3582-5e27-9c0d-d57cad0604f0": "MI_PerfectForm_2",
+  "bb0c9961-d931-57ca-95b4-ce16d775d49b": "MI_PerfectForm_2",
+  "c9bde4a0-25ee-5d6c-b80c-156f2134e8c6": "MI_PerfectForm_2",
+  "b9b2492b-f847-59a8-80b8-6ca5ec47b694": "MI_PerfectForm_Glow",
+  "303928af-a9af-5d57-9fc3-7bb1a302fc03": "MI_PerfectForm_2",
+  "b9e929a4-1709-5192-9523-313cf27a2138": "MI_PerfectForm_2",
+  "44858d4e-684d-5778-94f4-d951e48b5c41": "MI_PerfectForm_2",
+  "ccfa5d30-a72f-58af-9d94-a7a08685d221": "MI_PerfectForm_2",
+  "8ad47ade-16a5-5098-a1c4-f94a260bb0e2": "MI_PerfectForm_2",
+  "29219d8d-4110-5ebe-bd6e-ea109b297062": "MI_PerfectForm_2",
+  "3f13edab-1bf1-5812-82be-9c193d6952b9": "MI_PerfectForm_2",
+  "b516c752-5442-52b8-8cc7-bfa03a3dcfb8": "MI_PerfectForm_2",
+  "708b1889-2cc2-5830-8518-cad026049dbe": "MI_PerfectForm_2",
+  "941936f2-4e38-5806-aa6c-30cec87e913f": "MI_PerfectForm_2",
+  "c8a7d03d-8a0e-575d-a99b-53b08948df6f": "MI_PerfectForm_2",
+  "6c85cd82-6e7e-5ec5-9851-fccff0249fbb": "MI_PerfectForm_2",
+  "4c4f86bf-6b66-5208-9c99-4e31bbd85824": "MI_PerfectForm_2",
+  "9b0ae4ba-e49a-51e8-820b-04efca950b69": "MI_PerfectForm_2",
+  "d21b65bf-15e6-5b05-b825-0d347e438753": "MI_PerfectForm_2",
+  "fceb991e-1ab5-5b4f-8ccd-4a771ad8bb72": "MI_PerfectForm_2",
+  "ebf88353-d8ef-5d02-a8d8-d6223915322a": "MI_PerfectForm_2",
+  "938dc9bd-6645-5a27-a4c1-16d8bf2570b6": "MI_PerfectForm_2",
+  "4312f98d-a979-5e2a-9fbf-1490d1784d66": "MI_PerfectForm_2",
+  "a5c1f789-b604-5cdb-b49b-2f629651fb75": "MI_PerfectForm_2",
+  "1562340b-e6ca-5725-8bc5-e94a125cc359": "MI_PerfectForm_2",
+  "0ade0b70-14ab-5784-8e75-9c3bdd901c36": "MI_PerfectForm_2",
+  "1ffdbc81-1b62-5300-99ac-bb2dc9a56ca6": "MI_PerfectForm_2",
+  "812134c9-df83-58ef-9811-1f6f5952ce05": "MI_PerfectForm_2",
+  "d2361b1f-21aa-585f-b1a2-9151920c7fa8": "MI_PerfectForm_2",
+  "4419bda5-b934-521b-a214-ac1b0126b596": "MI_PerfectForm_2",
+  "3d901339-ea2a-50c7-a715-91f3cb157fdc": "MI_PerfectForm_2",
+  "152c8be1-1c9e-5836-a3e7-a0fad7137541": "MI_PerfectForm_2",
+  "d5a4d62e-ee24-51a2-9f32-100b8120e231": "MI_PerfectForm_2",
+  "634fb528-5e87-565b-8436-95d8ca26cc07": "MI_PerfectForm_2",
+  "a0c99f38-19da-5c2a-9658-3ee79e2d2ca3": "MI_PerfectForm_2",
+  "bd082989-959c-5bfd-a2c6-21c180e89009": "MI_PerfectForm_2",
+  "7c7e8375-c698-54a8-9287-ebc901fca84b": "MI_PerfectForm_2",
+  "c80d6d43-ef02-5848-8e9f-9039ef5c1c72": "MI_PerfectForm_2",
+  "9c5a9477-1c3a-597a-bf20-d35e385001fb": "MI_PerfectForm_2",
+  "82974c5f-3b25-52e1-8aa0-6a9a1a124ffa": "MI_PerfectForm_2",
+  "be3fb1a1-0a37-5249-840d-7fde50cf6da5": "MI_PerfectForm_2",
+  "8833b20b-2e11-52e5-8e15-10cd68f0374b": "MI_PerfectForm_2",
+  "1d7f5960-a2b5-5a75-8df9-d4817de2ffac": "MI_PerfectForm_2",
+  "841f3483-325d-5274-a501-564efe1b2130": "MI_PerfectForm_2",
+  "917124bf-c121-5a3b-a820-f680bf9bd16f": "MI_PerfectForm_2",
+  "ae9499ad-57a6-5700-9e22-7b208ae8dde9": "MI_PerfectForm_2",
+  "0bf6c0b9-7759-5173-91de-a0409f605cb8": "MI_PerfectForm_2",
+  "eb3a1716-239a-51dd-affc-1ebe8cb93b80": "MI_PerfectForm_2",
+  "ac900764-5798-58de-8e81-7cab37d90852": "MI_PerfectForm_2",
+  "18fa11a7-98cf-54fe-a273-01d7f884a624": "MI_PerfectForm_2",
+  "af0c0539-405d-5bb8-b23f-0a9690d89a30": "MI_PerfectForm_2",
+  "80f2a3c7-f6bc-5ae2-8e3a-ab706b4c65ac": "MI_PerfectForm_2",
+  "13c23e2c-76ba-55e9-ba60-daa77776f5b5": "MI_PerfectForm_2",
+  "f194ea3b-f7a4-5b98-8931-c4ce84530d8d": "MI_PerfectForm_2",
+  "61bc4404-791f-59cc-a76a-4805142b4d54": "MI_PerfectForm_2",
+  "50adce66-bcc4-5e2c-ad97-0e65a25cf375": "MI_PerfectForm_2",
+  "a7888a40-f4d5-587a-9c68-c2847a4a9d2b": "MI_PerfectForm_Glow",
+  "bc907d69-b402-56ff-a315-aa01fc761d25": "MI_PerfectForm_Glow",
+  "d5bbe74c-481f-5f44-8dac-36c18bab4931": "MI_PerfectForm_2",
+  "d8f2c0bd-8518-5603-b913-664ac5573cb1": "MI_PerfectForm_2",
+  "06d00d3c-7b8d-5b75-836d-1ba9d2df0dc5": "MI_PerfectForm_2",
+  "fb0832bb-bced-5e86-a91d-7d1e60114367": "MI_PerfectForm_2",
+  "c04cf59c-42e2-5388-9414-9a3174f0ca51": "MI_PerfectForm_2",
+  "a561184e-c13c-510a-a803-32bc6d69bb0e": "MI_PerfectForm_2",
+  "e6118a61-9518-5799-a836-615d02890f42": "MI_PerfectForm_2",
+  "c11e03a2-8f8d-54ed-96b8-92b2a41f6ab7": "MI_PerfectForm_2",
+  "5e052dcb-8e8d-54ec-b492-f24e65cbfe7b": "MI_PerfectForm_2",
+  "32ef9394-90eb-51e8-b74b-b09b18f29470": "MI_PerfectForm_2",
+  "f652d287-c20c-5339-a683-d35ed6230d03": "MI_PerfectForm_2",
+  "b21e0ba0-a6cb-58f2-8a77-336dc1084166": "MI_PerfectForm_2",
+  "8b13bdc3-08c7-51a3-9c5d-db4443243307": "MI_PerfectForm_2",
+  "355160ee-bd6e-524f-beda-2d95ebc7bba6": "MI_PerfectForm_2",
+  "302900dd-8202-5a8a-a087-b0c72492d1e6": "MI_PerfectForm_2",
+  "72a7ce81-cd46-520e-bd61-63671b025e26": "MI_PerfectForm_2",
+  "a97df46c-17ae-5bea-a29e-e4cb6be99e3e": "MI_PerfectForm_2",
+  "2b85dae0-05ff-552f-a110-cf2259ae2b27": "MI_PerfectForm_2",
+  "a78b660d-08f3-583e-82b5-580401853623": "MI_PerfectForm_2",
+  "96d83ba0-7834-5a98-acf6-4f7c7a3afdd2": "MI_PerfectForm_Glow",
+  "e3c76c93-f057-5211-85e6-7d2c3c992f61": "MI_PerfectForm_2",
+  "64f1934d-a0d2-522e-96f8-efdfdf67720f": "MI_PerfectForm_2",
+  "1656b05e-6783-571d-b232-a24eadd62d7b": "MI_PerfectForm_2",
+  "0078c991-2218-5ed5-b969-98ef3b4fc5d6": "MI_PerfectForm_2",
+  "27425688-a49a-5ff6-8b7c-0c9e90acd9ef": "MI_PerfectForm_Glow",
+  "43fa340f-61b7-59eb-a79f-b1565fbcd088": "MI_PerfectForm_Glow",
+  "0b2ca41a-a704-5d3a-bf09-1e0123ec9879": "MI_PerfectForm_Glow",
+  "964bc116-3124-5d23-aa2f-b2aa56b4d4c7": "MI_PerfectForm_2",
+  "42cde700-1d52-5ed0-86bb-67fcc2264791": "MI_PerfectForm_Glow",
+  "1e35cd53-3503-507e-b3ca-4814ac784c9f": "MI_PerfectForm_Glow",
+  "25888dca-2645-5169-bacb-e444b29804d6": "MI_PerfectForm_2",
+  "3b939086-99dd-5fb4-838f-630717a185aa": "MI_PerfectForm_2",
+  "dcc66e09-f76b-57f8-bff9-ed60032d3a77": "MI_PerfectForm_2",
+  "dd2632e9-9189-58f0-b9b9-24f75a2a4028": "MI_PerfectForm_Glow",
+  "b26a5895-f844-59e9-a9e2-1cc975773a96": "MI_PerfectForm_Glow",
+  "1dc62eb0-5258-5a7e-987d-46a2f04085ca": "MI_PerfectForm_Glow",
+  "fb00969d-44be-57a6-a467-d09a6758d141": "MI_PerfectForm_Glow",
+  "4a416d8f-1bc8-5d38-8914-87ec1c495ac7": "MI_PerfectForm_Glow",
+  "5ea81546-64dd-5d08-988d-0160b3348776": "MI_PerfectForm_Glow",
+  "bdc3888e-a2e3-5cd1-9968-4d56c86e5935": "MI_PerfectForm_Glow",
+  "57c646b9-5365-529c-b294-d362d8327619": "MI_PerfectForm_Glow",
+  "c78b58ed-ec3c-5725-ac92-e1b4706fdcb9": "MI_PerfectForm_Glow",
+  "ad561641-784b-5791-a88b-313eab02f0a0": "MI_PerfectForm_2",
+  "a014158e-ca16-55d1-839d-75afbf7410b0": "MI_PerfectForm_2",
+  "b1726d7d-78ed-5e75-a8a5-1549b98d93d6": "MI_PerfectForm_2",
+  "63a7d7a3-fb3b-5e90-9865-38d0dc11750d": "MI_PerfectForm_Glow",
+  "af1f9dab-0476-5fe7-bfcd-97be47cf2383": "MI_PerfectForm_Glow",
+  "2afddfa1-4561-5be6-8b68-5bd1a7e24bbc": "MI_PerfectForm_2",
+  "ea3f449b-3bfe-5d16-83b1-a7cfe28ebbe6": "MI_PerfectForm_2",
+  "543bd96c-5322-59a5-ab13-b9fe2c319dae": "MI_PerfectForm_Glow",
+  "6bd24c25-d71b-560f-83d7-aa36d75599b0": "MI_PerfectForm_Glow",
+  "f3d3484f-fca0-5b7e-8fd3-e00b12b3a14e": "MI_PerfectForm_Glow",
+  "a9b400a0-c7f5-5626-959e-c87b338b70f2": "MI_PerfectForm_Linear_Gradient",
+  "71dcd21e-7761-581a-8842-91ef12e7c3c4": "MI_PerfectForm_Linear_Gradient",
+  "c67fd1f3-cea8-5297-8c53-03c4c9c5106a": "MI_PerfectForm_Linear_Gradient",
+  "ce975bb8-e06e-5525-b9a8-d2a53965cb8c": "MI_PerfectForm_Linear_Gradient",
+  "e3d743e8-c13d-5a11-8b48-dcf4c2a11318": "MI_PerfectForm_Linear_Gradient",
+  "3fecda98-3a61-524b-b1b7-568ca2823ca6": "MI_PerfectForm_Linear_Gradient",
+  "7ee10720-8ff2-5183-8bc0-2da8a7d6de37": "MI_PerfectForm_Linear_Gradient",
+  "1e205cfe-530f-5fd0-ae78-74098ffe8372": "MI_PerfectForm_Linear_Gradient",
+  "f94f550b-f07e-58e2-a13b-e7d8c2eef30f": "MI_PerfectForm_Linear_Gradient",
+  "242cbc3b-5039-59e6-9183-9a411ef7c697": "MI_PerfectForm_Linear_Gradient",
+  "4ef02375-51fb-59aa-b6d3-cb995905685a": "MI_PerfectForm_Linear_Gradient",
+  "83b39b70-2c38-595e-bbb3-a6378afca8cb": "MI_PerfectForm_Linear_Gradient",
+  "a3f779d3-9084-5888-a896-63040289e45b": "MI_PerfectForm_Linear_Gradient",
+  "58d865d8-c4c4-5bd7-919f-0552bf726c3f": "MI_PerfectForm_Linear_Gradient",
+  "b4776b64-9835-5d54-9667-1d143194d9e7": "MI_PerfectForm_Linear_Gradient",
+  "be3daf31-ac23-571d-a713-c6c97682526f": "MI_PerfectForm_Linear_Gradient",
+  "4bab712f-b98c-5113-a683-350c09ac34fd": "MI_PerfectForm_Linear_Gradient",
+  "0b12b30a-8c1e-5e8e-98d6-77976b565a61": "MI_PerfectForm_Linear_Gradient",
+  "ca9d3ae4-76d1-5d97-aa4d-12f12bc08b1e": "MI_PerfectForm_Linear_Gradient",
+  "62900df8-26bb-522c-9a60-2aa724bf2ba7": "MI_PerfectForm_Linear_Gradient",
+  "5e1987aa-04c1-5e79-93c9-ce3e9a4d2aaa": "MI_PerfectForm_Linear_Gradient",
+  "f9921cbb-edd2-5e07-919b-fc18ee2f2bf3": "MI_PerfectForm_Linear_Gradient",
+  "ae6ed3c9-6f3c-5945-8d66-2e0e6efbe826": "MI_PerfectForm_Linear_Gradient",
+  "64c0fa04-9590-5323-a983-da763a90f0a0": "MI_PerfectForm_Linear_Gradient",
+  "e186c246-4704-5035-b117-36854ab8bd8d": "MI_PerfectForm_Linear_Gradient",
+  "77f029d7-6655-59f9-a3b8-b47196a66d43": "MI_PerfectForm_Linear_Gradient",
+  "5c1e21d7-b5cf-5596-9475-2ecd36ebe0af": "MI_PerfectForm_Linear_Gradient",
+  "52290ce7-8e29-5444-8d1b-713b93ade07b": "MI_PerfectForm_Linear_Gradient",
+  "8f115b80-855a-5ceb-a001-e1fe42620200": "MI_PerfectForm_Linear_Gradient",
+  "9c4cee4b-451d-5cf9-8393-b107f3a20f18": "MI_PerfectForm_Linear_Gradient",
+  "52d8be6f-385e-5dab-8645-6efe6cde4e2e": "MI_PerfectForm_Linear_Gradient",
+  "3817500b-7a8a-5486-bba8-50620d9def7c": "MI_PerfectForm_Linear_Gradient",
+  "22ec86af-6361-5a85-b612-8273a53c4ac2": "MI_PerfectForm_Linear_Gradient",
+  "b48e1b72-d542-54b6-94b6-2f3309a6632d": "MI_PerfectForm_Linear_Gradient",
+  "b8ecd03e-485c-5b36-8412-744efc3bbe82": "MI_PerfectForm_Linear_Gradient",
+  "29a60c92-1784-5387-a79a-660206814ab3": "MI_PerfectForm_Linear_Gradient",
+  "905870fa-d648-539d-9c2e-5ddd7ce25e1b": "MI_PerfectForm_Linear_Gradient",
+  "eda42c01-ac83-5d5b-b72f-2535d9f584f4": "MI_PerfectForm_Linear_Gradient",
+  "971fa426-ec5e-5003-8f1c-88d5e5a23c07": "MI_PerfectForm_Linear_Gradient",
+  "acb118e3-6a53-51bd-9259-861dcadc78d6": "MI_PerfectForm_Linear_Gradient",
+  "b900387c-98bc-544f-af25-8d61b2b24722": "MI_PerfectForm_Linear_Gradient",
+  "21655715-2661-5e3e-b2e8-3cec548465bb": "MI_PerfectForm_Linear_Gradient",
+  "0d6d3751-62a5-5417-91fd-8aec29a486a5": "MI_PerfectForm_Linear_Gradient",
+  "2e5157bb-73e1-52ff-ba5c-f85fd33ce964": "MI_PerfectForm_Linear_Gradient",
+  "96c85a05-65df-578b-8e06-8352569732f1": "MI_PerfectForm_Linear_Gradient",
+  "63892672-a371-56db-a03c-97df164187fa": "MI_PerfectForm_Linear_Gradient",
+  "2d48128b-cf00-54e9-a878-363851432dab": "MI_PerfectForm_Linear_Gradient",
+  "b89db3d2-c3cc-5f73-b31f-3c1ff23a0462": "MI_PerfectForm_Linear_Gradient",
+  "d97ef098-454c-5606-9abd-2548b5c37ca6": "MI_PerfectForm_Linear_Gradient",
+  "274616ae-de34-53b1-bc6d-b4dc046c4fa3": "MI_PerfectForm_Linear_Gradient",
+  "bd94694e-5402-5e0b-96c9-2ca0a76f731b": "MI_PerfectForm_Linear_Gradient",
+  "bafa138e-f4b8-5e25-b6a1-7a8e65a09caf": "MI_PerfectForm_Linear_Gradient",
+  "caa955dc-7ecc-53f8-a56e-7f1442a519ed": "MI_PerfectForm_Linear_Gradient",
+  "00f796a8-4331-5c28-bdf1-794b3b04a0ef": "MI_PerfectForm_Linear_Gradient",
+  "b7a6eb5c-b43b-5359-bad1-4138d94e046c": "MI_PerfectForm_Linear_Gradient",
+  "95884922-189c-55fa-bbac-6d0f8a682bc9": "MI_PerfectForm_Linear_Gradient",
+  "3bf75bd2-380a-5278-94f4-fd80e994c3e2": "MI_PerfectForm_Linear_Gradient",
+  "8d5736d0-df8d-5093-9ecb-fb3e0e175b68": "MI_PerfectForm_Linear_Gradient",
+  "903daf43-aedd-5217-8d95-df219764e0f2": "MI_PerfectForm_Linear_Gradient",
+  "2a94ae76-8c8f-57dc-b808-f4e73915e078": "MI_PerfectForm_Linear_Gradient",
+  "69e02c62-b0c7-5e8c-ac15-d4c9ca41cc9e": "MI_PerfectForm_Linear_Gradient",
+  "89d6f440-ff75-5999-b74d-724f48fcc97c": "MI_PerfectForm_Linear_Gradient",
+  "9f7c975f-95b9-53b5-b691-24c568cdab46": "MI_PerfectForm_Linear_Gradient",
+  "e6d5b883-1d96-5dad-8ff6-968077176dd9": "MI_PerfectForm_Linear_Gradient",
+  "9d8730a1-014c-54e1-b443-a44c10131d4f": "MI_PerfectForm_Linear_Gradient",
+  "afccb14b-8111-56ae-a973-82ab08df413c": "MI_PerfectForm_Linear_Gradient",
+  "25c18923-c8de-545d-beac-695b5fee17cf": "MI_PerfectForm_Linear_Gradient",
+  "1d112bf5-ca3a-5311-a78f-74e88def8f85": "MI_PerfectForm_Linear_Gradient",
+  "8669b369-bc6d-5b22-8a67-11d3b6442f07": "MI_PerfectForm_Linear_Gradient",
+  "93b69ad9-00c3-505b-9082-ca456f37c0fe": "MI_PerfectForm_Linear_Gradient",
+  "996c030f-fb02-596d-8ff5-cda84b3edb1b": "MI_PerfectForm_Linear_Gradient",
+  "4cbc2925-4c59-5a8b-b337-9553698f6ca7": "MI_PerfectForm_Linear_Gradient",
+  "8a8e0296-59eb-52db-82c0-5643b32ede8e": "MI_PerfectForm_Linear_Gradient",
+  "47ee9698-f200-5a5f-bc12-2832a19f03af": "MI_PerfectForm_Linear_Gradient",
+  "a1825b15-9a8f-577b-ba9e-bdc064822ce3": "MI_PerfectForm_Linear_Gradient",
+  "32f07d71-5025-5c67-92b1-1d6c441a5069": "MI_PerfectForm_Linear_Gradient",
+  "5c174753-e776-5583-a2f9-e72aa251e0c2": "MI_PerfectForm_Linear_Gradient",
+  "381e4cd2-9991-5dbe-8e5e-977599623a19": "MI_PerfectForm_Linear_Gradient",
+  "59be0b34-c662-5f2b-8f05-2d1263c0695b": "MI_PerfectForm_Linear_Gradient",
+  "1b6b1d3b-f1c9-5ebf-9f2f-653b0bc8c811": "MI_PerfectForm_Linear_Gradient",
+  "03aaf39e-f23e-5978-add8-d6341fd204a3": "MI_PerfectForm_Linear_Gradient",
+  "ca9567f5-7211-51e6-a5aa-3b96e5ccd76e": "MI_PerfectForm_Linear_Gradient",
+  "15518d86-dc5f-56ee-bcd3-cb67934fe85d": "MI_PerfectForm_Linear_Gradient",
+  "3fd7722c-1331-5e6e-adc8-766d89ba264c": "MI_PerfectForm_Linear_Gradient",
+  "6d10ab64-a93c-5879-b7b0-d53ea8a38671": "MI_PerfectForm_Linear_Gradient",
+  "49c5b01f-d9da-5ad7-addb-7747fdb8037f": "MI_PerfectForm_Linear_Gradient",
+  "536ac4da-1e77-5423-863b-d8a89502ce45": "MI_PerfectForm_Linear_Gradient",
+  "8c1a6f01-c654-5de1-9a87-d71ba46f7493": "MI_PerfectForm_Linear_Gradient",
+  "7fee3f67-f8ec-5a1e-9b28-46b17f9165f0": "MI_PerfectForm_Linear_Gradient",
+  "58343edc-5ce0-54d6-8a8d-4504ca397b9a": "MI_PerfectForm_Linear_Gradient",
+  "95fa7970-8b1a-5624-9ef1-a16bf38dbceb": "MI_PerfectForm_Linear_Gradient",
+  "e4732906-32a0-506b-9170-ab60c6b87a46": "MI_PerfectForm_Linear_Gradient",
+  "53b6a892-2f6e-57f1-8780-e75aaa7c73a3": "MI_PerfectForm_Linear_Gradient",
+  "0bdf741b-ff93-5ab7-a1da-07ab7243db74": "MI_PerfectForm_Linear_Gradient",
+  "caf5250a-aabf-5e2b-9aa9-2d094ffc9dfc": "MI_PerfectForm_Linear_Gradient",
+  "a0dcb104-74d2-530d-81d7-4f9202546ec6": "MI_PerfectForm_Linear_Gradient",
+  "d5f0b40a-c97f-5359-acd4-9b5d21722c1b": "MI_PerfectForm_Linear_Gradient",
+  "33cb4b1d-270d-554a-a1c3-35829d90a89f": "MI_PerfectForm_Linear_Gradient",
+  "3bf99958-671f-542f-b4ec-a032b104fe04": "MI_PerfectForm_Linear_Gradient",
+  "b3021dc7-6b97-5009-8741-4313d2059963": "MI_PerfectForm_Linear_Gradient",
+  "e5a27d7b-cbbc-5852-966f-2856f36a705d": "MI_PerfectForm_Linear_Gradient",
+  "a91e1db4-f84c-5cc4-86c6-475541f0adfa": "MI_PerfectForm_Linear_Gradient",
+  "5979d7d5-dd59-53ed-a593-7bb4efe21f79": "MI_PerfectForm_Linear_Gradient",
+  "8156ba84-3f18-59bc-8272-e0fbced7bd2a": "MI_PerfectForm_Linear_Gradient",
+  "c313536a-e78e-548b-a6a1-39b27140f7c4": "MI_PerfectForm_Linear_Gradient",
+  "9bc1f86a-5621-5b30-844e-9ec086913f6a": "MI_PerfectForm_Linear_Gradient",
+  "03ede918-c996-542f-9d75-8397acf7e121": "MI_PerfectForm_Linear_Gradient",
+  "22d3c4dc-2760-5e3a-b279-aae2d7a5be53": "MI_PerfectForm_Linear_Gradient",
+  "af800263-6c00-55fe-b2d1-219f1ecae33a": "MI_PerfectForm_Linear_Gradient",
+  "7f490e0e-f679-597f-ae05-c3e592f952f0": "MI_PerfectForm_Linear_Gradient",
+  "b32b89c7-778c-5e46-b5d2-699cf1a69fcb": "MI_PerfectForm_Linear_Gradient",
+  "7f0fa067-ce6f-5a6e-8609-13378a6a772b": "MI_PerfectForm_Linear_Gradient",
+  "64f6fa0c-ec42-54c3-bce8-7528a61b83c1": "MI_PerfectForm_Linear_Gradient",
+  "39176f42-fee6-5301-852b-ee28a28bf211": "MI_PerfectForm_Linear_Gradient",
+  "e0eabd5c-8235-57b7-8e76-7c0a72900e42": "MI_PerfectForm_Linear_Gradient",
+  "6ce21fde-86ca-5a47-ae0c-1b5e2e5a9552": "MI_PerfectForm_Linear_Gradient",
+  "df76fd9f-2f88-5002-86bf-9343c6b54eae": "MI_PerfectForm_Linear_Gradient",
+  "04d161bd-235c-5554-8909-26e8e475bcf2": "MI_PerfectForm_Linear_Gradient",
+  "90873e86-fabc-5e3e-b228-ed12a376e093": "MI_PerfectForm_Linear_Gradient",
+  "a114337d-04b4-5c02-9899-72f85794c5ae": "MI_PerfectForm_Linear_Gradient",
+  "38b8d479-d413-5720-8f71-ff290b626d4b": "MI_PerfectForm_Linear_Gradient",
+  "85106e53-47ae-5f9c-ac1c-c9ea508f6158": "MI_PerfectForm_Linear_Gradient",
+  "d034b336-674c-5eee-a013-4f13d7c7e209": "MI_PerfectForm_Linear_Gradient",
+  "9fd5875f-a895-53af-b874-b3a18de17198": "MI_PerfectForm_Linear_Gradient",
+  "071be162-d079-5675-bdd3-378c8b292b54": "MI_PerfectForm_Linear_Gradient",
+  "fb79de69-45c8-5f9d-9df1-3cc1ab01fece": "MI_PerfectForm_Linear_Gradient",
+  "525fd61a-5bd5-5749-9b4e-279db611562b": "MI_PerfectForm_Linear_Gradient",
+  "bd5d0f6d-41bd-5b81-84f4-3832e5fc67f5": "MI_PerfectForm_Linear_Gradient",
+  "93a7ff50-8fd6-5a95-a29a-20c1eb6028c4": "MI_PerfectForm_Linear_Gradient",
+  "10bd0446-d014-5ad9-999f-0125d39b928b": "MI_PerfectForm_Linear_Gradient",
+  "76452c3b-1891-5f3a-af9d-06313aa7970b": "MI_PerfectForm_Linear_Gradient",
+  "93a8f1d4-df84-538e-9862-a1968b14e3c7": "MI_PerfectForm_Linear_Gradient",
+  "ddae3b04-d592-5dd3-80d7-94b35535fc35": "MI_PerfectForm_Linear_Gradient",
+  "48717d17-d50f-5ffd-ac7e-b490bc50d978": "MI_PerfectForm_Linear_Gradient",
+  "6149b176-3ec5-5eb4-bc6b-cdba3b2f2d0d": "MI_PerfectForm_Linear_Gradient",
+  "a374a0b0-a442-5071-afc5-8ec333786206": "MI_PerfectForm_Linear_Gradient",
+  "9b19e12e-2002-56ea-8024-4ffacb9da10e": "MI_PerfectForm_Linear_Gradient",
+  "5c1b12b4-0a0d-5394-8937-c16550ccbc40": "MI_PerfectForm_Linear_Gradient",
+  "5f3103d4-46aa-56cd-9fcf-2a65a6ce9939": "MI_PerfectForm_Linear_Gradient",
+  "c95e0996-57c8-59ad-bf0c-11542472de23": "MI_PerfectForm_Linear_Gradient",
+  "3781847e-0f91-5eb1-8a21-1b00be52360d": "MI_PerfectForm_Linear_Gradient",
+  "51d1c752-47f6-5eca-9492-cf68e5f2e149": "MI_PerfectForm_Linear_Gradient",
+  "1bd422d5-c387-5071-ae52-9320110dbae6": "MI_PerfectForm_Linear_Gradient",
+  "4c5de8c2-5fae-5415-bd8e-11ffd2c61c6e": "MI_PerfectForm_Linear_Gradient",
+  "80000a20-37f8-5648-bf70-0c0c81dcff44": "MI_PerfectForm_Linear_Gradient",
+  "5269cde2-3398-5f33-b3d1-465257998727": "MI_PerfectForm_Linear_Gradient",
+  "dd3d93c0-7820-5e12-a6ca-42dc488c6765": "MI_PerfectForm_Linear_Gradient",
+  "15ed9712-e778-509f-9078-a6285b4c808b": "MI_PerfectForm_Linear_Gradient",
+  "d1e5282c-436b-56ca-9891-54fa77d01d42": "MI_PerfectForm_Linear_Gradient",
+  "8b2fdb8b-1c8f-5bc4-9c84-4a532c2d83cd": "MI_PerfectForm_Linear_Gradient",
+  "776fde76-aaf7-58fa-8024-3ac3dff83099": "MI_PerfectForm_Linear_Gradient",
+  "44339f67-2ca7-541f-94f1-58ad33ec8f51": "MI_PerfectForm_Linear_Gradient",
+  "e0610868-bb84-54ec-ae83-da4f7e582304": "MI_PerfectForm_Linear_Gradient",
+  "4eb076d6-5032-5f11-926a-7985662c0593": "MI_PerfectForm_Linear_Gradient",
+  "51797833-74d7-58b0-84ea-14adc93b92b3": "MI_PerfectForm_Linear_Gradient",
+  "03b4ad04-eed7-50f1-bbad-f98c80e5c279": "MI_PerfectForm_Linear_Gradient",
+  "a086f4a9-0047-51b8-b45f-1c86ea1c3984": "MI_PerfectForm_Linear_Gradient",
+  "e0e82780-95a4-5c25-b0ee-e6043ef4f1a0": "MI_PerfectForm_Linear_Gradient",
+  "53ef4640-0b5c-5a89-a7c3-5e6cac2180ea": "MI_PerfectForm_Linear_Gradient",
+  "0bd55f2d-9053-5835-a6d2-b61dd9210178": "MI_PerfectForm_Linear_Gradient",
+  "3c09b69f-8b9d-5f2c-9557-1b2527d85dcd": "MI_PerfectForm_Linear_Gradient",
+  "3d1e7cd2-9ee3-5e97-b7f0-f6ab7c593066": "MI_PerfectForm_Linear_Gradient",
+  "88366e26-57a5-5cd2-b075-4794610d8bd7": "MI_PerfectForm_Linear_Gradient",
+  "378cd268-5fd6-5694-bae1-944382f8cae8": "MI_PerfectForm_Linear_Gradient",
+  "9f772906-62b6-5754-bd02-e9633cd91142": "MI_PerfectForm_Linear_Gradient",
+  "e20d90ba-50fb-5ccd-8d41-d11136ba4694": "MI_PerfectForm_Linear_Gradient",
+  "6fa671c8-a5bd-54a3-91fd-90ae4254c15b": "MI_PerfectForm_Linear_Gradient",
+  "03d9e401-5ab7-51b9-9146-32b343685ab9": "MI_PerfectForm_Linear_Gradient",
+  "3ace1aaa-30a4-5d33-9373-f19385387b36": "MI_PerfectForm_Linear_Gradient",
+  "7263caf6-19db-505c-9246-6d785a7850a2": "MI_PerfectForm_Linear_Gradient",
+  "a2c6a224-6f37-5d01-8ecb-0a23acb3ebca": "MI_PerfectForm_Linear_Gradient",
+  "cf9e7a0a-b9ee-54d3-8b9c-3b3ce2448c9f": "MI_PerfectForm_Linear_Gradient",
+  "41fb3deb-01e3-5803-acdc-ab830cee62cf": "MI_PerfectForm_Linear_Gradient",
+  "4ef077a0-3e28-5d58-9651-6358125f9a2c": "MI_PerfectForm_Linear_Gradient",
+  "a9bb9ef3-6af5-5a5e-9ec9-bb8b6130fb07": "MI_PerfectForm_Linear_Gradient",
+  "231775fe-4b04-5c9c-9f6a-686f8c1040b3": "MI_PerfectForm_Linear_Gradient",
+  "a19fedbf-4cdd-5368-9cab-cdffda931190": "MI_PerfectForm_Linear_Gradient",
+  "db5b1c4f-66c0-56d4-8287-ed37c2133ed8": "MI_PerfectForm_Linear_Gradient",
+  "0290df12-d18f-5659-a3aa-36130e391ca5": "MI_PerfectForm_Linear_Gradient",
+  "61bc618a-374c-52ce-827d-8b17eab51b1b": "MI_PerfectForm_Linear_Gradient",
+  "e23259bf-fb37-564e-8bc0-9a0493dfd86b": "MI_PerfectForm_Linear_Gradient",
+  "20454d96-898b-51ba-b8e3-0e845342b482": "MI_PerfectForm_Linear_Gradient",
+  "4548b9f1-f5c4-5a61-847f-6a006012457f": "MI_PerfectForm_Linear_Gradient",
+  "df8cf7d1-22a3-54be-b641-672dc13b1f9e": "MI_PerfectForm_Linear_Gradient",
+  "0022e765-edde-55a3-917c-ce2cbddc1a75": "MI_PerfectForm_Linear_Gradient",
+  "ca7d4628-cc31-54cf-af51-6f2aba23af61": "MI_PerfectForm_Linear_Gradient",
+  "6c919cb8-fa22-5958-b8b5-be41ddd4483b": "MI_PerfectForm_Linear_Gradient",
+  "24bf86a7-4f6b-5c06-98ac-5c3d7decfa7c": "MI_PerfectForm_Linear_Gradient",
+  "dae426d6-3eee-521a-8937-ee2a231d1968": "MI_PerfectForm_Linear_Gradient",
+  "e8d69a38-f5ce-5124-90b3-954caa3e549e": "MI_PerfectForm_Linear_Gradient",
+  "68e477e9-f3a0-59e8-b51e-c7fd57fa7736": "MI_PerfectForm_Linear_Gradient",
+  "d07858da-7cb0-5995-8f6c-2b11036723f4": "MI_PerfectForm_Linear_Gradient",
+  "4faabbe2-7f52-5ddb-9935-c0a089374349": "MI_PerfectForm_Linear_Gradient",
+  "9342af54-a4c5-594d-98c8-33b0c941f84b": "MI_PerfectForm_Linear_Gradient",
+  "2459ab16-360a-5d82-86b2-306dcc29b921": "MI_PerfectForm_Linear_Gradient",
+  "2cf4323c-bf1c-5d39-8253-89c922e1cbe1": "MI_PerfectForm_Linear_Gradient",
+  "ba518aaf-695b-5995-9fb5-8c938e43f1b9": "MI_PerfectForm_Linear_Gradient",
+  "5c821be4-9fa6-50fd-b15b-3be050441ab5": "MI_PerfectForm_Linear_Gradient",
+  "cc3e5e0e-c539-5025-93d2-880dc3fcfa95": "MI_PerfectForm_Linear_Gradient",
+  "34933d2b-73a5-522b-aea3-5d4af38e8bda": "MI_PerfectForm_Linear_Gradient",
+  "c045dbf8-05f6-54f0-9454-c1f62fa48fb7": "MI_PerfectForm_Linear_Gradient",
+  "e4322ac8-88d8-51e0-af3d-a025223692b5": "MI_PerfectForm_Linear_Gradient",
+  "e234ed42-f69b-5c95-a18b-cb016ffdbd8d": "MI_PerfectForm_Linear_Gradient",
+  "babab4da-4d19-52d0-95b7-91c0aa3b5a4e": "MI_PerfectForm_Linear_Gradient",
+  "eba89c45-f1b7-5cf6-9802-30eb0e1255c3": "MI_PerfectForm_Linear_Gradient",
+  "7a2f5d45-cccc-58e1-afad-d5f82a83ea82": "MI_PerfectForm_Linear_Gradient",
+  "c76faa84-1c22-5cc1-8f7f-d527a95f16f9": "MI_PerfectForm_Linear_Gradient",
+  "dde8c364-061f-55ea-a8ba-63d5f18aefa6": "MI_PerfectForm_Linear_Gradient",
+  "91667eb6-7eed-5466-81ce-e76cc3a01d5e": "MI_PerfectForm_Linear_Gradient",
+  "c477f88f-e229-5235-8fa8-f55651231965": "MI_PerfectForm_Linear_Gradient",
+  "5a0b4ee6-4dfa-515f-be87-69a46809e0f7": "MI_PerfectForm_Linear_Gradient",
+  "e64eb0d7-91a4-538e-a006-7bded7dc39b5": "MI_PerfectForm_Linear_Gradient",
+  "74c3cce9-adb0-5132-ae54-4ab3da8eb1a3": "MI_PerfectForm_Linear_Gradient",
+  "d4f4b7ab-0707-5ec8-8aa1-b84d1d099bdc": "MI_PerfectForm_Linear_Gradient",
+  "a12b17f5-8b0f-525e-925c-29316583a4c8": "MI_PerfectForm_Linear_Gradient",
+  "c645ecd7-d19b-5c1b-a13d-0949a4fcc7cc": "MI_PerfectForm_Linear_Gradient",
+  "c9fe4884-62ce-5f5c-8633-c99d32f9f45b": "MI_PerfectForm_Linear_Gradient",
+  "adcc0917-afbd-5d07-800f-8dcfcfd4c7b9": "MI_PerfectForm_Linear_Gradient",
+  "6de582e4-6bda-59b3-9826-73811c429a13": "MI_PerfectForm_Linear_Gradient",
+  "5effae1c-f5c3-5ae5-9d98-a79f2362789c": "MI_PerfectForm_Linear_Gradient",
+  "dcb96f6a-2371-56ff-b15e-ec0f5f45ddd4": "MI_PerfectForm_Linear_Gradient",
+  "69ba1b59-19b5-5761-9acf-1c08492953f8": "MI_PerfectForm_Linear_Gradient",
+  "f824b467-77fb-521d-8acd-84dbe021f4bb": "MI_PerfectForm_Linear_Gradient",
+  "952b99e4-3c42-5b5b-b3d9-2c0ed49a7050": "MI_PerfectForm_Linear_Gradient",
+  "da3a9462-db35-5481-9fee-2e5450784d7c": "MI_PerfectForm_Linear_Gradient",
+  "6d963254-90a4-564f-92ff-fed4ca2d03ce": "MI_PerfectForm_Linear_Gradient",
+  "d8379af1-2f80-5176-b18f-6de2432e106b": "MI_PerfectForm_Linear_Gradient",
+  "3f5dcdb8-de90-5d46-8911-51af36b41186": "MI_PerfectForm_Linear_Gradient",
+  "b49b5669-f779-53c9-bba6-46d61afc7924": "MI_PerfectForm_Linear_Gradient",
+  "79811f63-e2b6-52c1-875e-a2a34be7bd89": "MI_PerfectForm_Linear_Gradient",
+  "9c67996c-3e2e-5f3b-8d03-c65679eaebea": "MI_PerfectForm_Linear_Gradient",
+  "79ea1228-af6a-5556-b821-d369dd24624e": "MI_PerfectForm_Linear_Gradient",
+  "f7960b5b-a89e-5d11-bcd7-379e9b57a30b": "MI_PerfectForm_Linear_Gradient",
+  "23b7eb0b-e62d-5645-b9d5-33c5eef62538": "MI_PerfectForm_Linear_Gradient",
+  "5da5509b-314b-5b14-90a7-108e35c9539b": "MI_PerfectForm_Linear_Gradient",
+  "b97501b9-1f7f-5bd2-8a08-dde9cc269a31": "MI_PerfectForm_Linear_Gradient",
+  "fd9c2c0d-3cec-52a3-96fe-3b59752d953c": "MI_PerfectForm_Linear_Gradient",
+  "c9e6832c-f74f-578f-8783-60488854ff5d": "MI_PerfectForm_Linear_Gradient",
+  "c3a63d3a-4cd8-5e9e-bd12-62735ecdba35": "MI_PerfectForm_Linear_Gradient",
+  "296d6f37-0b5f-5f2c-85d1-77ce754e27b1": "MI_PerfectForm_Linear_Gradient",
+  "0e4ba0b4-4a2e-5a39-8bcb-3d245aba2931": "MI_PerfectForm_Linear_Gradient",
+  "247c65c3-de31-5937-aed5-dcd2b8277e15": "MI_PerfectForm_Linear_Gradient",
+  "bfe88906-9d52-5775-bb62-883fcbbba989": "MI_PerfectForm_Linear_Gradient",
+  "3f76624f-2ebd-5590-a396-beff53b592c7": "MI_PerfectForm_Linear_Gradient",
+  "06af5ee6-673f-5cf5-b433-f4cc4c4f8927": "MI_PerfectForm_Linear_Gradient",
+  "6bd102e3-ba8f-521c-8cdf-e140be67c337": "MI_PerfectForm_Linear_Gradient",
+  "97492d96-d700-5e35-933c-661612d638dc": "MI_PerfectForm_Linear_Gradient",
+  "329b981a-1aae-5194-8c0c-b93954cb4948": "MI_PerfectForm_Linear_Gradient",
+  "b0c32cfc-786d-5bc7-9c32-42f4b7588116": "MI_PerfectForm_Linear_Gradient",
+  "2d43c6e8-cf8c-5442-a7cc-a7805cd8c4eb": "MI_PerfectForm_Linear_Gradient",
+  "d4dd5643-d245-5a50-9dde-6763150ed588": "MI_PerfectForm_Linear_Gradient",
+  "39b8e2b4-d117-5f25-9a7c-7ee60d248e81": "MI_PerfectForm_Linear_Gradient",
+  "39cb4cef-443a-5b5d-940d-23a927d875c2": "MI_PerfectForm_Linear_Gradient",
+  "1922d53d-9e2e-5e43-808d-191562f9c6ce": "MI_PerfectForm_Linear_Gradient",
+  "79875d0b-86bd-5efa-b050-470abeeaf97c": "MI_PerfectForm_Linear_Gradient",
+  "a9cb20e3-253f-596c-8523-62a2a767a282": "MI_PerfectForm_Linear_Gradient",
+  "ce6e5cf9-2970-5f58-b90e-fb1a0989bb20": "MI_PerfectForm_Linear_Gradient",
+  "4fc203d0-0e76-505f-a15f-e7f11fc42c2a": "MI_PerfectForm_Linear_Gradient",
+  "d52a9799-b14c-5ad3-805a-e56cff066c55": "MI_PerfectForm_Linear_Gradient",
+  "b9e8533f-58fe-5c84-b645-476f0716fe0c": "MI_PerfectForm_Linear_Gradient",
+  "9b672824-036c-51ff-866c-e6659da4e5af": "MI_PerfectForm_Linear_Gradient",
+  "4b5a65c9-e69f-5385-a04c-25a899b79122": "MI_PerfectForm_Linear_Gradient",
+  "6a0838cd-29d5-5495-83b6-38d37bbe1554": "MI_PerfectForm_Linear_Gradient",
+  "8467954e-e3b5-500c-b0ff-758d928a65f2": "MI_PerfectForm_Linear_Gradient",
+  "b0f42982-d1af-53ce-ab32-35f320d1d4ae": "MI_PerfectForm_Linear_Gradient",
+  "11691259-371a-5d50-a535-51e0a7d71617": "MI_PerfectForm_Linear_Gradient",
+  "9a286cac-06cb-513b-9b64-d4571d8ed5bc": "MI_PerfectForm_Linear_Gradient",
+  "8a5fe7e5-1ab5-5926-8370-872658e251dd": "MI_PerfectForm_Linear_Gradient",
+  "4d39c1aa-3b49-50b2-9e8b-c6bfa4bf79d7": "MI_PerfectForm_Linear_Gradient",
+  "a909aa12-7efe-5281-b97f-504279c7c242": "MI_PerfectForm_Linear_Gradient",
+  "e646b05b-478d-52ea-8ea7-702c806efc3b": "MI_PerfectForm_Linear_Gradient",
+  "266b414c-568a-5fb8-9ebe-08a4ac164b61": "MI_PerfectForm_Linear_Gradient",
+  "e94e1ac1-5063-51f2-a0a4-ce3c80cd1342": "MI_PerfectForm_Linear_Gradient",
+  "e1e86b4c-d3f1-541c-b276-e0e3bda64094": "MI_PerfectForm_Linear_Gradient",
+  "f1d0c667-fb42-5122-89f7-fa7fbc6da239": "MI_PerfectForm_Linear_Gradient",
+  "d47f3458-d1f8-5ce7-82f6-5b1aea0cb816": "MI_PerfectForm_Linear_Gradient",
+  "7ab959ab-3c22-58b8-b1a7-7c96c46f0436": "MI_PerfectForm_Linear_Gradient",
+  "03e708ad-c64b-5d1e-aac6-303f0eab6f75": "MI_PerfectForm_Linear_Gradient",
+  "9bd6a0b9-e128-5b27-96c2-393801204d7e": "MI_PerfectForm_Linear_Gradient",
+  "9c5ae555-2a9a-59de-94af-075bdd6e3983": "MI_PerfectForm_Linear_Gradient",
+  "803cbcd0-80ef-5178-b9b2-1808ca5621e7": "MI_PerfectForm_Linear_Gradient",
+  "5f56ff75-3858-59b1-8dc1-02ef48c98f35": "MI_PerfectForm_Linear_Gradient",
+  "2ad147da-0482-5db0-9a71-6032b5b6a4a6": "MI_PerfectForm_Linear_Gradient",
+  "ecb56cba-4906-594f-aadf-f1760b3f3079": "MI_PerfectForm_Linear_Gradient",
+  "ce600279-efa9-5dc6-bc00-49d290d37101": "MI_PerfectForm_Linear_Gradient",
+  "e29b2970-a7df-5928-8af8-31c3264f4666": "MI_PerfectForm_Linear_Gradient",
+  "45f5474e-4994-5d82-bd69-e0d5ea54c338": "MI_PerfectForm_Linear_Gradient",
+  "774e9ce6-eac9-5b2d-b4fe-bdd37cf57c81": "MI_PerfectForm_Linear_Gradient",
+  "f7430e95-022c-5e0b-bc2d-0a3cc85372cd": "MI_PerfectForm_Linear_Gradient",
+  "be3d150a-3769-503b-80d6-21cd59b1f7f3": "MI_PerfectForm_Linear_Gradient",
+  "0e6328e5-1682-5c13-8ca8-6f43e963191f": "MI_PerfectForm_Linear_Gradient",
+  "3daa836f-6fa2-5ab0-85a0-af868287c8e2": "MI_PerfectForm_Linear_Gradient",
+  "017b0c8b-a3b0-55ee-aa0a-cb06d6a83610": "MI_PerfectForm_Linear_Gradient",
+  "00680edb-9ecc-572f-bc9d-313bf4b4ca70": "MI_PerfectForm_Linear_Gradient",
+  "8306cffc-a650-5813-8a81-d4134b65e0b2": "MI_PerfectForm_Linear_Gradient",
+  "044aadcf-8b40-5e78-9419-1ab8b0580c14": "MI_PerfectForm_Linear_Gradient",
+  "86095ff0-969c-5d2d-9333-1ccce2bf5806": "MI_PerfectForm_Linear_Gradient",
+  "91b7d2dd-e8b5-52d6-863f-4174513164b6": "MI_PerfectForm_Linear_Gradient",
+  "c3f3a42c-a574-5d0b-8020-f9c85f6fd5eb": "MI_PerfectForm_Linear_Gradient",
+  "95c0f5d6-0798-5a75-9912-070f24e3c899": "MI_PerfectForm_Linear_Gradient",
+  "65436a39-a6f7-578b-9f64-260f200feffa": "MI_PerfectForm_Linear_Gradient",
+  "fae56202-334f-5bf7-86fd-89828e5ec5da": "MI_PerfectForm_Linear_Gradient",
+  "1009e369-2e40-54fa-8792-25007fff3033": "MI_PerfectForm_Linear_Gradient",
+  "c7816512-e561-52e1-8384-9f090da24f6c": "MI_PerfectForm_Linear_Gradient",
+  "fc569b0e-94f4-56d5-91a6-c1c4e6508ee6": "MI_PerfectForm_Linear_Gradient",
+  "3b2eb0e2-9e8c-5e06-ad6a-2877354e3aa9": "MI_PerfectForm_Linear_Gradient",
+  "11ee417d-964c-5000-a1b4-ed2ed9b5bd28": "MI_PerfectForm_Linear_Gradient",
+  "24bed855-d4bb-54b4-94f1-6293998f5376": "MI_PerfectForm_Linear_Gradient",
+  "29e08cff-bc2c-565b-96d8-ac4ebe16c1cd": "MI_PerfectForm_Linear_Gradient",
+  "6dde8e4e-0a8a-514a-9d2c-5016476b674b": "MI_PerfectForm_Linear_Gradient",
+  "2ad6c71f-8fe4-54a7-ada7-e422a4f9d5c9": "MI_PerfectForm_Linear_Gradient",
+  "f01d1b79-f837-573c-8fb3-f51f80fb170b": "MI_PerfectForm_Linear_Gradient",
+  "cc8084eb-f7fc-5074-a8a4-dbd854763c84": "MI_PerfectForm_Linear_Gradient",
+  "a8e28854-4f61-5553-bec2-960a1c62fd60": "MI_PerfectForm_Linear_Gradient",
+  "30577a40-351b-54e8-bae2-0396e5517e4d": "MI_PerfectForm_Linear_Gradient",
+  "b197038f-cdac-5ec0-a998-2bf535f0767a": "MI_PerfectForm_Linear_Gradient",
+  "0224b7c5-ad4b-5dc5-a525-ab62a32a8035": "MI_PerfectForm_Linear_Gradient",
+  "cee0bc75-0317-575e-ae26-058489a1e153": "MI_PerfectForm_Linear_Gradient",
+  "c4e89405-a629-5999-928b-b5dd849e4df0": "MI_PerfectForm_Linear_Gradient",
+  "5141b654-8aa1-52d2-a9b5-baa33f892d8a": "MI_PerfectForm_Linear_Gradient",
+  "71cb2a6f-e5c1-5b6d-8d57-658c40090b95": "MI_PerfectForm_Linear_Gradient",
+  "11c9083e-036f-5ac6-9cec-f5021b9d4ee8": "MI_PerfectForm_Linear_Gradient",
+  "f7f17835-0985-55af-8d04-217e5ded63c5": "MI_PerfectForm_Linear_Gradient",
+  "e13c12c1-7e4d-5829-b298-a6098a99c696": "MI_PerfectForm_Linear_Gradient",
+  "c2b614f0-e6cc-5b1e-8250-3cefa2860971": "MI_PerfectForm_Linear_Gradient",
+  "d412bce4-6b3f-500d-a359-af73d4499799": "MI_PerfectForm_Linear_Gradient",
+  "0a329ace-9900-530f-8848-c74ce85056db": "MI_PerfectForm_Linear_Gradient",
+  "da3afa27-01d1-5e65-9324-9ce7059f1371": "MI_PerfectForm_Linear_Gradient",
+  "10f08550-85eb-547e-8e77-cc62aa0947dc": "MI_PerfectForm_Linear_Gradient",
+  "01f37645-b415-5255-9808-825f267670c3": "MI_PerfectForm_Linear_Gradient",
+  "8794f61b-7a84-533b-86e0-9bccd529a341": "MI_PerfectForm_Linear_Gradient",
+  "cee5ff5e-0d5d-507b-bba1-4e31e2fd9c1d": "MI_PerfectForm_Linear_Gradient",
+  "363758a8-90a3-5cce-8854-39fef2be6fe4": "MI_PerfectForm_Linear_Gradient",
+  "71f25a7c-a93c-5091-b00f-7e1b72e36cf5": "MI_PerfectForm_Linear_Gradient",
+  "2ebea97c-3c20-5f91-bc0b-92580e1ce45b": "MI_PerfectForm_Linear_Gradient",
+  "898f7d34-b317-521f-8184-26215cdf838c": "MI_PerfectForm_Linear_Gradient",
+  "7a5a7049-aadf-53fd-9a53-748f206d3e31": "MI_PerfectForm_Linear_Gradient",
+  "dc15f8e6-c217-5944-a9bf-044b6053674c": "MI_PerfectForm_Linear_Gradient",
+  "a6219a14-dbb8-5e08-a0c8-a77e1bbd170d": "MI_PerfectForm_Linear_Gradient",
+  "5ab21e8e-798c-50ff-bc49-98e61146c6e8": "MI_PerfectForm_Linear_Gradient",
+  "ada78e32-e06b-5475-b512-662c4fcaef02": "MI_PerfectForm_Linear_Gradient",
+  "64f2a413-c033-5dca-a7bc-a3c97a0ff363": "MI_PerfectForm_Linear_Gradient",
+  "b462b38d-46b7-5e32-9377-f8f80c769762": "MI_PerfectForm_Linear_Gradient",
+  "4b94f97a-bfab-5475-8ba8-17ae81e958a8": "MI_PerfectForm_Linear_Gradient",
+  "dc5207f8-8494-5016-a31c-b37028de14ed": "MI_PerfectForm_Linear_Gradient",
+  "e276dd38-ee10-513c-85d0-cc99d109d9e8": "MI_PerfectForm_Linear_Gradient",
+  "81f81539-c7ca-5377-a880-4c895edee00b": "MI_PerfectForm_Linear_Gradient",
+  "570d9d26-48b9-54bf-bc81-ef2a7da13d67": "MI_PerfectForm_Linear_Gradient",
+  "7d17624e-48cf-587e-821d-e412fdf9db0f": "MI_PerfectForm_Linear_Gradient",
+  "037615fe-bd30-5914-b200-1bfb0abee087": "MI_PerfectForm_Linear_Gradient",
+  "7224240d-86ac-578d-b5c6-db2084133551": "MI_PerfectForm_Linear_Gradient",
+  "e17043e7-00c4-5e26-9e7a-cdd50ba2b331": "MI_PerfectForm_Linear_Gradient",
+  "352f0048-662e-5bdd-9ddf-41e5798d7f45": "MI_PerfectForm_Linear_Gradient",
+  "f94e6463-e1ed-55c1-ab6b-4b25349d9f41": "MI_PerfectForm_Linear_Gradient",
+  "4e96d872-e855-541a-8d84-2cfc8b713729": "MI_PerfectForm_Linear_Gradient",
+  "1930d1ff-ee00-5e37-b300-54c17b1a11ab": "MI_PerfectForm_Linear_Gradient",
+  "e6ff838b-e443-5159-8874-9be664ff3c33": "MI_PerfectForm_Linear_Gradient",
+  "fd89176b-ddd3-5446-aa88-4d6e4db7aa33": "MI_PerfectForm_Linear_Gradient",
+  "7fc47a5c-b432-5f46-8952-574d71f09609": "MI_PerfectForm_Linear_Gradient",
+  "92f4a538-52eb-5eef-983c-33e492c888e0": "MI_PerfectForm_Linear_Gradient",
+  "79b6e23e-ea94-59c8-9eee-ffe53701aae2": "MI_PerfectForm_Linear_Gradient",
+  "08967b80-4965-5e9b-9022-8ec73e9e5307": "MI_PerfectForm_Linear_Gradient",
+  "527fbf07-c3d7-5005-9712-e760ec05b6df": "MI_PerfectForm_Linear_Gradient",
+  "6e639fff-5f79-5c04-a9e7-31304655853d": "MI_PerfectForm_Linear_Gradient",
+  "61d6d9f2-2cc1-566f-b25f-5e8386ff8dbf": "MI_PerfectForm_Linear_Gradient",
+  "62187c81-8166-5485-be0a-3b57c22d36b1": "MI_PerfectForm_Linear_Gradient",
+  "0c33f592-45b3-5a6b-bc54-6779345d0122": "MI_PerfectForm_Linear_Gradient",
+  "0fd5a603-c097-5574-9949-6ba3920c9b0f": "MI_PerfectForm_Linear_Gradient",
+  "1e1eb2a3-0b14-53f9-b902-0d080c983eab": "MI_PerfectForm_Linear_Gradient",
+  "27d27d28-e7b5-5cc1-95e4-1773917d4e9f": "MI_PerfectForm_Linear_Gradient",
+  "4aeb4dde-0cbd-5d6e-b850-9ed8f41f7ee0": "MI_PerfectForm_Linear_Gradient",
+  "598a8ce2-deaa-5db2-88bb-b3cd7cbb2429": "MI_PerfectForm_Linear_Gradient",
+  "a73650a8-a8ec-5da7-90b8-9e64383024b8": "MI_PerfectForm_Linear_Gradient",
+  "a127dd49-91a3-5e46-a5f3-f9e813552b08": "MI_PerfectForm_Linear_Gradient",
+  "57f5a640-3fef-5b66-bfc4-42535db34f66": "MI_PerfectForm_Linear_Gradient",
+  "187f5885-955b-5c96-80ce-997132e7eacc": "MI_PerfectForm_Linear_Gradient",
+  "9f1f233a-3a8e-5d25-af3a-89ab52b43de7": "MI_PerfectForm_Linear_Gradient",
+  "3f3794e9-2661-5636-a3d0-98ccdaacd489": "MI_PerfectForm_Linear_Gradient",
+  "413863de-a31f-5598-9b45-6720a63ba5d4": "MI_PerfectForm_Linear_Gradient",
+  "5c7ad1c6-3532-5860-ae46-eae9ee4dbd5c": "MI_PerfectForm_Linear_Gradient",
+  "88b3cfb1-5ac3-52a4-97a5-2c563d735c62": "MI_PerfectForm_Linear_Gradient",
+  "223e0af5-97e7-5d2a-8a6e-116cce600198": "MI_PerfectForm_Linear_Gradient",
+  "373752f7-e3f5-5b31-a664-00c5d4d87c8d": "MI_PerfectForm_Linear_Gradient",
+  "32137399-100f-58fb-bfc5-6218ccfb13e6": "MI_PerfectForm_Linear_Gradient",
+  "6608e014-49c0-5833-a587-316cc840da58": "MI_PerfectForm_Linear_Gradient",
+  "de941aea-d614-57e4-978d-cd3c662718f3": "MI_PerfectForm_Linear_Gradient",
+  "d37796e4-0300-5fcd-8fef-721afcc34135": "MI_PerfectForm_Linear_Gradient",
+  "d8ff9228-758d-5fb9-9107-1536d53fc90d": "MI_PerfectForm_Linear_Gradient",
+  "c8bba089-7fa9-503b-af95-8d95336c5ce6": "MI_PerfectForm_Linear_Gradient",
+  "d9794cd6-37d7-5741-95dc-e8d7ad0f1f02": "MI_PerfectForm_Linear_Gradient",
+  "e998df65-815b-5d82-84d9-522f277426c8": "MI_PerfectForm_Linear_Gradient",
+  "c05344f5-0296-533c-b942-022b44f2f68d": "MI_PerfectForm_Linear_Gradient",
+  "4a2acff6-7744-5ce0-8854-65b838b38a6e": "MI_PerfectForm_Linear_Gradient",
+  "23408d4b-523c-515e-8c87-767a73fe8c37": "MI_PerfectForm_Linear_Gradient",
+  "94c76bd1-766a-55ac-aa14-b11dfcad4eed": "MI_PerfectForm_Linear_Gradient",
+  "70478533-3756-572f-b4c6-8fcd630746c5": "MI_PerfectForm_Linear_Gradient",
+  "a7db1461-e622-55a7-8023-a37bca215e07": "MI_PerfectForm_Linear_Gradient",
+  "2e7c192a-c3e8-5ddb-97b6-dbbfee530599": "MI_PerfectForm_Linear_Gradient",
+  "5eaeb8e8-e7fc-54b7-80c0-e93327707917": "MI_PerfectForm_Linear_Gradient",
+  "d2116ac7-94ab-552e-aac8-b98c096aabbd": "MI_PerfectForm_Linear_Gradient",
+  "efe951a1-dec6-5cb4-9518-4e6f90925b87": "MI_PerfectForm_Linear_Gradient",
+  "b5969019-02a6-5019-a4f2-a71e148eda58": "MI_PerfectForm_Linear_Gradient",
+  "a3bd7823-29d5-5b6c-afa2-0d1f22186337": "MI_PerfectForm_Linear_Gradient",
+  "4cb523d2-8446-5872-8518-b5b9c0761fcf": "MI_PerfectForm_Linear_Gradient",
+  "1506bfbe-a86e-5d6f-9735-2a4b72261ca4": "MI_PerfectForm_Linear_Gradient",
+  "4e9614b3-4b8c-5e11-9164-00a3ff89cb30": "MI_PerfectForm_Linear_Gradient",
+  "cc0f51d7-e2f7-56c9-b5eb-f6f270c8412a": "MI_PerfectForm_Linear_Gradient",
+  "5d02b0f1-1718-5b8a-a4eb-296eb930fddf": "MI_PerfectForm_Linear_Gradient",
+  "c8463e39-1e04-5c65-9036-cfc028b1384c": "MI_PerfectForm_Linear_Gradient",
+  "fa5074b6-395d-5186-95f0-4d57f26fb0c7": "MI_PerfectForm_Linear_Gradient",
+  "adcc59fb-397d-5f1d-b0cc-aca713da2562": "MI_PerfectForm_Linear_Gradient",
+  "8bffd56c-753e-5944-9648-9f3258b85ee9": "MI_PerfectForm_Linear_Gradient",
+  "9c5e79ec-0aeb-5742-bdff-943c99e10138": "MI_PerfectForm_Linear_Gradient",
+  "df40493d-f47e-5a5c-9cde-2bc6149bbbac": "MI_PerfectForm_Linear_Gradient",
+  "82bb832b-ca8b-5549-90ed-4ab688cf56f7": "MI_PerfectForm_Linear_Gradient",
+  "51669ac2-9937-5a9f-a24a-9ba4fdd2df3b": "MI_PerfectForm_Linear_Gradient",
+  "9a3693c2-b972-5b61-8fa0-46484ec02b83": "MI_PerfectForm_Linear_Gradient",
+  "cc7ece98-0924-5292-9738-ffd532949e20": "MI_PerfectForm_Linear_Gradient",
+  "96e8e1f3-d24f-50bc-b795-26301ee2408a": "MI_PerfectForm_Linear_Gradient",
+  "12876d90-b4ff-52a4-a749-6482bd37f3d6": "MI_PerfectForm_Linear_Gradient",
+  "2c5a9154-f313-5f1b-a891-40565b378cf5": "MI_PerfectForm_Linear_Gradient",
+  "711184b0-3585-50f7-a1b7-3fbdf1045071": "MI_PerfectForm_Linear_Gradient",
+  "0f5dcd5f-b2f5-50ee-a6e8-1baa3983a193": "MI_PerfectForm_Linear_Gradient",
+  "408edb39-982d-593f-aed6-872a071a5195": "MI_PerfectForm_Linear_Gradient",
+  "5476b30b-c13e-5bb6-bf75-ad36d1c28910": "MI_PerfectForm_Linear_Gradient",
+  "d5f9a6a1-5971-5aa2-8cbe-c6624aeef30c": "MI_PerfectForm_Linear_Gradient",
+  "02506552-162a-5e28-9dff-5e70f1741cf1": "MI_PerfectForm_Linear_Gradient",
+  "10b09df0-a61f-5579-9916-6bac2555b2d9": "MI_PerfectForm_Linear_Gradient",
+  "8d4b3564-cf2e-52a3-8424-a3a0a4e42991": "MI_PerfectForm_Linear_Gradient",
+  "9275dbb1-1579-5a8c-ab05-2f5c79180af9": "MI_PerfectForm_Linear_Gradient",
+  "1774dd31-7f99-5df5-9439-e4a65b8c797b": "MI_PerfectForm_Linear_Gradient",
+  "74098ff8-64bf-58d7-9fcc-aa33a40c83b5": "MI_PerfectForm_Linear_Gradient",
+  "43362f9a-7d29-558b-a64f-23a5eaf74807": "MI_PerfectForm_Linear_Gradient",
+  "fc5ab087-e531-5767-99ba-3d492d8246c7": "MI_PerfectForm_Linear_Gradient",
+  "14fe1702-560d-55a9-849c-a085944b1df2": "MI_PerfectForm_Linear_Gradient",
+  "a88f1021-c54a-5ddc-a863-5a576113653f": "MI_PerfectForm_Linear_Gradient",
+  "41f48471-a3ef-5c38-bd12-d39aa3a59367": "MI_PerfectForm_Linear_Gradient",
+  "cc43b1c8-12a8-5f96-b9be-501feb8948b7": "MI_PerfectForm_Linear_Gradient",
+  "a64539cb-462f-5f7f-aa97-d5e7a8998e53": "MI_PerfectForm_Linear_Gradient",
+  "5ca0aa44-2df7-5a16-883f-0007f8bc3e66": "MI_PerfectForm_Linear_Gradient",
+  "058eba80-776e-5256-962d-006cd2d78f73": "MI_PerfectForm_Linear_Gradient",
+  "dea6536d-d2ca-5a60-918b-d6de1012bb17": "MI_PerfectForm_Linear_Gradient",
+  "732572e2-dccb-5011-98ef-40d3eb666481": "MI_PerfectForm_Linear_Gradient",
+  "b660baa5-6827-557e-bdde-90cc5b4c2f7e": "MI_PerfectForm_Linear_Gradient",
+  "1edcd10a-0b02-5f89-8c85-a0aa0d872502": "MI_PerfectForm_Linear_Gradient",
+  "b8a2319a-d931-5de9-ae4a-b4dcce188875": "MI_PerfectForm_Linear_Gradient",
+  "4a4716a5-dac8-5a15-8568-bced31a4f08a": "MI_PerfectForm_Linear_Gradient",
+  "93920b1f-af31-5ae6-b74f-52192bf438fe": "MI_PerfectForm_Glow_2",
+  "025b0483-9dec-5ad1-94df-7d173e664651": "MI_PerfectForm_Glow_2",
+  "4dec09ef-a8de-5b51-85b4-0df8dff4cbd9": "MI_PerfectForm_Glow_2",
+  "0400a0f6-63f3-5005-aa40-79271c4ac391": "MI_PerfectForm_Glow_2",
+  "ec1e09b1-8f12-5f12-98f3-aebbac8fdda6": "MI_PerfectForm_Glow_2",
+  "82578c27-f571-59c0-adec-385f467097fe": "MI_PerfectForm_Glow_2",
+  "f482af6c-28b8-5b96-946d-57a1e15c092f": "MI_PerfectForm_Glow_2",
+  "9b49d46c-4e8e-56ab-8b26-2e30ffc3bda5": "MI_PerfectForm_Glow_2",
+  "7cc198bb-0ce4-5639-bab7-878899f8352c": "MI_PerfectForm_Glow_2",
+  "7daef97b-dc89-5d39-ac20-185ef42a8699": "MI_PerfectForm_Glow_2",
+  "1eef40a4-be26-500f-be70-6f703c062224": "MI_PerfectForm_Glow_2",
+  "0f767002-3cd8-55e0-82cc-9cab8b795445": "MI_PerfectForm_Glow_2",
+  "e71a8fa0-8a00-56ac-bf62-a37fdd067e99": "MI_PerfectForm_Glow_2",
+  "04044f57-6313-5630-8179-599e4780ab82": "MI_PerfectForm_Glow_2",
+  "a03c3579-4d77-54df-8127-5ce37ad0707a": "MI_PerfectForm_Glow_2",
+  "94db9129-63fc-5408-970a-e341a98e370b": "MI_PerfectForm_Glow_2",
+  "013bfe30-6f78-582a-aeb3-23314078c91d": "MI_PerfectForm_Glow_2",
+  "0d5fc887-811e-5f98-b7bb-fc5de56cc0d1": "MI_PerfectForm_Glow_2",
+  "1f7fe91d-d642-5ef0-b78a-6ed9795ffd97": "MI_PerfectForm_Glow_2",
+  "35a0c9eb-ee10-5fc3-ac3b-7f642df83938": "MI_PerfectForm_Glow_2",
+  "742b53a9-6b6a-5391-87bc-4c3234b1d2b9": "MI_PerfectForm_Glow_2",
+  "fb6efa50-57a7-51eb-9a63-8a2a9e5e993c": "MI_PerfectForm_Glow_2",
+  "d6731aff-c378-5e9d-abc4-bd4c961a36d2": "MI_PerfectForm_Glow_2",
+  "cae87435-07dd-50a2-a22b-5be5ff2906f0": "MI_PerfectForm_Glow_2",
+  "e91cf2b1-cf6c-5321-a4eb-b07647c32b31": "MI_PerfectForm_Glow_2",
+  "8c5d54eb-971d-5ca7-8016-b4087fa4b5b8": "MI_PerfectForm_Glow_2",
+  "853c99fc-ffef-5648-8421-197baf8164c0": "MI_PerfectForm_Glow_2",
+  "9a60c2ac-3f5c-5706-bfb5-d1034fe95858": "MI_PerfectForm_Glow_2",
+  "7ceb7ee8-610c-558c-a959-49a5c69b8c48": "MI_PerfectForm_Glow_2",
+  "c8298aa6-a0af-5eff-a616-fb96fc01ba6e": "MI_PerfectForm_Glow_2",
+  "a27fcadd-efd6-5be6-b388-987d98ee7161": "MI_PerfectForm_Glow_2",
+  "6d7bf04c-2d39-5c80-b610-18415f306cf2": "MI_PerfectForm_Glow_2",
+  "e4ff2e8f-988f-56b8-96a1-afc4c8bf133e": "MI_PerfectForm_Glow_2",
+  "91cac2af-66f0-5834-8f84-e00a9e61a857": "MI_PerfectForm_Glow_2",
+  "2891ba48-bc74-5302-9e77-8971ac393929": "MI_PerfectForm_Glow_2",
+  "8e601332-2ccb-54b4-901b-d426d86eabcc": "MI_PerfectForm_Glow_2",
+  "f8727f83-b70c-5bac-bb9f-284fdf21435f": "MI_PerfectForm_Glow_2",
+  "e267aea8-b3e0-5507-b66c-df6c1160c4ec": "MI_PerfectForm_Glow_2",
+  "e9c38ce0-89f2-55fe-8ff8-544117b6afcf": "MI_PerfectForm_Glow_2",
+  "03015be2-3904-5234-8870-ef41de3e9e7b": "MI_PerfectForm_Glow_2",
+  "d60ab427-f109-5f81-aca4-f2cc600d17c3": "MI_PerfectForm_Glow_2",
+  "1c7749ce-ac60-520b-b19a-322947241b03": "MI_PerfectForm_Glow_2",
+  "88bf492b-3e13-59f8-8255-3f2be9d1b47f": "MI_PerfectForm_Glow_2",
+  "98319399-a4db-50d1-9967-cc9219589001": "MI_PerfectForm_Glow_2",
+  "d752d85b-27b3-53a7-a675-86222b8ec2bf": "MI_PerfectForm_Glow_2",
+  "4059875b-e910-5ab7-9f64-3e7fc187ab37": "MI_PerfectForm_Glow_2",
+  "32cd0367-c461-54ea-a1fe-d0d963f548f0": "MI_PerfectForm_Glow_2",
+  "8bf4c46d-ca91-5977-b696-d4260f92a277": "MI_PerfectForm_Glow_2",
+  "d56f90ce-8441-5447-a949-b66235226fd7": "MI_PerfectForm_Glow_2",
+  "ab931d01-9e98-584d-9800-64d16120fb22": "MI_PerfectForm_Glow_2",
+  "62375a00-8f44-573e-9424-5321d857cbf2": "MI_PerfectForm_Glow_2",
+  "02135ba3-8846-589f-818e-b3e3175a8ffa": "MI_PerfectForm_Glow_2",
+  "712294dc-acf7-565f-b07c-a88e49262e6c": "MI_PerfectForm_Glow_2",
+  "57c02917-28d5-570d-9833-348363b7cab6": "MI_PerfectForm_Glow_2",
+  "9bd15c88-aadc-5f42-acc0-612c04f1426b": "MI_PerfectForm_Glow_2",
+  "e3e33235-7395-5a92-b45a-173383b256b2": "MI_PerfectForm_Glow_2",
+  "3dc3f92e-b345-5268-8c58-82bbd0b414ff": "MI_PerfectForm_Glow_2",
+  "7bd5e732-92de-53e1-b0a8-715eb7a288b9": "MI_PerfectForm_Glow_2",
+  "4f1ee4c3-9b1b-5370-85d0-12eca860026e": "MI_PerfectForm_Glow_2",
+  "1e2bb57c-2ec4-50da-a655-5910745d6c71": "MI_PerfectForm_Glow_2",
+  "1253d1f9-6bfb-5893-b875-c8272bad1c9c": "MI_PerfectForm_Glow_2",
+  "ca2b3c84-6e55-5c05-879a-e11fcdce5943": "MI_PerfectForm_Glow_2",
+  "3148b17f-4cfb-59dc-bbe3-00ffa4f31be2": "MI_PerfectForm_Glow_2",
+  "cfcce138-23b1-516c-a8a5-1cb0b70784f4": "MI_PerfectForm_Glow_2",
+  "71d932a9-62b2-5109-9fd8-895b077fad91": "MI_PerfectForm_Glow_2",
+  "66605329-9703-5546-adc0-0135e9af37c2": "MI_PerfectForm_Glow_2",
+  "3d66246e-e4d6-5e72-a026-a20810637482": "MI_PerfectForm_Glow_2",
+  "2b97cb7e-dc4d-5121-8054-a22785ce8a7c": "MI_PerfectForm_Glow_2",
+  "b094e836-aa15-5f92-9c47-ceea348d95f1": "MI_PerfectForm_Glow_2",
+  "23d375b2-8bc5-565f-971c-1d61f62353df": "MI_PerfectForm_Glow_2",
+  "88e13828-d472-50ea-a641-7b3e3550eec5": "MI_PerfectForm_Glow_2",
+  "45307a01-17bb-5d81-bbba-9ae8259ff55b": "MI_PerfectForm_Glow_2",
+  "0ab8c74a-61cc-59d9-b95a-8003e9b62693": "MI_PerfectForm_Glow_2",
+  "9014697e-b376-5a02-8b4c-02b3fcd1ee50": "MI_PerfectForm_Glow_2",
+  "1f409fbe-a190-5f64-902c-6dc144e9c60a": "MI_PerfectForm_Glow_2",
+  "e68fac2a-519f-56d3-9cc2-9f895b5bc510": "MI_PerfectForm_Glow_2",
+  "b4d2be02-6438-5771-9dd9-8407d916f57f": "MI_PerfectForm_Glow_2",
+  "02a21bd2-c9bd-595c-9f5d-7245fb1ed32b": "MI_PerfectForm_Glow_2",
+  "29c98553-d3ee-5686-96bc-52067976df5b": "MI_PerfectForm_Glow_2",
+  "073e8f39-eb25-5fd5-a568-01b128b900e4": "MI_PerfectForm_Glow_2",
+  "f98235ea-8c37-5664-a23b-868a1f52f387": "MI_PerfectForm_Glow_2",
+  "c3ae568e-48ce-5673-ac2b-2a5f42e21ee8": "MI_PerfectForm_Glow_2",
+  "2f38a1d6-cc6a-5ae0-8252-cf62231e3f3e": "MI_PerfectForm_Glow_2",
+  "9bac79c1-66b9-5e9a-89e3-25f7acd78ae9": "MI_PerfectForm_Glow_2",
+  "02275728-3676-5eba-93ae-f0b5f3426b22": "MI_PerfectForm_Glow_2",
+  "f0ba401b-72b0-5af8-9c51-2bc28dd52f2f": "MI_PerfectForm_Glow_2",
+  "81e24d5c-bc07-5d82-a6fd-4c8e5ef29558": "MI_PerfectForm_Glow_2",
+  "91baa942-2ec6-537a-8363-b3175de5de46": "MI_PerfectForm_Glow_2",
+  "df41c745-bb76-5a64-8858-3e74029f3d1e": "MI_PerfectForm_Glow_2",
+  "c084fe7d-8155-51ee-a75b-8210ba81ee4e": "MI_PerfectForm_Glow_2",
+  "5a36bab0-b4bf-5496-99a2-466a2cfae87f": "MI_PerfectForm_Glow_2",
+  "81024907-bb8d-5bc3-9858-dda1218257cd": "MI_PerfectForm_Glow_2",
+  "34e542f0-553e-54de-9a6e-c3b4c141e920": "MI_PerfectForm_Glow_2",
+  "52fdca54-962e-57ad-80f8-7c9d489082c5": "MI_PerfectForm_Glow_2",
+  "5e8261cc-8549-5e2d-931d-39326406652e": "MI_PerfectForm_Glow_2",
+  "8aa2adcd-a613-527b-aa6a-7da4b7a70a65": "MI_PerfectForm_Glow_2",
+  "2f6df560-f6fe-5220-b4d7-c617456c3c92": "MI_PerfectForm_Glow_2",
+  "95e0f237-8a92-5886-89b2-61e251630973": "MI_PerfectForm_Glow_2",
+  "b4a25abd-13a8-5089-9797-505d5f3415bf": "MI_PerfectForm_Glow_2",
+  "cce78eaa-80c6-5933-90cd-41d8614d7b08": "MI_PerfectForm_Glow_2",
+  "1cdc840b-0a7d-55e0-bbc1-35e3f841cc48": "MI_PerfectForm_Glow_2",
+  "556f6408-b7a0-5ee4-866f-a090fbeeefd7": "MI_PerfectForm_Glow_2",
+  "44670dfa-1f87-5d76-9436-1ea404c68009": "MI_PerfectForm_Glow_2",
+  "34a75948-2014-5570-b51c-72d08e44eed2": "MI_PerfectForm_Glow_2",
+  "a7f0e7c8-7852-56f7-9976-7904c5819ffa": "MI_PerfectForm_Glow_2",
+  "38145281-7343-5527-aed1-0f36c5a1271a": "MI_PerfectForm_Glow_2",
+  "70ed952e-0f5c-5a24-a2ab-4e0aeb5b52e1": "MI_PerfectForm_Glow_2",
+  "467f58b3-c827-5a96-a717-214bc6d3c68c": "MI_PerfectForm_Glow_2",
+  "34e37df1-4ab5-5051-9ba8-8bf7eb8b2b9f": "MI_PerfectForm_Glow_2",
+  "d5238a85-5681-5772-990d-024ac1fc0f51": "MI_PerfectForm_Glow_2",
+  "1ff5df55-5eb1-54e7-b7e5-ae098b1585e0": "MI_PerfectForm_Glow_2",
+  "0ad30981-1d95-55d5-bc5a-342b5ff14a01": "MI_PerfectForm_Glow_2",
+  "f2214b88-3ae6-5c33-8687-d1a851fd18d5": "MI_PerfectForm_Glow_2",
+  "6b7b8c28-d9f8-5ec8-8201-2fceef2549fd": "MI_PerfectForm_Glow_2",
+  "153130df-9cfc-57b1-8f85-a1e3b69d4e70": "MI_PerfectForm_Glow_2",
+  "548bb3d5-bb10-5dfe-b6fc-706b74ff4a74": "MI_PerfectForm_Glow_2",
+  "b9d28d54-7407-55bc-84a4-dd5c5e83af47": "MI_PerfectForm_Glow_2",
+  "2c36436e-6428-5371-8959-da3db361720d": "MI_PerfectForm_Glow_2",
+  "5a1a75e8-09e7-55a9-b225-69e5c11ce3d2": "MI_PerfectForm_Glow_2",
+  "c5e8e6f8-6e23-5b26-8ba5-37c1448bdf0b": "MI_PerfectForm_Glow_2",
+  "bc79c008-028f-503a-8017-f6ce55fd0fb8": "MI_PerfectForm_Glow_2",
+  "d7fb0039-b8fe-5090-9172-6c2c226c3a48": "MI_PerfectForm_Glow_2",
+  "993427aa-c4e0-52cc-987f-e0986f477020": "MI_PerfectForm_Glow_2",
+  "fba01533-31f6-5506-a00a-708163bbfb42": "MI_PerfectForm_Glow_2",
+  "4c6fa019-a482-5663-86ae-9b4a46b530a1": "MI_PerfectForm_Glow_2",
+  "076ef7c8-95ad-58c1-ba2f-0465c9f0f4b7": "MI_PerfectForm_Glow_2",
+  "13a73953-c09a-55b9-8730-55936d31d860": "MI_PerfectForm_Glow_2",
+  "138997c3-4733-59f7-bd5f-34f700f9e9bb": "MI_PerfectForm_Glow_2",
+  "deef3a45-6f2d-58cb-9a08-04f5b8c21ece": "MI_PerfectForm_Glow_2",
+  "4fa15c88-7fce-511c-b73a-3aedb2574fab": "MI_PerfectForm_Glow_2",
+  "38edb1d5-f8fe-5639-bac0-1f86313b82dc": "MI_PerfectForm_Glow_2",
+  "628614d3-5faf-52c4-a4c6-c8ed6dd8a0b6": "MI_PerfectForm_Glow_2",
+  "8f895dfd-9b9c-5ff9-ade3-8b28c0b62446": "MI_PerfectForm_Glow_2",
+  "a562b046-4098-507b-ba5e-8f267df27c3d": "MI_PerfectForm_Glow_2",
+  "e6f1af50-d65f-5091-bd30-410d96ea273f": "MI_PerfectForm_Glow_2",
+  "41c8d86a-7ec2-5285-999e-cc65be12eadf": "MI_PerfectForm_Glow_2",
+  "6fbda618-9f35-5d0a-8083-434468bc5370": "MI_PerfectForm_Glow_2",
+  "f276fedb-040b-54e4-a3dd-ac10d62a9266": "MI_PerfectForm_Glow_2",
+  "dd541d91-5d39-58ba-914d-06b1e7d6a118": "MI_PerfectForm_Glow_2",
+  "678d0510-d5b5-5ce4-aef3-eca6a4f537db": "MI_PerfectForm_Glow_2",
+  "0ed905f4-2bc4-5254-b7ad-0b8f2c850915": "MI_PerfectForm_Glow_2",
+  "64421902-a1ac-5e52-aedc-98334b8fb491": "MI_PerfectForm_Glow_2",
+  "58a8fc8a-4870-5a79-a2ef-ea4971d13c30": "MI_PerfectForm_Glow_2",
+  "e3f21587-2d4a-5893-9bf2-bfdcfab91115": "MI_PerfectForm_Glow_2",
+  "f910d722-d117-548f-84e9-0a87a4948f8f": "MI_PerfectForm_Glow_2",
+  "a8b24fa9-deb5-56cb-8ea9-a4e58890210f": "MI_PerfectForm_Glow_2",
+  "c9be34c5-e65e-565a-85a3-4a1547bfeae6": "MI_PerfectForm_Glow_2",
+  "34a4c0d1-472e-548e-960c-30779e6153e6": "MI_PerfectForm_Glow_2",
+  "5acec9d5-1a1c-5286-bb7b-89e22632b848": "MI_PerfectForm_Glow",
+  "6696daf0-90e0-50b1-808b-aa02157be594": "MI_PerfectForm_Glow",
+  "2826e8ac-f654-58aa-90b1-7ea444b40f10": "MI_PerfectForm_Glow",
+  "b97fa10a-ab9a-5cb2-b57c-1807a28ebbc9": "MI_PerfectForm_Glow",
+  "eaf8d315-8a2f-589f-8721-5ee30747a1bc": "MI_PerfectForm_Glow",
+  "6770b7ae-e73d-5b70-837e-0cda46f78a46": "MI_PerfectForm_Glow",
+  "e6b57755-5f45-50f6-b370-448f36e8c272": "MI_PerfectForm_Glow",
+  "4076b40e-f8bf-5bf2-ab5b-12a882e3db72": "MI_PerfectForm_Glow",
+  "b5410767-6f2a-5f1c-ad44-0803cde6d37a": "MI_PerfectForm_Glow",
+  "ebf2173a-bba4-5330-9e60-03a93fb24f41": "MI_PerfectForm_Glow",
+  "185ea384-7003-5b6f-bffd-1784c55fdb58": "MI_PerfectForm_Glow",
+  "efae17b1-5896-512b-9e98-e399cde37d01": "MI_PerfectForm_Glow",
+  "5c3bdef0-b1c5-5ed1-bfb0-0488d51edd1d": "MI_PerfectForm_Glow",
+  "8b6b4414-d3e0-5940-b40a-9d5846f0cec2": "MI_PerfectForm_Glow",
+  "ed8a7c05-63d9-5326-a03e-427a5b0ef561": "MI_PerfectForm_Glow",
+  "64b7b07e-b286-5f43-98aa-847bc57ca062": "MI_PerfectForm_Glow",
+  "fa04aeeb-9723-5dec-899b-291153d77ce6": "MI_PerfectForm_Glow",
+  "8a8587d3-f8ff-5d04-8c42-65fe37e9fda5": "MI_PerfectForm_Glow",
+  "89e6658a-7df2-5a24-9fb5-22938c8944bb": "MI_PerfectForm_Glow",
+  "ab7f9f5a-c033-5bf9-81a7-0c2c0c9e5a4a": "MI_PerfectForm_Glow",
+  "73533a12-b222-5e14-b7a8-15667fe67047": "MI_PerfectForm_Glow",
+  "5a2ddc03-6b5b-532a-bd6c-ebf505a98913": "MI_PerfectForm_Glow",
+  "fdf5933e-8698-5671-ab81-a23d1330573e": "MI_PerfectForm_Glow",
+  "6b22771e-6995-531a-94e1-2571cb1008d8": "MI_PerfectForm_Glow",
+  "96396402-ede5-552e-aa04-3cdb3ca10d3e": "MI_PerfectForm_Glow",
+  "7c18cf4d-e6e3-5e5b-ab3f-ab1af023fe62": "MI_PerfectForm_Glow",
+  "8801051c-848b-5a6f-b063-b130743bee2f": "MI_PerfectForm_Glow",
+  "fef347b2-45aa-5bc5-ae41-ecd26a1a0294": "MI_PerfectForm_Glow",
+  "727a7d6b-7f53-5b4b-b873-4ba85e728ae4": "MI_PerfectForm_Glow",
+  "230e763b-0d19-58e8-981a-ac27c9eff9be": "MI_PerfectForm_Glow",
+  "824e4c5e-2c36-5475-bcf7-99b81994e0c6": "MI_PerfectForm_Glow",
+  "cfe7e2ac-c0c9-5e5c-aac9-1390b68a35c4": "MI_PerfectForm_Glow",
+  "63448f55-144b-536d-849c-6b51c994b2d5": "MI_PerfectForm_Glow",
+  "dfc87a2a-8411-5255-9d23-3c686a9a109b": "MI_PerfectForm_Glow",
+  "6e1b4f8a-6f3b-5bcc-98a2-47726da35017": "MI_PerfectForm_Glow",
+  "d71a62fa-0cef-50c2-9347-ae9a5466b068": "MI_PerfectForm_Glow",
+  "b007bdc6-9a93-587f-a613-75a890ea7bf5": "MI_PerfectForm_Glow",
+  "7570de2e-e3e8-5e55-ac33-e11f3ffd004a": "MI_PerfectForm_Glow",
+  "e6bf8e21-ac02-529f-8123-ab29adfdb22c": "MI_PerfectForm_Glow",
+  "a8e82159-d672-5f3b-ba4d-dd1a073dbe0b": "MI_PerfectForm_Glow",
+  "cde63f04-502a-59f4-94b6-7ebf4231dbae": "MI_PerfectForm_Glow",
+  "b50cba2b-c09b-5d48-a236-a330ffebb373": "MI_PerfectForm_Glow",
+  "fd099ce7-8ee3-5393-a3d7-fff19aa74f67": "MI_PerfectForm_Glow",
+  "dcd08bd7-0e4f-5b6a-995c-0dd6109fcb74": "MI_PerfectForm_Glow",
+  "18a61d8c-66b2-5462-ad8b-2a0940bd1580": "MI_PerfectForm_Glow",
+  "15cde0dd-006f-5d22-b580-60f590774042": "MI_PerfectForm_Glow",
+  "c8da280c-8845-5fd3-a0f3-44dbe9254340": "MI_PerfectForm_Glow",
+  "2f5df259-86f1-5bd3-8290-d146e0d1682d": "MI_PerfectForm_Glow",
+  "f6c5f4dc-857d-54a7-bdfc-13ffccd9c9c1": "MI_PerfectForm_Glow",
+  "fd528362-d55c-5d8f-b117-2675f18ff095": "MI_PerfectForm_Glow",
+  "0bdcc20e-d28e-552d-b3fe-b8b4384d10d4": "MI_PerfectForm_Glow",
+  "14540bcc-1faa-5986-93e2-dd09946eab2b": "MI_PerfectForm_Glow",
+  "e343e660-801b-5096-9e6a-431173e05d31": "MI_PerfectForm_Glow",
+  "174d4cfd-6599-5960-999c-db2967328dd6": "MI_PerfectForm_Glow",
+  "495f0dfd-b41e-5609-a325-0d8456264e18": "MI_PerfectForm_Glow",
+  "4dc3f2a3-4963-5e1f-8f57-907e649ada24": "MI_PerfectForm_Glow",
+  "bc0ee9e4-6265-5ce3-8cab-19709605c632": "MI_PerfectForm_Glow",
+  "b2e1b632-9b8b-5f62-9ab2-6aa2c8d26c61": "MI_PerfectForm_Glow",
+  "f2681f39-df7f-5277-a686-1664bc0af547": "MI_PerfectForm_Glow",
+  "3663b8e4-15f4-5dd1-82ef-78ceac6a6f61": "MI_PerfectForm_Glow",
+  "67c66629-d6c4-5063-b7e1-fe605c70f8f0": "MI_PerfectForm_Glow",
+  "8918f5cc-11e7-533b-91ed-f278e849f4ae": "MI_PerfectForm_Glow",
+  "ccb8deaa-445b-58c9-8ab5-3c6731f5f407": "MI_PerfectForm_Glow",
+  "7a545aec-ff41-53eb-812b-d8cd36eb5198": "MI_PerfectForm_Glow",
+  "3e0b46b8-94a8-5ad1-851f-63e121d1d2c7": "MI_PerfectForm_Glow",
+  "bd82498b-4e08-58d6-a128-d4bdbc8fc695": "MI_PerfectForm_Glow",
+  "c1bf2859-53ea-5eba-a48a-535b09d3a351": "MI_PerfectForm_Glow",
+  "343ba9f3-9ae7-5bf8-ad5a-66e368e3dc28": "MI_PerfectForm_Glow",
+  "5ad323cd-01a6-51f4-ab50-fedf07ab8bbc": "MI_PerfectForm_Glow",
+  "ff8dbb68-48e1-574f-8442-b06dfcf82dba": "MI_PerfectForm_Glow",
+  "877b43da-2e63-52c8-a062-d0b5044437c4": "MI_PerfectForm_Glow",
+  "9661e4e0-c947-543b-bb86-c49323606f76": "MI_PerfectForm_Glow",
+  "cc6eeea0-9ddf-5950-b948-eb0f5b7dd52d": "MI_PerfectForm_Glow",
+  "681d0c83-b95a-56b5-9d27-625a3f395e41": "MI_PerfectForm_Glow",
+  "848e178e-103f-53b4-8aae-118253984df8": "MI_PerfectForm_Glow",
+  "57099279-7d34-50ee-947c-3d07c0fb1424": "MI_PerfectForm_Glow",
+  "d586773a-55ba-589f-ae6a-50b2c2af5aa0": "MI_PerfectForm_Glow",
+  "d9f35ab9-cc49-509b-9c5a-ffffb70222d5": "MI_PerfectForm_Glow",
+  "3b0b21da-a28d-5552-a338-6e231bb04f19": "MI_PerfectForm_Glow",
+  "9d4bc3a1-7131-508a-88e0-c979850daddc": "MI_PerfectForm_Glow",
+  "0eb22c0c-75b1-5ba6-939f-d9f063bb9d71": "MI_PerfectForm_Glow",
+  "fda9eb6f-00fe-52c3-a4eb-32b68fc19a87": "MI_PerfectForm_Glow",
+  "4d4bf96b-a0cd-5013-b4ca-4501db7b74ed": "MI_PerfectForm_Glow",
+  "53af4671-4d37-510b-9560-593982f09aa4": "MI_PerfectForm_Glow",
+  "ee64c7c1-261e-5bd0-9c5e-6daf66d8c74f": "MI_PerfectForm_Glow",
+  "7f054573-9eec-5c82-9e3c-91c8daf095fb": "MI_PerfectForm_Glow",
+  "30896376-96a6-5ba4-beff-1121733c0a01": "MI_PerfectForm_Glow",
+  "293c7ad7-0d50-50f5-8412-fcdc5ccefbbf": "MI_PerfectForm_Glow",
+  "3e52b21a-01ae-53b4-9d80-61819bb5a72f": "MI_PerfectForm_Glow",
+  "daa3ec23-b1ae-5ea6-b633-c4e13d04b318": "MI_PerfectForm_Glow"
+ },
+ "atlas_tiles": [
+  {
+   "material": "MI_PerfectForm_2",
+   "rect": [
+    0,
+    0,
+    256,
+    256
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    256,
+    0,
+    288,
+    32
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    288,
+    0,
+    312,
+    24
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    312,
+    0,
+    568,
+    256
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    568,
+    0,
+    577,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    577,
+    0,
+    580,
+    5
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    580,
+    0,
+    607,
+    31
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    607,
+    0,
+    634,
+    31
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    634,
+    0,
+    665,
+    9
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    665,
+    0,
+    677,
+    13
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    677,
+    0,
+    690,
+    13
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    690,
+    0,
+    712,
+    20
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    712,
+    0,
+    715,
+    5
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    715,
+    0,
+    718,
+    5
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    718,
+    0,
+    721,
+    5
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    721,
+    0,
+    754,
+    27
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    754,
+    0,
+    787,
+    19
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    787,
+    0,
+    818,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    818,
+    0,
+    873,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    873,
+    0,
+    918,
+    56
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    918,
+    0,
+    974,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    974,
+    0,
+    1015,
+    21
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1015,
+    0,
+    1068,
+    29
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1068,
+    0,
+    1122,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1122,
+    0,
+    1175,
+    43
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1175,
+    0,
+    1231,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1231,
+    0,
+    1286,
+    49
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1286,
+    0,
+    1339,
+    43
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1339,
+    0,
+    1394,
+    49
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1394,
+    0,
+    1439,
+    41
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1439,
+    0,
+    1508,
+    21
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1508,
+    0,
+    1589,
+    113
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1589,
+    0,
+    1654,
+    4
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1654,
+    0,
+    1719,
+    4
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1719,
+    0,
+    1733,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1733,
+    0,
+    1798,
+    7
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1798,
+    0,
+    1815,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1815,
+    0,
+    1825,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1825,
+    0,
+    1890,
+    17
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1890,
+    0,
+    1900,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1900,
+    0,
+    1965,
+    7
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1965,
+    0,
+    1972,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1972,
+    0,
+    1979,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1979,
+    0,
+    1996,
+    65
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    0,
+    256,
+    65,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    65,
+    256,
+    130,
+    273
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    130,
+    256,
+    137,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    137,
+    256,
+    144,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    144,
+    256,
+    151,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    151,
+    256,
+    216,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    216,
+    256,
+    223,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    223,
+    256,
+    288,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    288,
+    256,
+    353,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    353,
+    256,
+    360,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    360,
+    256,
+    367,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    367,
+    256,
+    374,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    374,
+    256,
+    439,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    439,
+    256,
+    504,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    504,
+    256,
+    569,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    569,
+    256,
+    634,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    634,
+    256,
+    699,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    699,
+    256,
+    705,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    705,
+    256,
+    712,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    712,
+    256,
+    719,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    719,
+    256,
+    784,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    784,
+    256,
+    791,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    791,
+    256,
+    856,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    856,
+    256,
+    863,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    863,
+    256,
+    928,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    928,
+    256,
+    993,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    993,
+    256,
+    1058,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1058,
+    256,
+    1065,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1065,
+    256,
+    1130,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1130,
+    256,
+    1137,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1137,
+    256,
+    1202,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1202,
+    256,
+    1209,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1209,
+    256,
+    1216,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1216,
+    256,
+    1281,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1281,
+    256,
+    1346,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1346,
+    256,
+    1353,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1353,
+    256,
+    1418,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1418,
+    256,
+    1425,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1425,
+    256,
+    1490,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1490,
+    256,
+    1555,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1555,
+    256,
+    1620,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1620,
+    256,
+    1627,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1627,
+    256,
+    1692,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1692,
+    256,
+    1699,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1699,
+    256,
+    1764,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1764,
+    256,
+    1829,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1829,
+    256,
+    1836,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1836,
+    256,
+    1843,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1843,
+    256,
+    1850,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1850,
+    256,
+    1915,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1915,
+    256,
+    1922,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1922,
+    256,
+    1929,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1929,
+    256,
+    1936,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1936,
+    256,
+    2001,
+    263
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    2001,
+    256,
+    2008,
+    321
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    0,
+    321,
+    65,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    65,
+    321,
+    130,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    130,
+    321,
+    137,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    137,
+    321,
+    202,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    202,
+    321,
+    267,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    267,
+    321,
+    332,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    332,
+    321,
+    397,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    397,
+    321,
+    404,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    404,
+    321,
+    411,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    411,
+    321,
+    418,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    418,
+    321,
+    483,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    483,
+    321,
+    490,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    490,
+    321,
+    494,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    494,
+    321,
+    559,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    559,
+    321,
+    566,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    566,
+    321,
+    631,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    631,
+    321,
+    638,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    638,
+    321,
+    645,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    645,
+    321,
+    652,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    652,
+    321,
+    717,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    717,
+    321,
+    782,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    782,
+    321,
+    789,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    789,
+    321,
+    854,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    854,
+    321,
+    861,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    861,
+    321,
+    868,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    868,
+    321,
+    933,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    933,
+    321,
+    998,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    998,
+    321,
+    1005,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1005,
+    321,
+    1012,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1012,
+    321,
+    1019,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1019,
+    321,
+    1084,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1084,
+    321,
+    1149,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1149,
+    321,
+    1156,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1156,
+    321,
+    1163,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1163,
+    321,
+    1228,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1228,
+    321,
+    1293,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1293,
+    321,
+    1300,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1300,
+    321,
+    1365,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1365,
+    321,
+    1372,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1372,
+    321,
+    1437,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1437,
+    321,
+    1502,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1502,
+    321,
+    1509,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1509,
+    321,
+    1574,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1574,
+    321,
+    1581,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1581,
+    321,
+    1646,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1646,
+    321,
+    1653,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1653,
+    321,
+    1660,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1660,
+    321,
+    1725,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1725,
+    321,
+    1732,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1732,
+    321,
+    1739,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1739,
+    321,
+    1804,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1804,
+    321,
+    1811,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1811,
+    321,
+    1818,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1818,
+    321,
+    1883,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1883,
+    321,
+    1890,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1890,
+    321,
+    1955,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1955,
+    321,
+    1962,
+    386
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1962,
+    321,
+    2027,
+    328
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    0,
+    386,
+    65,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    65,
+    386,
+    130,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    130,
+    386,
+    195,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    195,
+    386,
+    202,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    202,
+    386,
+    267,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    267,
+    386,
+    332,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    332,
+    386,
+    339,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    339,
+    386,
+    404,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    404,
+    386,
+    411,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    411,
+    386,
+    476,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    476,
+    386,
+    483,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    483,
+    386,
+    548,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    548,
+    386,
+    613,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    613,
+    386,
+    678,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    678,
+    386,
+    685,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    685,
+    386,
+    750,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    750,
+    386,
+    757,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    757,
+    386,
+    822,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    822,
+    386,
+    887,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    887,
+    386,
+    894,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    894,
+    386,
+    901,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    901,
+    386,
+    908,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    908,
+    386,
+    973,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    973,
+    386,
+    1038,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1038,
+    386,
+    1045,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1045,
+    386,
+    1110,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1110,
+    386,
+    1175,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1175,
+    386,
+    1182,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1182,
+    386,
+    1247,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1247,
+    386,
+    1312,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1312,
+    386,
+    1319,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1319,
+    386,
+    1326,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1326,
+    386,
+    1391,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1391,
+    386,
+    1456,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1456,
+    386,
+    1521,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1521,
+    386,
+    1528,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1528,
+    386,
+    1535,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1535,
+    386,
+    1542,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1542,
+    386,
+    1549,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1549,
+    386,
+    1614,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1614,
+    386,
+    1679,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1679,
+    386,
+    1744,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1744,
+    386,
+    1809,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1809,
+    386,
+    1816,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1816,
+    386,
+    1823,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1823,
+    386,
+    1888,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1888,
+    386,
+    1953,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1953,
+    386,
+    1960,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1960,
+    386,
+    2025,
+    393
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    2025,
+    386,
+    2032,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    2032,
+    386,
+    2039,
+    451
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    0,
+    451,
+    65,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    65,
+    451,
+    130,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    130,
+    451,
+    195,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    195,
+    451,
+    260,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    260,
+    451,
+    325,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    325,
+    451,
+    332,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    332,
+    451,
+    339,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    339,
+    451,
+    346,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    346,
+    451,
+    353,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    353,
+    451,
+    418,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    418,
+    451,
+    483,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    483,
+    451,
+    490,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    490,
+    451,
+    555,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    555,
+    451,
+    562,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    562,
+    451,
+    569,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    569,
+    451,
+    634,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    634,
+    451,
+    699,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    699,
+    451,
+    706,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    706,
+    451,
+    771,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    771,
+    451,
+    836,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    836,
+    451,
+    843,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    843,
+    451,
+    850,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    850,
+    451,
+    857,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    857,
+    451,
+    922,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    922,
+    451,
+    929,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    929,
+    451,
+    936,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    936,
+    451,
+    1001,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1001,
+    451,
+    1066,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1066,
+    451,
+    1073,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1073,
+    451,
+    1138,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1138,
+    451,
+    1145,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1145,
+    451,
+    1210,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1210,
+    451,
+    1217,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1217,
+    451,
+    1224,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1224,
+    451,
+    1289,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1289,
+    451,
+    1296,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1296,
+    451,
+    1303,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1303,
+    451,
+    1309,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1309,
+    451,
+    1316,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1316,
+    451,
+    1323,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1323,
+    451,
+    1388,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1388,
+    451,
+    1453,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1453,
+    451,
+    1460,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1460,
+    451,
+    1467,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1467,
+    451,
+    1532,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1532,
+    451,
+    1597,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1597,
+    451,
+    1604,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1604,
+    451,
+    1669,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1669,
+    451,
+    1676,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1676,
+    451,
+    1683,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1683,
+    451,
+    1748,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1748,
+    451,
+    1755,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1755,
+    451,
+    1820,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1820,
+    451,
+    1885,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1885,
+    451,
+    1950,
+    458
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    1950,
+    451,
+    2015,
+    468
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    2015,
+    451,
+    2024,
+    516
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    0,
+    516,
+    128,
+    644
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    128,
+    516,
+    135,
+    581
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Linear_Gradient",
+   "rect": [
+    135,
+    516,
+    143,
+    581
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    143,
+    516,
+    175,
+    526
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    175,
+    516,
+    227,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    227,
+    516,
+    234,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    234,
+    516,
+    252,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    252,
+    516,
+    266,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    266,
+    516,
+    282,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    282,
+    516,
+    300,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    300,
+    516,
+    318,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    318,
+    516,
+    334,
+    533
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    334,
+    516,
+    346,
+    546
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    346,
+    516,
+    362,
+    528
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    362,
+    516,
+    379,
+    528
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    379,
+    516,
+    391,
+    534
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    391,
+    516,
+    407,
+    528
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    407,
+    516,
+    423,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    423,
+    516,
+    439,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    439,
+    516,
+    457,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    457,
+    516,
+    475,
+    538
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    475,
+    516,
+    493,
+    542
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    493,
+    516,
+    511,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    511,
+    516,
+    525,
+    544
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    525,
+    516,
+    539,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    539,
+    516,
+    553,
+    532
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    553,
+    516,
+    605,
+    536
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    605,
+    516,
+    657,
+    568
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    657,
+    516,
+    709,
+    523
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    709,
+    516,
+    761,
+    540
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    761,
+    516,
+    813,
+    524
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    813,
+    516,
+    820,
+    540
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    820,
+    516,
+    872,
+    568
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    872,
+    516,
+    924,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    924,
+    516,
+    975,
+    536
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    975,
+    516,
+    1026,
+    536
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1026,
+    516,
+    1058,
+    540
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1058,
+    516,
+    1082,
+    526
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1082,
+    516,
+    1106,
+    526
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1106,
+    516,
+    1138,
+    526
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1138,
+    516,
+    1150,
+    563
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1150,
+    516,
+    1194,
+    576
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1194,
+    516,
+    1240,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1240,
+    516,
+    1256,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1256,
+    516,
+    1302,
+    576
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1302,
+    516,
+    1346,
+    570
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1346,
+    516,
+    1398,
+    544
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1398,
+    516,
+    1442,
+    563
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1442,
+    516,
+    1486,
+    563
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1486,
+    516,
+    1538,
+    561
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1538,
+    516,
+    1588,
+    561
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1588,
+    516,
+    1640,
+    561
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1640,
+    516,
+    1686,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow_2",
+   "rect": [
+    1686,
+    516,
+    1738,
+    562
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1738,
+    516,
+    1747,
+    557
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1747,
+    516,
+    1766,
+    525
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1766,
+    516,
+    1797,
+    525
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1797,
+    516,
+    1828,
+    557
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1828,
+    516,
+    1883,
+    557
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1883,
+    516,
+    1928,
+    572
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1928,
+    516,
+    1984,
+    557
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    1984,
+    516,
+    2037,
+    545
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    0,
+    644,
+    53,
+    687
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    53,
+    644,
+    109,
+    685
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    109,
+    644,
+    163,
+    685
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    163,
+    644,
+    218,
+    693
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    218,
+    644,
+    271,
+    687
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    271,
+    644,
+    326,
+    693
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    326,
+    644,
+    371,
+    685
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    371,
+    644,
+    398,
+    674
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    398,
+    644,
+    425,
+    675
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    425,
+    644,
+    458,
+    671
+   ]
+  },
+  {
+   "material": "MI_PerfectForm_Glow",
+   "rect": [
+    458,
+    644,
+    491,
+    663
+   ]
+  }
+ ],
+ "starfield_source": "original native-pixel replacement for nonportable source shader",
+ "original_textures_preserved": "textures/T_*.png",
+ "packed_glow_alpha_original_range": [
+  0,
+  1
+ ],
+ "eye_glow_alpha": "source T_PerfectForm alpha, source Glow RGB unchanged",
+ "goo_color_target": "#E070FF",
+ "animation_baked_all_tiles": true
+}

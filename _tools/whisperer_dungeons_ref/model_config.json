@@ -1,0 +1,213 @@
+{
+ "model_scale": 7.194918902795097,
+ "height_blocks": 2.100555284910886,
+ "source_height_cm": 243.29151739927397,
+ "turn": 0,
+ "merge": {},
+ "held_bone": null,
+ "attachments": [],
+ "source": {
+  "mesh": "Dungeons/Content/Actors/Characters/Enemies/Whisperer/SK_Whisperer_04",
+  "export_root": "D:\\agent\\dungeons_extract\\upgrade\\whisperer"
+ },
+ "clips": [
+  {
+   "clip": "whispererBasicAttack",
+   "source": "whispererBasicAttack",
+   "seconds": 1.3333334,
+   "loop": false,
+   "ticks": 27,
+   "max_bone_error_px": 0.11970210470503286,
+   "max_vertex_error_px": 0.1095970682477631,
+   "notifies": [
+    [
+     0.0278,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.0647,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.1969757092199211,
+   "final_total_source_error_px": 0.19697595196938328
+  },
+  {
+   "clip": "whispererIdle",
+   "source": "whispererIdle",
+   "seconds": 5.875,
+   "loop": true,
+   "ticks": 118,
+   "max_bone_error_px": 0.004532000276920787,
+   "max_vertex_error_px": 0.004040546472685172,
+   "notifies": [],
+   "final_authored_interpolation_component_px": 0.004043690748904736,
+   "final_total_source_error_px": 0.0040436357024632935
+  },
+  {
+   "clip": "whispererSummon",
+   "source": "whispererSummon",
+   "seconds": 1.7916666,
+   "loop": false,
+   "ticks": 36,
+   "max_bone_error_px": 0.18666583833663836,
+   "max_vertex_error_px": 0.16667134972834796,
+   "notifies": [
+    [
+     0.0671,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.3171,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.372,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ],
+    [
+     0.3776,
+     "PlayParticleEffect",
+     "AnimNotify_PlayParticleEffect"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.19582663639835718,
+   "final_total_source_error_px": 0.19582612407142408
+  },
+  {
+   "clip": "whispererSummon_grappleVines",
+   "source": "whispererSummon_grappleVines",
+   "seconds": 3.125,
+   "loop": false,
+   "ticks": 63,
+   "max_bone_error_px": 0.1276610336878332,
+   "max_vertex_error_px": 0.11700842910496072,
+   "notifies": [
+    [
+     0.0249,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     1.9356,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.1919164360831803,
+   "final_total_source_error_px": 0.1919164099893527
+  },
+  {
+   "clip": "whispererSummon_PQV",
+   "source": "whispererSummon_PQV",
+   "seconds": 3.7083333,
+   "loop": false,
+   "ticks": 75,
+   "max_bone_error_px": 0.18650352932565642,
+   "max_vertex_error_px": 0.16721870028960054,
+   "notifies": [
+    [
+     0.7079,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     3.6982,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.1961322786524371,
+   "final_total_source_error_px": 0.19613207388518814
+  },
+  {
+   "clip": "whispererWalk",
+   "source": "whispererWalk",
+   "seconds": 1.2083334,
+   "loop": true,
+   "ticks": 25,
+   "max_bone_error_px": 0.1694751185508428,
+   "max_vertex_error_px": 0.19137563298605662,
+   "notifies": [
+    [
+     0.0973,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.1946,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ],
+    [
+     0.5941,
+     "PlaySound",
+     "AnimNotify_DungeonsPlaySound"
+    ]
+   ],
+   "final_authored_interpolation_component_px": 0.18209985255572025,
+   "final_total_source_error_px": 0.1820996073803437
+  }
+ ],
+ "conversion": {
+  "name": "whisperer",
+  "source_mesh_sha256": "aba325cbd84450cc3372a31812756c41a3ce27b8562bfedbbdc917a5aa02df75",
+  "triangles": 176,
+  "all_triangles_covered_once": true,
+  "bones": 34,
+  "plane_groups": 35,
+  "display_parts": 23,
+  "elements": 92,
+  "direct_uv_elements": 69,
+  "baked_elements": 19,
+  "glow_groups": 3,
+  "textures": {
+   "M_Whisperer": 0
+  },
+  "atlas": [
+   256,
+   256
+  ]
+ },
+ "eye_bones": [],
+ "scale_basis": "继承已校准P2的0.008633902683354115 blocks/cm；BP组件无额外scale",
+ "blueprint_mesh_transform": {
+  "AnimClass": {
+   "ObjectName": "AnimBlueprintGeneratedClass'AnimBP_Whisperer_C'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Whisperer/AnimBP_Whisperer.1"
+  },
+  "SkeletalMesh": {
+   "ObjectName": "SkeletalMesh'SK_Whisperer_04'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Whisperer/SK_Whisperer_04.0"
+  },
+  "PhysicsAssetOverride": {
+   "ObjectName": "PhysicsAsset'SK_Whisperer_04_PhysicsAsset'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Whisperer/SK_Whisperer_04_PhysicsAsset.0"
+  },
+  "AttachParent": {
+   "ObjectName": "CapsuleComponent'Default__BP_WhispererCharacter_C:CollisionCylinder'",
+   "ObjectPath": "Dungeons/Content/Actors/Characters/Enemies/Whisperer/BP_WhispererCharacter.14"
+  },
+  "RelativeLocation": {
+   "X": 0.0,
+   "Y": 0.0,
+   "Z": -90.0
+  },
+  "RelativeRotation": {
+   "Pitch": 0.0,
+   "Yaw": -90.0,
+   "Roll": 0.0
+  }
+ },
+ "final_source_animation_audit": {
+  "file": "validation/final_source_audit/refined-audit.json",
+  "interpolation_component_px": 0.1969757092199211,
+  "final_total_px": 0.19697595196938328,
+  "sample_hz_min": 120
+ }
+}

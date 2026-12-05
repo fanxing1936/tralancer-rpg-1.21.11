@@ -1,0 +1,156 @@
+{
+  "textures": {
+    "0": "rpg:item/eschaton/atlas",
+    "particle": "rpg:item/eschaton/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5565,
+        9.146,
+        7.6362
+      ],
+      "to": [
+        9.4435,
+        9.146,
+        8.3638
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5.4609,
+            2.0,
+            5.5078,
+            2.5078
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            5.4609,
+            2.5078,
+            5.5078,
+            2.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        6.5565,
+        6.854,
+        7.6362
+      ],
+      "to": [
+        9.4435,
+        6.854,
+        8.3638
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            10.1797,
+            3.5234,
+            10.2266,
+            4.0312
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            10.1797,
+            4.0312,
+            10.2266,
+            3.5234
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        9.4435,
+        6.854,
+        7.6362
+      ],
+      "to": [
+        9.4435,
+        9.146,
+        8.3638
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            15.8125,
+            3.5234,
+            15.7422,
+            4.0312
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            15.8125,
+            4.0312,
+            15.7422,
+            3.5234
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        6.5565,
+        6.854,
+        7.6362
+      ],
+      "to": [
+        6.5565,
+        9.146,
+        8.3638
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1.1172,
+            4.0312,
+            1.0547,
+            4.5391
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            1.1172,
+            4.5391,
+            1.0547,
+            4.0312
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}

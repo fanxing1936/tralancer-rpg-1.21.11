@@ -1,0 +1,192 @@
+{
+  "textures": {
+    "0": "rpg:item/satan_heart/atlas",
+    "particle": "rpg:item/satan_heart/atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        7.3406,
+        8.3312,
+        7.4431
+      ],
+      "to": [
+        8.6594,
+        8.3312,
+        8.5569
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0.6875,
+            0.2031,
+            0.5002,
+            0.3746
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0.6875,
+            0.3746,
+            0.5002,
+            0.2031
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        8.6594,
+        7.6688,
+        7.4431
+      ],
+      "to": [
+        8.6594,
+        8.3312,
+        8.5569
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.5938,
+            0.2031,
+            0.5002,
+            0.3746
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.5937,
+            0.3746,
+            0.5002,
+            0.2031
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.3406,
+        7.6688,
+        7.4431
+      ],
+      "to": [
+        8.6594,
+        8.3312,
+        7.4431
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.6875,
+            0.3746,
+            0.5002,
+            0.2812
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0.5002,
+            0.3746,
+            0.6875,
+            0.2812
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.3406,
+        7.6688,
+        7.4431
+      ],
+      "to": [
+        7.3406,
+        8.3312,
+        8.5569
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.5002,
+            0.2186,
+            0.5938,
+            0.3746
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.5002,
+            0.3746,
+            0.5938,
+            0.2186
+          ],
+          "texture": "#0",
+          "tintindex": 0,
+          "rotation": 90
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    },
+    {
+      "from": [
+        7.3406,
+        7.6688,
+        8.5569
+      ],
+      "to": [
+        8.6594,
+        8.3312,
+        8.5569
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5002,
+            0.3746,
+            0.6875,
+            0.2812
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0.6875,
+            0.3746,
+            0.5002,
+            0.2812
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      },
+      "light_emission": 15,
+      "shade": false
+    }
+  ]
+}
