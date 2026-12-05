@@ -24,7 +24,11 @@ TRACKS = ["michael1", "michael2", "saul1", "saul2", "jacques1", "jacques2",
           # 失乐园与主世界（2026-11-25，原件在 world_bgm_ref/bgm_src/，convert_world_bgm.py 转码，add_world_bgm.py 播放）
           "pl_gate", "pl_hunt", "pl_ash", "pl_court", "pl_moon", "ow_day1", "ow_day2", "ow_day3", "ow_night1", "ow_night2",
           # 达阿特试炼（2026-11-25，原件在 daath_ref/bgm_src/）
-          "daath1", "daath2"]
+          "daath1", "daath2",
+          # 路西法终战三、四阶段与收尾（2026-12-05，原件在 lufinal_ref/bgm_src/，convert_lufinal_bgm.py 转码，add_lufinal_fx.py 播放）
+          "lucifer3", "lucifer4", "lucifer_end"]
+# 终战后两段跨过场播放（镜头可能飞得很远）：不随距离变小；四阶段原曲比一阶段响约 3 dB，压到 0.7
+LUFINAL_VOLUME = {"lucifer3": 1.0, "lucifer4": 0.7, "lucifer_end": 0.8}
 # 各曲原本的响度差很多（RMS −17 到 −24 dB），按量出来的 RMS 拉齐：主世界 −28，失乐园 −26，河庭与血月 −24
 WORLD_VOLUME = {"pl_gate": 0.76, "pl_hunt": 0.51, "pl_ash": 0.75, "pl_court": 0.65, "pl_moon": 0.61,
                 "ow_day1": 0.29, "ow_day2": 0.65, "ow_day3": 0.35, "ow_night1": 0.65, "ow_night2": 0.53}
@@ -52,6 +56,8 @@ def main(pack):
             sounds["bgm." + t]["sounds"][0]["volume"] = 0.85 if t == "prologue_intro" else 0.55
         if t in WORLD_VOLUME:            # 边走边放：不随离起播点的距离变小
             sounds["bgm." + t]["sounds"][0].update({"attenuation_distance": 1024, "volume": WORLD_VOLUME[t]})
+        if t in LUFINAL_VOLUME:
+            sounds["bgm." + t]["sounds"][0].update({"attenuation_distance": 1024, "volume": LUFINAL_VOLUME[t]})
         if t in ONBOARD_VOLUME:
             sounds["bgm." + t]["sounds"][0]["volume"] = ONBOARD_VOLUME[t]
     with io.open(path, "w", encoding="utf-8") as fh:

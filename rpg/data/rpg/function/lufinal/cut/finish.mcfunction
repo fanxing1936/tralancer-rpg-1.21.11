@@ -1,4 +1,5 @@
 # 过场结束：玩家回原位、原模式；清掉过场临时演员；通知逻辑（#rpg:lufinal/cut_end）
+function rpg:lufinal/sub/clear
 execute as @a[tag=rpg.luf.cut] run function rpg:lufinal/cut/exit_one
 kill @e[type=minecraft:item_display,tag=rpg.luf.cam]
 execute as @e[tag=rpg.luf.cuttmp] run function rpg:lufinal/cut/kill_actor

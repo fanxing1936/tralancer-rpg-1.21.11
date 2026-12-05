@@ -1,4 +1,5 @@
 # 进过场：锚点 200 格内的玩家记下位置与模式，切旁观、附身机位
+function rpg:lufinal/sub/clear
 scoreboard players set #ct rpg_lufinal 0
 kill @e[type=minecraft:item_display,tag=rpg.luf.cam]
 execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run summon minecraft:item_display ~ ~30 ~ {Tags:["rpg.luf.cam"],teleport_duration:0}

@@ -7,6 +7,7 @@ execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.00
 tag @e[type=minecraft:vindicator,tag=rpg.lsh,tag=!rpg.luf.actor] add rpg.luf.cuttmp
 tag @e[type=minecraft:vindicator,tag=rpg.lsh] add rpg.luf.actor
 execute as @e[type=minecraft:vindicator,tag=rpg.lsh,tag=rpg.luf.cuttmp] run function rpg:satan_heart/anim/emerge
+function rpg:lufinal/music/play {n:3}
 title @a[tag=rpg.luf.cut] times 10 50 20
 title @a[tag=rpg.luf.cut] subtitle {"text": "𝔗𝔥𝔢 𝔄𝔡𝔳𝔢𝔯𝔰𝔞𝔯𝔶", "color": "#8F7430"}
 title @a[tag=rpg.luf.cut] title {"text": "撒旦", "color": "#DC4A3E", "bold": true}

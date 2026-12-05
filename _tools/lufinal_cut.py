@@ -51,6 +51,25 @@ class Cut:
     def at(self, sec, *cmds):
         self.beats.setdefault(int(round(sec * 20)), []).extend(cmds)
 
+    def fit_voice(self, lines):
+        """Keep cues, camera and effects together when a chosen take needs more time."""
+        prefix = "function rpg:lufinal/sub/l"
+        beats, track = {}, {}
+        delay = voice_end = 0
+        for tick in sorted(self.beats.keys() | self.track.keys()):
+            commands = self.beats.get(tick, ())
+            for command in commands:
+                if command.startswith(prefix):
+                    line = lines[command.rsplit("/", 1)[1].upper()]
+                    delay = max(delay, voice_end - tick)
+                    voice_end = tick + delay + math.ceil(TXT.seconds(line) * 20) + 2
+            if commands:
+                beats[tick + delay] = commands
+            if tick in self.track:
+                track[tick + delay] = self.track[tick]
+        self.beats, self.track = beats, track
+        return max(round(self.length * 20) + delay, voice_end)
+
     def path(self, keys):
         """keys = [(秒, (x,y,z), (看向 x,y,z)), ...]：一个镜头（起点硬切，之后连续）。"""
         rows = []
@@ -227,6 +246,7 @@ def scene_b(FX):
          "tag @e[type=minecraft:vindicator,tag=rpg.lsh,tag=!rpg.luf.actor] add rpg.luf.cuttmp",
          "tag @e[type=minecraft:vindicator,tag=rpg.lsh] add rpg.luf.actor",
          "execute as @e[type=minecraft:vindicator,tag=rpg.lsh,tag=rpg.luf.cuttmp] run function rpg:satan_heart/anim/emerge",
+         "function rpg:lufinal/music/play {n:3}",
          *title("撒旦", "The Adversary", "#DC4A3E"))
     c.at(22.6, "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/look/phantom",
          "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/anim/enter/kneel_down")
@@ -250,7 +270,7 @@ def scene_c(FX):
     c.path([(9.5, polar(100, 200, 60), (0, 40, 0)), (12, polar(98, 200, 60), (0, 45, 0))])
     c.path([(12, polar(18, 180, 1), (0, 3, 0)), (15.7, polar(17, 180, 1.5), (0, 6, 0))])
     w0 = polar(10, 270, 0)
-    c.at(0, at_a("function rpg:satan_heart/summon", w0), "tag @e[type=minecraft:vindicator,tag=rpg.lsh,tag=!rpg.luf.actor] add rpg.luf.cuttmp",
+    c.at(0, "function rpg:lufinal/music/stop", at_a("function rpg:satan_heart/summon", w0), "tag @e[type=minecraft:vindicator,tag=rpg.lsh,tag=!rpg.luf.actor] add rpg.luf.cuttmp",
          "tag @e[type=minecraft:vindicator,tag=rpg.lsh] add rpg.luf.actor", "tag @e[type=minecraft:vindicator,tag=rpg.lsh,tag=rpg.luf.cuttmp] add rpg.luf.sat",
          "execute as @e[tag=rpg.luf.sat,type=minecraft:vindicator] run function rpg:satan_heart/anim/walk",
          at_a("function rpg:lufinal/fx/pool/radius {r:4}"))
@@ -274,7 +294,7 @@ def scene_c(FX):
          "execute as @e[type=minecraft:vindicator,tag=rpg.lec,tag=rpg.luf.cuttmp] run function rpg:eschaton/anim/spawn",
          at_a("function rpg:lufinal/fx/pool/rise"))
     c.at(12.6, sub("L19"))
-    c.at(14, *title("艾斯卡顿", "The Eschaton", VIOLET))
+    c.at(14, "function rpg:lufinal/music/play {n:4}", *title("艾斯卡顿", "The Eschaton", VIOLET))
     c.at(15.7, "effect give @a[tag=rpg.luf.cut] minecraft:blindness 1 0 true")
     return c
 
@@ -330,7 +350,8 @@ def scene_d(FX):
     c.at(13.5, at_a("function rpg:lufinal/cut/fx/spine_hit"), snd("minecraft:entity.generic.explode", 2, 0.4),
          snd("minecraft:item.trident.thunder", 2, 0.6))
     c.shake(13.5, 3)
-    c.at(14.5, "execute as @e[tag=rpg.luf.esc,type=minecraft:vindicator] run function rpg:eschaton/anim/death",
+    c.at(14.5, "function rpg:lufinal/music/stop",
+         "execute as @e[tag=rpg.luf.esc,type=minecraft:vindicator] run function rpg:eschaton/anim/death",
          snd("minecraft:entity.wither.death", 1, 0.5))
     for i in range(16):
         c.at(14.6 + i * 0.2, at_a("particle %s ~ ~4 ~ 3 3 3 0.05 30 force @a[tag=rpg.luf.cut]" % dust(VIOLET, 2.4)),
@@ -340,7 +361,7 @@ def scene_d(FX):
     c.at(18.2, "execute as @e[tag=rpg.luf.mic] run function rpg:lufinal/cut/kill_actor",
          at_a("particle minecraft:end_rod ~ ~%d ~ 3 5 3 0.05 80 force @a[tag=rpg.luf.cut]" % (SPINE_Y - 4)),
          "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/look/mortal",
-         at_a("function rpg:lufinal/cut/fx/trinity"), sub("L25"))
+         at_a("function rpg:lufinal/cut/fx/trinity"), sub("L25"), "function rpg:lufinal/music/end")
     c.at(19.4, "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/anim/enter/turn_away")
     walk_from, walk_to = polar(KNEEL_R, NW, 0), polar(KNEEL_R + 14, NW, 0)
     c.at(20.4, "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/anim/enter/walk")
@@ -433,10 +454,12 @@ def build(w, wj, P, O, FX, lines):
     FX.ids = dict((n, i + 1) for i, n in enumerate(FX.kinds))
     FX.build()          # 新加的 kind 要重写 fx/kind
     scenes = {"A": scene_a(FX), "B": scene_b(FX), "C": scene_c(FX), "D": scene_d(FX)}
+    dialogue = {line["id"]: line for line in lines["lines"]}
     fx_functions(w, FX, P)
     beats = 0
     for cid, c in scenes.items():
         n = CUTS[cid]
+        end = c.fit_voice(dialogue)
         disp = []
         for t in sorted(c.beats):
             w("cut/%s/b%d" % (cid.lower(), t), c.beats[t])
@@ -448,7 +471,6 @@ def build(w, wj, P, O, FX, lines):
         for g in sorted(groups):
             w("cut/%s/cam/c%d" % (cid.lower(), g), groups[g])
             disp.append("execute if score #ct %s matches %d..%d run function %s/cut/%s/cam/c%d" % (O, g * 20, g * 20 + 19, P, cid.lower(), g))
-        end = int(round(c.length * 20))
         disp.append("execute if score #ct %s matches %d.. run return run function %s/cut/finish" % (O, end, P))
         w("cut/%s/tick" % cid.lower(), disp)
         w("cut/start/%s" % cid.lower(), [
@@ -476,6 +498,7 @@ def build(w, wj, P, O, FX, lines):
                            ])
     w("cut/begin", [
         "# 进过场：锚点 200 格内的玩家记下位置与模式，切旁观、附身机位",
+        "function %s/sub/clear" % P,
         "scoreboard players set #ct %s 0" % O,
         "kill @e[type=minecraft:item_display,tag=rpg.luf.cam]",
         "execute at %s run summon minecraft:item_display ~ ~30 ~ {Tags:[\"rpg.luf.cam\"],teleport_duration:0}" % ANCHOR,
@@ -507,6 +530,7 @@ def build(w, wj, P, O, FX, lines):
     ])
     w("cut/finish", [
         "# 过场结束：玩家回原位、原模式；清掉过场临时演员；通知逻辑（#rpg:lufinal/cut_end）",
+        "function %s/sub/clear" % P,
         "execute as @a[tag=rpg.luf.cut] run function %s/cut/exit_one" % P,
         "kill @e[type=minecraft:item_display,tag=rpg.luf.cam]",
         "execute as @e[tag=rpg.luf.cuttmp] run function %s/cut/kill_actor" % P,
@@ -552,19 +576,20 @@ def build(w, wj, P, O, FX, lines):
         "{\"text\":\" / \"},{\"score\":{\"name\":\"#all\",\"objective\":\"%s\"}}]" % (ui.MUTED, O, O),
         "execute if score #n %s >= #all %s run function %s/cut/skip_now" % (O, O, P),
     ])
-    w("cut/skip_now", ["tag @a remove rpg.luf.voted", "function %s/sub/clear" % P,
+    w("cut/skip_now", ["tag @a remove rpg.luf.voted",
                        "execute if score #cut %s matches 2 at %s run function %s/cut/skip_b" % (O, ANCHOR, P),
                        "execute if score #cut %s matches 3 at %s run function %s/cut/skip_c" % (O, ANCHOR, P),
                        "execute if score #cut %s matches 4 at %s run function %s/pillars/shatter" % (O, ANCHOR, P),
+                       "execute if score #cut %s matches 4 run function %s/music/end" % (O, P),
                        "function %s/cut/finish" % P])
     w("cut/skip_b", ["# 跳过 B 也要留下：路西法灰白虚影跪在西北",
                      "execute unless entity @e[tag=rpg.luf.phantom,limit=1] positioned ~%.2f ~ ~%.2f run summon minecraft:vindicator ~ ~ ~ "
                      "{Tags:[\"rpg.pr.w.lucifer\",\"rpg.luf.actor\",\"rpg.luf.phantom\"],NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,"
                      "Rotation:[%gf,0f],attributes:[{id:\"minecraft:scale\",base:0.0625}],active_effects:[{id:\"minecraft:invisibility\",duration:-1,"
                      "amplifier:0b,show_particles:0b}]}" % (polar(KNEEL_R, NW, 0)[0], polar(KNEEL_R, NW, 0)[2], face_center(polar(KNEEL_R, NW, 0))),
-                     "schedule function %s/cut/phantom_kneel 2t" % P])
+                     "schedule function %s/cut/phantom_kneel 2t" % P, "function %s/music/play {n:3}" % P])
     w("cut/phantom_kneel", ["execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/look/phantom",
                             "execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/anim/enter/kneel_idle"])
-    w("cut/skip_c", ["function %s/fx/pool/radius {r:4}" % P, "function %s/pillars/crystallize" % P])
+    w("cut/skip_c", ["function %s/fx/pool/radius {r:4}" % P, "function %s/pillars/crystallize" % P, "function %s/music/play {n:4}" % P])
     wj("rpg/predicate/lufinal/every10.json", {"condition": "minecraft:random_chance", "chance": 0.1})
     return beats

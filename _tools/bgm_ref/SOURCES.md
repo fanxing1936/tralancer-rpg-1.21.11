@@ -84,3 +84,17 @@
 
 - "Reflections Upon the Black Mirror" by Hitctrl — https://opengameart.org/users/hitctrl — CC-BY 3.0
 - "Fated Duel" by FrancisLeeMusic — CC-BY 3.0
+
+## 路西法终战三、四阶段与收尾（2026-12-05 下载，用户同意）
+
+原件在 `_tools/lufinal_ref/bgm_src/`。lucifer3、lucifer4 由 MP3 转成 Ogg Vorbis（`convert_lufinal_bgm.py`，只换格式，不剪辑、不改音量）；lucifer_end 原本就是 Ogg，原样拷贝。
+
+| 文件 | 用在 | 曲名 | 作者 | 许可 | 长度 | 页面 |
+|---|---|---|---|---|---|---|
+| lucifer3.ogg | 路西法 · 三阶段「撒旦」 | Chapel of Hate | FoxSynergy | CC-BY 3.0 | 4:21 | https://opengameart.org/content/chapel-of-hate |
+| lucifer4.ogg | 路西法 · 四阶段「艾斯卡顿」 | The Fall of Arcana | Matthew Pablo | CC-BY 3.0 | 2:32 | https://opengameart.org/content/the-fall-of-arcana-epic-game-theme-music |
+| lucifer_end.ogg | 终战收尾（场 D 之后） | Death Is Just Another Path | Otto Halmén | CC-BY 3.0 | 1:39 | https://opengameart.org/content/death-is-just-another-path |
+
+- "Chapel of Hate" by FoxSynergy — https://opengameart.org/content/chapel-of-hate — CC-BY 3.0
+- "The Fall of Arcana" by Matthew Pablo — http://www.matthewpablo.com — CC-BY 3.0
+- "Death Is Just Another Path" by Otto Halmén — https://opengameart.org/content/death-is-just-another-path — CC-BY 3.0

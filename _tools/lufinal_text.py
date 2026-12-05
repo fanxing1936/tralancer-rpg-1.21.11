@@ -2,7 +2,7 @@
 """路西法终战的文字层：语言文件、双语字幕、配音（做法同序章 prologue_text.py）。
 
 台词：_tools/lufinal_ref/lines.json（从 docs/LUFINAL-SCRIPT.md 导出；L01–L25 配音台词 + U01–U16 界面文字）。
-配音：GPT 交付的 takes（_tools/lufinal_ref/vo/takes/<编号>_<n>.ogg），按 vo/picks.json 选，抬 4 dB 装进
+配音：GPT 交付的 takes（_tools/lufinal_ref/vo/takes/<编号>_<n>.ogg），按 vo/picks.json 选，保留母带装进
 资源包 assets/rpg/sounds/vo/lufinal/<编号>.ogg，事件 rpg:vo.lufinal.<编号>（类别 voice，衰减 1024）。
 字幕：两条粉色 Boss 血条 rpg:lufinal_zh / rpg:lufinal_en（粉色条本身已被资源包藏掉），中文在上、英文在下。
 
@@ -12,6 +12,8 @@ rpg:lufinal/sub/<编号>（过场直接调）：换字幕、播音、开始计�
 import io
 import json
 import os
+import shutil
+import sys
 
 import prologue_text as PT
 
@@ -113,7 +115,7 @@ def vo_sounds(rp, data):
         if not src:
             continue
         os.makedirs(out, exist_ok=True)
-        PT.louder(src, os.path.join(out, x["id"].lower() + ".ogg"))
+        shutil.copyfile(src, os.path.join(out, x["id"].lower() + ".ogg"))
         sounds["vo.lufinal.%s" % x["id"].lower()] = {
             "sounds": [{"name": "rpg:vo/lufinal/%s" % x["id"].lower(), "attenuation_distance": 1024}],
             "subtitle": "rpg.lufinal.%s.en_full" % x["id"]}
@@ -124,14 +126,18 @@ def vo_sounds(rp, data):
     return n
 
 
+def build_resourcepack(rp, data):
+    write_lang(rp, data)
+    return vo_sounds(rp, data)
+
+
 def js(o):
     return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 
 
 def build(w, rp, data, P, O):
     """sub/*、vo/say、vo/reset、aud；资源包的语言文件与配音。返回装了几句配音。"""
-    write_lang(rp, data)
-    n = vo_sounds(rp, data)
+    n = build_resourcepack(rp, data)
     aud = ["# 谁听得到终战的字幕与配音：坑心 160 格内的玩家，加上正在看过场的人",
            "tag @a remove rpg.luf.aud",
            "execute at @e[type=minecraft:marker,tag=rpg.lub.center,limit=1] run tag @a[distance=..160] add rpg.luf.aud",
@@ -143,10 +149,12 @@ def build(w, rp, data, P, O):
             "execute unless score #sub %s matches 1.. run return 0" % O,
             "scoreboard players remove #sub %s 1" % O]
     say = ["# 战斗台词（宏 id，如 \"L02\"）：每场只播一次音，再叫只出字幕；正在说就排队",
+           "execute if score #cut %s matches 1.. run return 0" % O,
            "$data modify storage %s say set value \"$(id)\"" % P,
            "execute if score #sub %s matches 1.. run return run data modify storage %s q append from storage %s say" % (O, P, P),
            "function %s/vo/pick" % P]
     pick = ["# 按 storage say 分派"]
+    stop = ["# 仅停止当前终战台词，保留其他 voice 事件"]
     for x in data["lines"]:
         lid = x["id"]
         code = int(lid[1:])
@@ -160,6 +168,8 @@ def build(w, rp, data, P, O):
                 "scoreboard players set #subn %s %d" % (O, code)]
         if picked(lid):
             body.append("execute as %s at @s run playsound rpg:vo.lufinal.%s voice @s ~ ~ ~ 1 1" % (AUD, lid.lower()))
+            stop.append("execute if score #subn %s matches %d run stopsound %s voice rpg:vo.lufinal.%s"
+                        % (O, code, AUD, lid.lower()))
         w("sub/%s" % lid.lower(), body)
         w("sub/%s_mute" % lid.lower(), [ln for ln in body if "playsound" not in ln])
         parts = PT.split_en(x["en"])
@@ -176,7 +186,8 @@ def build(w, rp, data, P, O):
              "execute if score #sub %s matches 0 run bossbar set %s visible false" % (O, ZH_BAR),
              "execute if score #sub %s matches 0 run bossbar set %s visible false" % (O, EN_BAR)]
     w("sub/tick", tick)
-    w("sub/clear", ["scoreboard players set #sub %s 0" % O, "data remove storage %s q" % P,
+    w("sub/clear", stop + ["scoreboard players set #sub %s 0" % O, "scoreboard players set #subn %s 0" % O,
+                    "data remove storage %s q" % P,
                     "bossbar set %s visible false" % ZH_BAR, "bossbar set %s visible false" % EN_BAR])
     w("vo/say", say)
     w("vo/pick", pick)
@@ -185,3 +196,7 @@ def build(w, rp, data, P, O):
     w("vo/reset", ["# 清空「已播过」记录（每场开场时）"] + ["scoreboard players reset #said%s %s" % (x["id"], O) for x in data["lines"]]
       + ["function %s/sub/clear" % P])
     return n
+
+
+if __name__ == "__main__":
+    print("lufinal voice: %d lines" % build_resourcepack(sys.argv[1], load()))

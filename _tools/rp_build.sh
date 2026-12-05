@@ -90,6 +90,7 @@ python add_daath_fx_art.py ../resourcepack
 python add_michael_fx_art.py ../resourcepack
 python add_michael_boss_art.py ../resourcepack
 python add_boss_bgm.py ../resourcepack
+python lufinal_text.py ../resourcepack
 # last, so every hand transform in the pack has exactly one owner
 python fix_display.py ../resourcepack
 # 物品贴图按原生网格存储（整数倍放大的无损还原，新约按 D6 重建）

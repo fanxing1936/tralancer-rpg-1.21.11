@@ -1,6 +1,7 @@
 # 终战前端每刻。没有任何终战画面时一条命令就返回。由 add_lufinal_fx.py 生成。
 execute if score #cut rpg_lufinal matches 1.. run function rpg:lufinal/cut/tick
 function rpg:lufinal/sub/tick
+execute if score #bgm_n rpg_lufinal matches 3..4 run function rpg:lufinal/music/tick
 execute unless score #on rpg_luf_life matches 1 run return 0
 execute unless entity @e[tag=rpg.luf.fx,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] unless entity @e[tag=rpg.luf.fruit,limit=1] unless entity @e[tag=rpg.luf.mi,limit=1] unless score #bar rpg_lufinal matches 3..4 run return run scoreboard players set #on rpg_luf_life 0
 execute as @e[tag=rpg.luf.fx] at @s run function rpg:lufinal/fx/tick

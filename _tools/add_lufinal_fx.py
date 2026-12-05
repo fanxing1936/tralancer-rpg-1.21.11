@@ -690,6 +690,7 @@ def bars():
     import add_lucifer_boss_art as BA
     w("bar/stage", ["# 血条横幅换成第 n 阶段的图案（宏 n）；三、四段的分档在 tick 里按血量换",
                     "$scoreboard players set #bar %s $(n)" % O,
+                    "$execute if score #bar %s matches 3..4 run function %s/music/ensure {n:$(n)}" % (O, P),
                     "scoreboard players set #barstep %s -1" % O,
                     "function %s/bar/update" % P])
     up = ["# 三、四阶段：按血条数值换横幅分档（每 50 血一档）",
@@ -765,6 +766,34 @@ def michael():
                               "execute on passengers run kill @s", "tp @s ~ -256 ~", "kill @s"]))
 
 
+# ============================================================================ 三、四阶段与收尾的 BGM（唱片机通道，同一、二阶段；曲子见 bgm_ref/SOURCES.md）
+BGM = {3: ("rpg:bgm.lucifer3", 5224), 4: ("rpg:bgm.lucifer4", 3042)}
+BGM_ALL = ["rpg:bgm.lucifer1", "rpg:bgm.lucifer2", "rpg:bgm.lucifer3", "rpg:bgm.lucifer4"]
+
+
+def music():
+    for n, (ev, ticks) in BGM.items():
+        w("music/play/%d" % n, [
+            "# 第 %d 阶段的曲子（循环，%d 刻一遍）" % (n, ticks),
+        ] + ["stopsound @a record %s" % e for e in BGM_ALL] + [
+            "function %s/aud" % P,
+            "scoreboard players set #bgm_n %s %d" % (O, n),
+            "scoreboard players set #bgm_t %s %d" % (O, ticks),
+            "execute as @a[tag=rpg.luf.aud] at @s run playsound %s record @s ~ ~ ~ 1 1" % ev,
+        ])
+    w("music/play", ["# 宏 n = 3 | 4", "$function %s/music/play/$(n)" % P])
+    w("music/ensure", ["# 血条换到第 3/4 段时：曲子没在放就放（跳过过场、调试直接开打）",
+                       "$execute unless score #bgm_n %s matches $(n) run function %s/music/play/$(n)" % (O, P)])
+    w("music/tick", ["# 每刻（#bgm_n = 3/4 时）：一遍放完就重放",
+                     "scoreboard players remove #bgm_t %s 1" % O,
+                     "execute if score #bgm_t %s matches ..0 if score #bgm_n %s matches 3 run function %s/music/play/3" % (O, O, P),
+                     "execute if score #bgm_t %s matches ..0 if score #bgm_n %s matches 4 run function %s/music/play/4" % (O, O, P)])
+    w("music/stop", ["# 停掉三、四阶段的曲子（收尾曲不停：它在终战结束后放完）", "scoreboard players set #bgm_n %s 0" % O]
+      + ["stopsound @a record %s" % e for e in BGM_ALL[2:]])
+    w("music/end", ["# 终战收尾曲：只放一遍", "function %s/music/stop" % P, "function %s/aud" % P,
+                    "execute as @a[tag=rpg.luf.aud] at @s run playsound rpg:bgm.lucifer_end record @s ~ ~ ~ 1 1"])
+
+
 # ============================================================================ 每刻、清场、初始化
 def runtime():
     FX.build(extra_tick=[])
@@ -772,6 +801,7 @@ def runtime():
         "# 终战前端每刻。没有任何终战画面时一条命令就返回。由 add_lufinal_fx.py 生成。",
         "execute if score #cut %s matches 1.. run function %s/cut/tick" % (O, P),
         "function %s/sub/tick" % P,
+        "execute if score #bgm_n %s matches 3..4 run function %s/music/tick" % (O, P),
         "execute unless score #on %s matches 1 run return 0" % LIFE,
         "execute unless entity @e[tag=%s,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] unless entity @e[tag=rpg.luf.fruit,limit=1] "
         "unless entity @e[tag=rpg.luf.mi,limit=1] unless score #bar %s matches 3..4 run return run scoreboard players set #on %s 0" % (TAG, O, LIFE),
@@ -797,12 +827,13 @@ def runtime():
         "kill @e[tag=rpg.luf.apple]", "kill @e[tag=rpg.luf.rot]",
         "execute as @e[type=minecraft:vindicator,tag=rpg.luf.mi] run function %s/michael/leave" % P,
         "scoreboard players set #pull %s 0" % O, "scoreboard players set #enraged_fx %s 0" % O,
-        "scoreboard players set #bar %s 0" % O, "function %s/sub/clear" % P,
+        "scoreboard players set #bar %s 0" % O, "function %s/sub/clear" % P, "function %s/music/stop" % P,
         "execute as @e[tag=rpg.luf.phantom] run function %s/cut/kill_actor" % P, "kill @e[tag=rpg.luf.tol]",
     ])
     w("init", [
         "# 路西法终战前端：计分与存储初始化（load）",
         "scoreboard objectives add %s dummy" % O, "scoreboard objectives add rpg_luf_lord dummy",
+        "scoreboard objectives add rpg_luf_pid dummy",
         "scoreboard objectives add %s dummy" % LIFE, "scoreboard objectives add %s dummy" % KIND,
         "execute unless score #cut %s matches -2147483648.. run scoreboard players set #cut %s 0" % (O, O),
         "scoreboard players set #20 %s 20" % O,
@@ -827,6 +858,7 @@ def main():
     says(lines["ui"])
     bars()
     michael()
+    music()
     runtime()
     n_vo = TXT.build(w, RP, lines, P, O)
     import lufinal_cut
