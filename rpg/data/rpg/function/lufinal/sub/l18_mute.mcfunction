@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.L18.zh","fallback":"å
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.L18.en","fallback":"The Tree of Life appeared in the sky, and the hidden node began to shine.","color":"#BFB8A8","italic":true}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 132
+scoreboard players set #sub rpg_lufinal 129
 scoreboard players set #subn rpg_lufinal 18

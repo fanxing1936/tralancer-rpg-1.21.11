@@ -112,6 +112,118 @@ def wj(out, rel, doc):
         json.dump(doc, fh, ensure_ascii=False, indent=1)
 
 
+# ---------------------------------------------------------------------------- 悬空会掉的方块
+# 沙子、沙砾、混凝土粉末底下是空的，结构一放好、旁边一有方块更新就会掉下去。
+# 沙漠版把屋顶的草方块、苔藓块也换成了沙子，整片屋顶塌进屋里（2026-12-06 用户截图：沙漠版宁静庄园没有屋顶）。
+# 所以写模板时，底下没托住的这类方块换成同色、不会掉的方块（模板本身不动）。
+STEADY = {"sand": "smooth_sandstone", "suspicious_sand": "smooth_sandstone", "red_sand": "smooth_red_sandstone",
+          "gravel": "andesite", "suspicious_gravel": "andesite"}
+FREE_BELOW = set(("air cave_air void_air water lava fire soul_fire short_grass tall_grass fern large_fern dead_bush bush vine glow_lichen "
+                  "seagrass tall_seagrass snow light bubble_column hanging_roots crimson_roots warped_roots nether_sprouts structure_void "
+                  "leaf_litter").split())
+
+
+FIXED = {}         # 模板 → 换了几块（报告用）
+CAPPED = {}        # 模板 → 封顶铺了几格
+
+
+def steady_of(name):
+    b = name.split(":", 1)[1]
+    if b in STEADY:
+        return "minecraft:" + STEADY[b]
+    if b.endswith("_concrete_powder"):
+        return "minecraft:" + b[:-len("_powder")]
+    return None
+
+
+def anchor_falling(pal, blocks, lift):
+    """pal、blocks 是模板的调色板与方块列表（就地改）。树叶设成永久；底下空着（或底下也是会掉的悬空方块）的沙子、沙砾、混凝土粉末换成稳的。
+    模板里没列的格子是 structure_void：在底层（y <= lift）下面是地形和地基，算托住；更高处下面是外面的空气。返回换了几块。"""
+    names = [nbt.unwrap(p)["Name"] for p in pal]
+    occ = {}
+    for b in blocks:
+        occ[tuple(nbt.unwrap(b["pos"]))] = b
+    risky = set()
+    for pos in sorted(occ, key=lambda q: q[1]):
+        b = occ[pos]
+        if steady_of(names[b["state"].value]) is None:
+            continue
+        x, y, z = pos
+        under = occ.get((x, y - 1, z))
+        if under is None:
+            free = y > lift
+        else:
+            free = names[under["state"].value].split(":", 1)[1] in FREE_BELOW or (x, y - 1, z) in risky
+        if free:
+            risky.add(pos)
+    # 树叶一律设成永久（persistent=true）：激活时清树只清 persistent=false 的野树叶，模板里的树叶（cottage_1000 的橡树叶屋顶、
+    # folk_house 的杜鹃叶）原本是 false，会被当成野树清掉；没有原木挨着的也会自己枯掉
+    for i, p in enumerate(pal):
+        q = nbt.unwrap(p)
+        if q["Name"].endswith("_leaves") and q.get("Properties", {}).get("persistent") != "true":
+            props = dict(q.get("Properties", {}), persistent="true")
+            pal[i] = compound(Name=S(q["Name"]), Properties=compound(**{k: S(v) for k, v in props.items()}))
+    swap = {}
+    for pos in risky:
+        b = occ[pos]
+        s = b["state"].value
+        if s not in swap:
+            src = nbt.unwrap(pal[s])
+            pal.append(compound(Name=S(steady_of(src["Name"]))))
+            swap[s] = len(pal) - 1
+        b["state"] = I(swap[s])
+    return len(risky)
+
+
+# ---------------------------------------------------------------------------- 封顶
+# 原件就没有屋顶的房子：在最上一圈墙那层（模板 y）把墙圈里面的空格铺满，材料照那圈墙的方块比例混着铺。
+# survival_3：原件 town_ref/raw/survival_3.nbt 屋顶三圈往里收的墙，最上面敞着（2026-12-06 用户截图「这个房子没有屋顶」）。
+ROOF_CAP = {"survival_3": 14}
+
+
+def cap_roof(key, pal, blocks):
+    y = ROOF_CAP.get(key)
+    if y is None:
+        return 0
+    import random
+    names = [nbt.unwrap(p)["Name"] for p in pal]
+    occ = {}
+    for b in blocks:
+        q = nbt.unwrap(b["pos"])
+        if q[1] == y:
+            occ[(q[0], q[2])] = b
+    ring = [b["state"].value for b in occ.values() if not names[b["state"].value].endswith(("air", "structure_void"))]
+    many = {n for n in set(names[v] for v in ring) if sum(1 for v in ring if names[v] == n) >= 5}
+    ring = [v for v in ring if names[v] in many]          # 墙上零星的一两块（羊毛、珊瑚）不铺到顶上
+    wall = {c for c, b in occ.items() if not names[b["state"].value].endswith(("air", "structure_void"))}
+    sx, _sy, sz = src_size(blocks)
+    outside, todo = set(), [(x, z) for x in range(-1, sx + 1) for z in (-1, sz)] + [(x, z) for z in range(sz) for x in (-1, sx)]
+    while todo:          # 从模板外面四连通地漫进来；墙圈里面漫不到的空格就是要封的
+        c = todo.pop()
+        if c in outside or c in wall or not (-1 <= c[0] <= sx and -1 <= c[1] <= sz):
+            continue
+        outside.add(c)
+        todo += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+    rnd = random.Random(key)
+    n = 0
+    for x in range(sx):
+        for z in range(sz):
+            if (x, z) in outside or (x, z) in wall:
+                continue
+            st = I(rnd.choice(ring))
+            if (x, z) in occ:
+                occ[(x, z)]["state"] = st
+            else:
+                blocks.append(compound(pos=ilist([x, y, z]), state=st))
+            n += 1
+    assert n, key
+    return n
+
+
+def src_size(blocks):
+    return [max(nbt.unwrap(b["pos"])[i] for b in blocks) + 1 for i in range(3)]
+
+
 # ---------------------------------------------------------------------------- 房子
 def house_jigsaw_xz(key, src):
     """房子模板里 down 接口的位置：底层（y = lift）离占地中心最近、原本是空气或空着的那一格。"""
@@ -151,6 +263,8 @@ def house_template(out, key, sfx, role, fixed=None):
             raise SystemExit("town_wg: %s%s 接口那格有方块实体" % (key, sfx))
     pal = list(src["palette"].value)
     blocks = [b for b in src["blocks"].value if b is not replaced]
+    FIXED[key + sfx] = anchor_falling(pal, blocks, lift)
+    CAPPED[key + sfx] = cap_roof(key, pal, blocks)
     pal.append(compound(Name=S("minecraft:jigsaw"), Properties=compound(orientation=S("down_north"))))
     blocks.append(compound(pos=ilist([jx, lift, jz]), state=I(len(pal) - 1),
                            nbt=jigsaw_nbt("rpg:house", "rpg:none", "minecraft:empty", final)))
@@ -188,7 +302,9 @@ def site_template(out, key, spec):
         ents.append(marker(dx, lift, dz, ["rpg.st.c"], {"i": spec["lm"], "k": key}))
     else:
         ents.append(marker(sx // 2, lift, sz // 2, ["rpg.st.camp"]))
-    root = compound(DataVersion=I(DATA_VERSION), size=ilist(size), palette=src["palette"], blocks=src["blocks"],
+    pal, blocks = list(src["palette"].value), list(src["blocks"].value)
+    FIXED[key] = anchor_falling(pal, blocks, lift)
+    root = compound(DataVersion=I(DATA_VERSION), size=ilist(size), palette=nbt.List(nbt.TAG_COMPOUND, pal), blocks=nbt.List(nbt.TAG_COMPOUND, blocks),
                     entities=nbt.List(nbt.TAG_COMPOUND, ents))
     write_nbt(out, "site/%s" % key, root)
     wj(out, "rpg/worldgen/template_pool/site/%s.json" % key, {"fallback": "minecraft:empty", "elements": [
@@ -331,6 +447,9 @@ def build(out, m0=False):
     if m0:
         wj(out, "minecraft/tags/function/load.json", {"values": ["rpg:town/w/load"]})
         wj(out, "minecraft/tags/function/tick.json", {"values": ["rpg:town/w/tick"]})
+    report.append("anchored falling blocks: %d in %d templates (max %s)" % (sum(FIXED.values()), sum(1 for v in FIXED.values() if v),
+                                                                          max(FIXED.items(), key=lambda kv: kv[1])))
+    report.append("roof caps: %s" % {k: v for k, v in CAPPED.items() if v})
     report += ["functions: %d" % o.n, "structures: %d towns + %d sites" % (len(structs), len(sites))]
     return report
 

@@ -1,3 +1,6 @@
+# 动作栏让位（fix_actionbar.py）：别处直接写了动作栏，这 40 刻里不重画，免得一闪就被盖掉
+scoreboard players add @s rpg_hud_hold 0
+execute if score @s rpg_hud_hold matches 1.. run return run scoreboard players remove @s rpg_hud_hold 1
 # 新手开局的黑屏里不画状态栏（add_onboard.py）
 execute if entity @s[tag=rpg.ob.hold] run return 0
 # 序章里由 rpg:prologue/player/hud 绘制状态栏（add_prologue.py）

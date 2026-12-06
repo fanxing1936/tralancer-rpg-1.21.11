@@ -44,6 +44,33 @@ ITEMS = {
 }
 
 
+# 程序生成的柔光光柱（用户 2026-12-06「光柱太假，像贴图粘连在一起」）：横向从中心往两边渐隐到全透明，
+# 四片竖直面片十字交叉（0° / 90° / ±45°），从哪个角度看都是一根边缘柔和的光柱，不再是硬边方盒
+SOFT_BEAMS = {"beam_soft": (11.0, 240, 0.18), "beam_haze": (15.0, 120, 0.10)}   # 名字 -> (渐隐半宽 px, 中心不透明度, 纹理起伏)
+
+
+def soft_beam(width, peak, wobble, frames=8, seed=7):
+    import math
+    import random
+    rnd = random.Random(seed)
+    cols = [rnd.random() for _ in range(32)]
+    im = Image.new("RGBA", (32, 32 * frames))
+    px = im.load()
+    for f in range(frames):
+        ph = 2 * math.pi * f / frames
+        for x in range(32):
+            d = (x - 15.5) / width
+            a = math.exp(-d * d * 1.8)
+            core = math.exp(-d * d * 9.0)
+            flick = 1 - wobble + wobble * (0.5 + 0.5 * math.sin(ph + cols[x] * 6.283))
+            for y in range(32):
+                band = 1 - wobble * 0.5 + wobble * 0.5 * math.sin(2 * math.pi * (y / 32.0 * 2 - f / frames))
+                v = int(max(0, min(255, (205 + 50 * core) * min(1.0, flick * band + 0.1))))
+                al = int(max(0, min(255, peak * a * flick)))
+                px[x, f * 32 + y] = (v, v, v, al if al > 3 else 0)
+    return im
+
+
 def glyph_table():
     """name -> (first code point, size px, frame count)，顺序固定。"""
     table, code = {}, BASE
@@ -66,6 +93,14 @@ def model(shape, texture):
     elif shape == "wall":
         els = [{"from": [0, 0, 8], "to": [16, 16, 8], "faces": {"north": face, "south": dict(face)},
                 "shade": False, "light_emission": 15}]
+    elif shape == "cross":
+        ns = {"north": face, "south": dict(face)}
+        ew = {"east": dict(face), "west": dict(face)}
+        els = [{"from": [0, 0, 8], "to": [16, 16, 8], "faces": ns, "shade": False, "light_emission": 15},
+               {"from": [8, 0, 0], "to": [8, 16, 16], "faces": ew, "shade": False, "light_emission": 15}]
+        for ang in (45, -45):
+            els.append({"from": [0, 0, 8], "to": [16, 16, 8], "faces": {"north": dict(face), "south": dict(face)},
+                        "rotation": {"angle": ang, "axis": "y", "origin": [8, 8, 8]}, "shade": False, "light_emission": 15})
     else:
         els = [{"from": [0, 0, 0], "to": [16, 16, 16], "shade": False, "light_emission": 15,
                 "faces": dict((k, dict(face)) for k in ("north", "south", "east", "west", "up", "down"))}]
@@ -108,11 +143,18 @@ def main():
         wj(os.path.join(assets, "items", KEY, name + ".json"), {
             "model": {"type": "minecraft:model", "model": "rpg:%s/%s" % (KEY, name),
                       "tints": [{"type": "minecraft:custom_model_data", "index": 0, "default": 16777215}]}})
+    for name, (width, peak, wobble) in SOFT_BEAMS.items():
+        soft_beam(width, peak, wobble).save(os.path.join(tex_dir, name + ".png"))
+        wj(os.path.join(tex_dir, name + ".png.mcmeta"), {"animation": {"frametime": 3, "interpolate": True}})
+        wj(os.path.join(assets, "models", KEY, name + ".json"), model("cross", "rpg:item/%s/%s" % (KEY, name)))
+        wj(os.path.join(assets, "items", KEY, name + ".json"), {
+            "model": {"type": "minecraft:model", "model": "rpg:%s/%s" % (KEY, name),
+                      "tints": [{"type": "minecraft:custom_model_data", "index": 0, "default": 16777215}]}})
     # 演员图集（路西法虚影 / 凡人）：给过场里的序章路西法换图集用
     for name in ("lucifer_phantom", "lucifer_mortal"):
         shutil.copyfile(os.path.join(ART, name + ".png"), os.path.join(tex_dir, name + ".png"))
     weapon = begin_end(rp)
-    print("lufinal fx art: %d glyphs, %d item models, 2 actor atlases%s" % (len(providers), len(ITEMS), weapon))
+    print("lufinal fx art: %d glyphs, %d item models, 2 actor atlases%s" % (len(providers), len(ITEMS) + len(SOFT_BEAMS), weapon))
 
 
 BEGIN_END_CMD = 1110050      # lucifer_final_weapon.py：传说武器「始与终」（下界合金剑）

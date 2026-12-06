@@ -19,7 +19,7 @@ import prologue_text as PT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = os.path.join(HERE, "lufinal_ref", "lines.json")
-VO_DIR = os.path.join(HERE, "lufinal_ref", "vo")
+VO_DIR = os.environ.get("LUFINAL_VO_DIR") or os.path.join(HERE, "lufinal_ref", "vo")   # 配音重做期间可临时指向归档
 ZH_BAR, EN_BAR = "rpg:lufinal_zh", "rpg:lufinal_en"
 AUD = "@a[tag=rpg.luf.aud]"
 

@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.who.satan.zh","fallba
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.who.satan.en","fallback":"Satan","color":"#DC4A3E","italic":false,"bold":true},{"text":": ","color":"#DC4A3E","bold":true},{"translate":"rpg.lufinal.L16.en","fallback":"Take it. That is how it began the first time.","color":"#D8D2C4","italic":false}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 144
+scoreboard players set #sub rpg_lufinal 141
 scoreboard players set #subn rpg_lufinal 16

@@ -9,6 +9,7 @@ execute if score #state rpg_pr_i4 matches 0 if score #owe rpg_pr_i4 matches ..0 
 execute if score #state rpg_pr_i3 matches 0 if score #owe rpg_pr_i3 matches ..0 run scoreboard players set #free rpg_prh 3
 execute if score #state rpg_pr_i2 matches 0 if score #owe rpg_pr_i2 matches ..0 run scoreboard players set #free rpg_prh 2
 execute if score #state rpg_pr_i1 matches 0 if score #owe rpg_pr_i1 matches ..0 run scoreboard players set #free rpg_prh 1
+execute if score #free rpg_prh matches 0 as @a[tag=rpg.pr.q] run scoreboard players set @s rpg_hud_hold 40
 execute if score #free rpg_prh matches 0 as @a[tag=rpg.pr.q] run title @s actionbar {"text":"序章的战场都有人在打，空出来就轮到你…… All battlefields are busy.","color":"#E8D9B0"}
 execute if score #free rpg_prh matches 0 run return 0
 # 还有人在走开局（起名、抽身份、锻造教学）：多等一会儿，凑成一组

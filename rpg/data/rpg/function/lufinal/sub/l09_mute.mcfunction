@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.who.michael.zh","fall
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.who.michael.en","fallback":"Michael","color":"#FFD85A","italic":false,"bold":true},{"text":": ","color":"#FFD85A","bold":true},{"translate":"rpg.lufinal.L09.en","fallback":"You cannot keep this tree, Lucifer.","color":"#D8D2C4","italic":false}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 72
+scoreboard players set #sub rpg_lufinal 74
 scoreboard players set #subn rpg_lufinal 9

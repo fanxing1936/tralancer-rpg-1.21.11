@@ -7,5 +7,7 @@ scoreboard players set @e[tag=rpg.mkb.fxnew,distance=0..] rpg_mk_life 8
 scoreboard players set @e[tag=rpg.mkb.fxnew,distance=0..] rpg_mk_kd 38
 tag @e[tag=rpg.mkb.fxnew,distance=0..] remove rpg.mkb.fxnew
 execute if score @s rpg_mk_fl matches 3.. unless score @s rpg_mk_fu matches 1.. run function rpg:michael_boss_i1/flame/kindle
+execute if score @s rpg_mk_fl matches 1 run scoreboard players set @s rpg_hud_hold 40
 execute if score @s rpg_mk_fl matches 1 run title @s actionbar [{"text":"圣焰 ","color":"#FF805F"},{"text":"● ○ ○","color":"#FF3300"}]
+execute if score @s rpg_mk_fl matches 2 run scoreboard players set @s rpg_hud_hold 40
 execute if score @s rpg_mk_fl matches 2 run title @s actionbar [{"text":"圣焰 ","color":"#FF805F"},{"text":"● ● ○","color":"#FF3300"}]

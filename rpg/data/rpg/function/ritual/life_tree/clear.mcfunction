@@ -1,4 +1,5 @@
-# 清除执行位置十二格内的阵心；残留粒子会在一秒内自然消散。
+# 清除执行位置十二格内的阵心与贴图。
+kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.plane,distance=..12]
 execute as @e[type=minecraft:marker,tag=rpg.ritual.life_tree,distance=..12] at @s run kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.prop,distance=..8]
 execute as @e[type=minecraft:marker,tag=rpg.ritual.life_tree,distance=..12] at @s run kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.cross,distance=..8]
 kill @e[type=minecraft:marker,tag=rpg.ritual.life_tree,distance=..12]

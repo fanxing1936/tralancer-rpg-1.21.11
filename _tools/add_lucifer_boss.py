@@ -779,8 +779,8 @@ def build_core(wr):
     music = ["scoreboard players remove #bgm %s 1" % O]
     for s, v in STAGES_BAR.items():
         music.append("execute if score #bgm %s matches ..0 if score #stage %s matches %d run function %s/music/%d" % (O, O, s, B, s))
-        # 前端（lufinal_cut.py）在开场过场 10.5 秒起已经放了一阶段曲：接着放，不从头重来（#bgm_keep rpg_lufinal = 1）
-        keep = ["execute if score #bgm_keep rpg_lufinal matches 1.. run scoreboard players set #bgm %s %d" % (O, v[6] - 50),
+        # 前端（lufinal_cut.py）在开场过场一开始（约 17 秒前）已经放了一阶段曲：接着放，不从头重来（#bgm_keep rpg_lufinal = 1）
+        keep = ["execute if score #bgm_keep rpg_lufinal matches 1.. run scoreboard players set #bgm %s %d" % (O, v[6] - 350),
                 "execute if score #bgm_keep rpg_lufinal matches 1.. run return run scoreboard players set #bgm_keep rpg_lufinal 0"] if s == 1 else []
         w("music/%d" % s, keep + ["stopsound @a[distance=..%d] record %s" % (BAR_RANGE, m)
                            for m in sorted({x[5] for x in STAGES_BAR.values()})] + [

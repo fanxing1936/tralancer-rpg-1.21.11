@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Structural and geometric audit for the particle Tree of Life."""
+"""Structural audit for the Tree of Life (Da'at-style textures since 2026-12-06)."""
 
 import io
 import os
@@ -47,47 +47,40 @@ if "type=minecraft:marker,tag=rpg.ritual.life_tree,distance=..12" not in clear:
 if "kill @e[type=minecraft:marker,tag=rpg.ritual.life_tree]" not in clear_all:
     problems.append("global clear command missing")
 
-draw = read("ritual/life_tree/draw.mcfunction")
-nodes = re.findall(r"^# NODE (\w+) / .* diameter=([0-9.]+) points=(\d+)(?: dashed)?$", draw, re.M)
-paths = re.findall(r"^# PATH (\w+) -> (\w+) samples=(\d+)$", draw, re.M)
+planes = read("ritual/life_tree/planes.mcfunction")
+nodes = re.findall(r"^# NODE (\w+) / .* diameter=([0-9.]+)$", planes, re.M)
+paths = re.findall(r"^# PATH (\w+) -> (\w+) length=([0-9.]+)$", planes, re.M)
 if len(nodes) != 11:
-    problems.append("expected 10 visible circles plus Daath, found %d" % len(nodes))
-if any(abs(float(diameter) - 1.0) > 0.001 for _, diameter, _ in nodes):
-    problems.append("one or more node diameters differ from one block")
+    problems.append("expected 10 Sephiroth plus Daath, found %d" % len(nodes))
+if any(abs(float(d) - 1.0) > 0.001 for _, d in nodes):
+    problems.append("one or more seal diameters differ from one block")
 if len(paths) != 22:
     problems.append("expected canonical 22 paths, found %d" % len(paths))
-if draw.count("# NODE daath") != 1 or "# NODE daath" not in draw or "dashed" not in next((line for line in draw.splitlines() if line.startswith("# NODE daath")), ""):
-    problems.append("hidden Daath ring is not dashed")
-
-particle_lines = [line for line in draw.splitlines() if line.startswith("particle ")]
-if not 350 <= len(particle_lines) <= 500:
-    problems.append("particle density escaped budget: %d commands/redraw" % len(particle_lines))
-if any(" ^" not in line for line in particle_lines):
-    problems.append("one or more particles are not marker-local/orientable")
-if any(re.search(r"\^(-?\d+(?:\.\d+)?) \^(\d+(?:\.\d+)?) \^(-?\d+(?:\.\d+)?)", line) is None for line in particle_lines):
-    problems.append("malformed local particle coordinate")
-
-# The image's proportional footprint: about four blocks wide and 8.5 tall.
-coords = []
-for line in particle_lines:
-    match = re.search(r"\^(-?\d+(?:\.\d+)?) \^(?:\d+(?:\.\d+)?) \^(-?\d+(?:\.\d+)?)", line)
-    if match:
-        coords.append((float(match.group(1)), float(match.group(2))))
-if coords:
-    width = max(x for x, _ in coords) - min(x for x, _ in coords)
-    height = max(z for _, z in coords) - min(z for _, z in coords)
-    if not 3.8 <= width <= 4.1:
-        problems.append("footprint width out of proportion: %.3f" % width)
-    if not 8.3 <= height <= 8.6:
-        problems.append("footprint height out of proportion: %.3f" % height)
+seals = re.findall(r'"minecraft:item_model":"rpg:daath/seal_(\w+)"', planes)
+if sorted(seals) != sorted(k for k, _ in nodes):
+    problems.append("every node needs exactly one Da'at seal texture")
+if planes.count("rpg:usurper_fx/beam") != 22:
+    problems.append("paths must use the Da'at path texture (usurper_fx/beam)")
+summons = [ln for ln in planes.splitlines() if "summon minecraft:item_display" in ln]
+if any("execute positioned ^" not in ln for ln in summons):
+    problems.append("one or more planes are not anchor-local/orientable")
+if planes.count("positioned as @s run tp @s ~ ~ ~ ~") != len(summons):
+    problems.append("every plane must be turned to the anchor's yaw")
+if "function rpg:ritual/life_tree/planes" not in place:
+    problems.append("place does not lay the textures")
+if "rpg.ritual.life_tree.plane,distance=..12" not in clear or "rpg.ritual.life_tree.plane]" not in clear_all:
+    problems.append("clear functions leave the textures behind")
+draw = read("ritual/life_tree/draw.mcfunction")
+glints = [ln for ln in draw.splitlines() if ln.startswith("particle ")]
+if len(glints) > 60:
+    problems.append("ten-tick glints escaped budget: %d" % len(glints))
 
 if problems:
-    print("LIFE TREE PARTICLE AUDIT: FAIL")
+    print("LIFE TREE AUDIT: FAIL")
     for problem in problems:
         print(" - " + problem)
     raise SystemExit(1)
 
-print("LIFE TREE PARTICLE AUDIT: PASS")
-print("  10 Sephiroth + dashed Daath / 22 paths / diameter exactly 1 block")
-print("  footprint %.3f x %.3f blocks / %d particle commands per 10-tick redraw" % (width, height, len(particle_lines)))
+print("LIFE TREE AUDIT: PASS")
+print("  Da'at-style textures: 10 Sephiroth + Daath seal / 22 beam paths / 1-block seals / %d planes" % len(summons))
 print("  player-yaw placement, local clear, global clear and guarded runtime present")

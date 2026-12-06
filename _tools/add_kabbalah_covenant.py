@@ -162,7 +162,8 @@ def patch_tree_files():
     write(rel, src)
 
     rel = "ritual/life_tree/clear_all.mcfunction"
-    write(rel, """kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.prop]
+    write(rel, """kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.plane]
+kill @e[type=minecraft:item_display,tag=rpg.ritual.life_tree.prop]
 kill @e[type=minecraft:marker,tag=rpg.ritual.life_tree]
 """)
 

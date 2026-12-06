@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.who.antichrist.zh","f
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.who.antichrist.en","fallback":"The Antichrist","color":"#8B1A1A","italic":false,"bold":true},{"text":": ","color":"#8B1A1A","bold":true},{"translate":"rpg.lufinal.L13.en","fallback":"The authority is mine. The strength is mine. This body is called Satan.","color":"#D8D2C4","italic":false}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 158
+scoreboard players set #sub rpg_lufinal 168
 scoreboard players set #subn rpg_lufinal 13

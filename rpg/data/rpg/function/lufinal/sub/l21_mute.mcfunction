@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.who.eschaton.zh","fal
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.who.eschaton.en","fallback":"The Eschaton","color":"#A98BFF","italic":false,"bold":true},{"text":": ","color":"#A98BFF","bold":true},{"translate":"rpg.lufinal.L21.en","fallback":"God began the world. I will end it.","color":"#D8D2C4","italic":false}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 109
+scoreboard players set #sub rpg_lufinal 111
 scoreboard players set #subn rpg_lufinal 21

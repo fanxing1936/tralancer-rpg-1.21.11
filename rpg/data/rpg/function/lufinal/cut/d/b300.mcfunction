@@ -1,2 +1,2 @@
-execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:dust{color:[0.66,0.55,1.00],scale:2.4} ~ ~4 ~ 3 3 3 0.05 30 force @a[tag=rpg.luf.cut]
-execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:reverse_portal ~ ~4 ~ 2 3 2 0.3 30 force @a[tag=rpg.luf.cut]
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:dust{color:[0.75,0.95,0.45],scale:2.4} ~-19.68 ~19.48 ~-15.15 0.4 0.4 0.4 0 10 force @a[tag=rpg.luf.cut]
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:dust{color:[1.0,0.85,0.35],scale:2.0} ~-17.71 ~20.48 ~-13.63 0.4 0.4 0.4 0 6 force @a[tag=rpg.luf.cut]

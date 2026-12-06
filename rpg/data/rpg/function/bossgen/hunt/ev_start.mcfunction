@@ -12,6 +12,7 @@ scoreboard players set #hunt_tm rpg_bg 30
 execute if score #omen_ov rpg_bg matches 1.. run scoreboard players operation #hunt_tm rpg_bg = #omen_ov rpg_bg
 scoreboard players operation @s rpg_bg_cd_hunt = #now rpg_bg
 scoreboard players add @s rpg_bg_cd_hunt 48000
+scoreboard players set @s rpg_hud_hold 40
 title @s actionbar ["",{"text":"教廷的人在找你","color":"#FFD85A","bold":true,"italic":false}]
 tellraw @a[distance=..64] ["",{"text":"〖事件・圣卫追猎〗","color":"#FFD85A","bold":true,"italic":false},{"text":"  远处传来低沉的三声钟响——圣卫追猎队正在逼近。","color":"#9C9A94","bold":false,"italic":false}]
 data modify storage rpg:bossgen fx set value {boss:"hunt",via:"event",t:0,n:0}

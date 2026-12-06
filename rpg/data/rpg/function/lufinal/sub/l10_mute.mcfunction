@@ -4,5 +4,5 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.who.lucifer.zh","fall
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.who.lucifer.en","fallback":"Lucifer","color":"#F2E6B8","italic":false,"bold":true},{"text":": ","color":"#F2E6B8","bold":true},{"translate":"rpg.lufinal.L10.en","fallback":"Give me back my strength. Today, I become the dragon.","color":"#D8D2C4","italic":false}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 106
+scoreboard players set #sub rpg_lufinal 136
 scoreboard players set #subn rpg_lufinal 10

@@ -7,6 +7,7 @@ scoreboard players operation #m rpg_dt %= #k rpg_dt
 execute if score #m rpg_dt matches 0 as @a[tag=rpg.dt.me,limit=1] at @s run playsound minecraft:entity.warden.heartbeat record @s ~ ~ ~ 1 0.7
 execute at @a[tag=rpg.dt.me,limit=1] run particle minecraft:smoke ~ ~0.3 ~ 0.4 0.25 0.4 0.005 3
 execute if score #m rpg_dt matches 0 run particle minecraft:end_rod ~ ~1.1 ~ 0.4 0.8 0.4 0.005 3
+scoreboard players set @a[tag=rpg.dt.me,limit=1] rpg_hud_hold 40
 title @a[tag=rpg.dt.me,limit=1] actionbar ["",{"text":"它在等你走过去。潜行，站在它面前。","color":"#AAB4C3","bold":false,"italic":false}]
 execute if score @s rpg_dt_t matches 70 run tellraw @a[tag=rpg.dt.me,limit=1] ["",{"text":"〖","color":"#7C8593","bold":true,"italic":false},{"selector":"@a[tag=rpg.dt.me,limit=1]","color":"#FFFFFF","bold":true,"italic":false},{"text":"〗","color":"#7C8593","bold":true,"italic":false},{"text":"  ","color":"#9C9A94","bold":false,"italic":false},{"text":"那些事，是谁做的？","color":"#E6DFCF","bold":false,"italic":false},{"text":"　All of that. Who did it?","color":"#8F7430","bold":false,"italic":true}]
 execute if score @s rpg_dt_t matches 70 run execute as @a[tag=rpg.dt.me,limit=1] at @s run playsound rpg:vo.daath.s17 voice @s ~ ~ ~ 1 1 1

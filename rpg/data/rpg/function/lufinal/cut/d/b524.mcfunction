@@ -1,1 +1,1 @@
-execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[tag=rpg.luf.phantom] ~-47.44 ~0.00 ~-33.25 125.025 0
+execute as @e[tag=rpg.luf.phantom,type=minecraft:vindicator] run function rpg:prologue_lucifer/anim/enter/turn_away

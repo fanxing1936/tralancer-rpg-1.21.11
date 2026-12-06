@@ -1,22 +1,48 @@
-# 路西法终战英语配音来源
+# 路西法终战补单来源
 
-2026-12-05（新加坡时间）。英文台词和表演提示由用户确认，来自 `docs/LUFINAL-SCRIPT.md`。该文件的 SHA-256 为 `5a1dec05a2d862ca2fb0ccb89f7810e43d395af96dae5084e3e66db76d5a83bc`。
+生成日期为 2026-12-06（Asia/Singapore）。本补单按用户最新决定，全批使用本机 Qwen3-TTS。身份参考采用首次直接生成的干声；游戏内成品用于对比验收。
 
-本次在本机使用 Qwen3-TTS 0.1.1 生成独立录音。主要模型为 `Qwen3-TTS-12Hz-0.6B-Base`，按句将已经确认的表演提示与朗读正文分别传入模型。序章的合成音色参考来自 `_tools/prologue_ref/vo/上一版配音.zip`。
+| 角色 | 实际合成模型 | 身份参考 |
+| --- | --- | --- |
+| 旁白 | Qwen3-TTS-12Hz-0.6B-Base | 原 OpenAI.fm fable 干声 N01_1 |
+| 路西法 | Qwen3-TTS-12Hz-0.6B-Base | 原 OpenAI.fm ash 干声 D01_1 |
+| 米迦勒 | Qwen3-TTS-12Hz-0.6B-Base | 首代 Qwen3-TTS-12Hz-1.7B-VoiceDesign 直接生成 M02_1 |
+| 敌基督 | Qwen3-TTS-12Hz-0.6B-Base | ash 的 D01_1 身份，独立主声和耳语 |
+| 撒旦 | Qwen3-TTS-12Hz-0.6B-Base | ash 的 D01_1 基底，新角色 |
+| 艾斯卡顿 | Qwen3-TTS-12Hz-0.6B-Base | 米迦勒首代 M02_1 与 ash D01_1 分别生成后混合，新角色 |
 
-| 角色 | 本次音色参考 |
-|---|---|
-| 旁白 | `N01_1.ogg`，序章 fable 音色 |
-| 路西法 | `D01_1.ogg`，序章 ash 音色 |
-| 米迦勒 | `M02_1.ogg`，序章 Qwen 设计音色 |
-| 敌基督 | 路西法音色的主声，独立耳语使用 `Qwen3-TTS-12Hz-1.7B-VoiceDesign` |
-| 撒旦 | 路西法音色，后期降调四个半音 |
-| 艾斯卡顿 | 米迦勒和路西法音色各一条 |
+耳语的韵律参考来自另份序章首代耳语，身份仍使用 ash。软件包与权重版本、生成日期及逐文件来源由 provenance.json 记录，最终证据随交付保留。
 
-米迦勒和艾斯卡顿的米迦勒声部沿用序章音色。原简报中的 onyx 在本地版由 `M02_1.ogg` 取代。L13 主声及耳语均降三个半音，耳语混入电平为相对主声 −12 dB。L15 另混入延迟 30 毫秒、衰减 9 dB 的同条声音。艾斯卡顿的两条录音对齐起音，各衰减 3 dB 后混合，再加轻微合唱。三种角色混响配置及响度处理见 `master_audio.py`。
+## 后期
 
-输出为 libvorbis `-q:a 6`、48 kHz 单声道。试听表标出与分镜估时相差超过 1.5 秒的版本。音频指标、逐文件哈希和台词转写核对见 `QA.json`。
+- 旁白、路西法、米迦勒保留原速表演，按统一编码、响度及首尾静音规格处理。
+- 敌基督主声与耳语均额外降三个半音，耳语低于主声 12 dB，暗混响约 30% 湿声、2.5 秒衰减。
+- 撒旦额外降四个半音，大厅混响约 35% 湿声、3 秒衰减、80 毫秒预延迟；L15 另叠加延迟 30 毫秒且低 9 dB 的同 take。
+- 艾斯卡顿独立米迦勒与 ash 声部起音对齐、各减 3 dB 混合，加入约 30% 湿声、2.5 秒衰减的轻微合唱混响。
+- 所有最终文件使用 libvorbis 质量参数 6、单声道 48 kHz，归一化目标为 −16 LUFS，真峰值不高于 −1 dBTP，首尾静音约 50 毫秒。逐文件实测与异常见 REVIEW.md 和技术验收记录。
 
-L13 第 2 版的耳语层以气声为主，第 1、3 版带有较明显的轻声发声。L13 第 2、3 版的混音在基础自动转写中各有一处误识别，原声转写及补充设置下的混音转写与定稿一致。台词核对使用本地自动转写。
+## 实际 AI 来源声明
 
-The English voice-over in the final battle is AI-generated with Qwen3-TTS using synthetic voice references. No human performer recorded these lines.
+本次终战英语配音由 Qwen3-TTS 人工智能生成，使用早期合成干声作为角色身份参考，无真人录制。部分身份参考最初由 OpenAI text-to-speech 生成。
+
+原任务书要求的以下英文句为历史模板，描述原计划的 OpenAI 合成来源。实际制作来源以本页角色表为准。
+
+The English voice-over in the final battle is AI-generated (OpenAI text-to-speech); it is not a human voice.
+
+软件包版本为 qwen-tts 0.1.1、torch 2.11.0+cu128、transformers 4.57.3。
+
+逐文件与身份来源证据见 [provenance.json](.redo_20261206/provenance.json)、[米迦勒来源](.redo_20261206/provenance/michael_source_evidence.json)、[说话人向量](.redo_20261206/encoder_evidence.json)、[身份审计](.redo_20261206/identity_audit.json)、[频谱对比](.redo_20261206/spectral_comparison.json)、[音高审计](.redo_20261206/pitch_audit.json) 与 [最终验收](.redo_20261206/acceptance.json)。
+
+## 音区校准与选取记录
+
+米迦勒从同一份首代 M02_1 干声建立说话人参数。正式对白及艾斯卡顿中的米迦勒声部保留共振峰与速度，整体下移两个半音。
+旁白 L18 的音区补偿为 -4 个半音，保留语句起伏及原速。
+旁白 L25 的音区补偿为 -2.3 个半音，保留语句起伏及原速。
+
+L13 使用与序章 X01 相同的暗混响冲激响应、55 毫秒预延迟与 70∶30 干湿比例。耳语与主声分别生成。双声部混音先对齐起音，需要时延长较短声部以减小两层落字的时间差。
+
+每条入选干声的音源、随机种子、表演指令、校验值以及最终混音的独立检测详见 [验收记录](.redo_20261206/acceptance.json)。
+
+三份固定说话人参数已单独保存，可用于后续续录。ash 与 fable 参数同本批实际生成时记录的 SHA-256 按字节核对，米迦勒参数来自本批生成时直接保存的张量。L25 使用 N04_1 提供朗读韵律，同时保持 N01_1 的 fable 身份参数。
+
+[固定参数](.redo_20261206/voice_vectors/actors.npz) · [路西法最初的 ash](.redo_20261206/anchors/D01_1_openai_native.mp3) · [旁白最初的 fable](.redo_20261206/anchors/N01_1_openai_native.mp3) · [米迦勒首代干声](.redo_20261206/provenance/M02_1.wav)

@@ -24,3 +24,4 @@ execute if score @s rpg_luf_kd matches 23 run return run function rpg:lufinal/fx
 execute if score @s rpg_luf_kd matches 24 run return run function rpg:lufinal/fx/k/spinslow
 execute if score @s rpg_luf_kd matches 25 run return run function rpg:lufinal/fx/k/rise8
 execute if score @s rpg_luf_kd matches 26 run return run function rpg:lufinal/fx/k/bigring
+execute if score @s rpg_luf_kd matches 27 run return run function rpg:lufinal/fx/k/beamfx

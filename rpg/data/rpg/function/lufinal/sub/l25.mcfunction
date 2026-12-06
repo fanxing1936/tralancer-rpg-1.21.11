@@ -4,6 +4,6 @@ bossbar set rpg:lufinal_zh name [{"translate":"rpg.lufinal.L25.zh","fallback":"é
 bossbar set rpg:lufinal_en name [{"translate":"rpg.lufinal.L25.en","fallback":"And the devil that deceived them was cast into the lake of fire and brimstone.","color":"#BFB8A8","italic":true}]
 bossbar set rpg:lufinal_zh visible true
 bossbar set rpg:lufinal_en visible true
-scoreboard players set #sub rpg_lufinal 125
+scoreboard players set #sub rpg_lufinal 112
 scoreboard players set #subn rpg_lufinal 25
 execute as @a[tag=rpg.luf.aud] at @s run playsound rpg:vo.lufinal.l25 voice @s ~ ~ ~ 1 1

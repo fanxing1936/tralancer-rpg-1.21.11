@@ -330,6 +330,8 @@ python add_guide_hooks.py ../rpg
 # 序章多开（用户 2026-11-28）：序章与它借用的米迦勒战复制成 4 个战场（各占一个维度），原树换成调度。
 # 必须是最后一个改数据包的步骤：前面所有往序章、米迦勒战里接钩子的生成器（新手开局、原质、友军、特效收口……）都要先跑完。
 python prologue_multi.py ../rpg
+# 动作栏让位（用户 2026-12-06「actionbar 会互相冲突」）：所有直接写 title … actionbar 的地方补一句 rpg_hud_hold，HUD 让出 2 秒；要在所有生成器之后
+python fix_actionbar.py ../rpg
 echo
 echo "== 3. validation =="
 python validate.py  ../rpg

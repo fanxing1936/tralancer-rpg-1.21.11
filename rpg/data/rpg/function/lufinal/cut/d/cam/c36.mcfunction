@@ -1,0 +1,10 @@
+execute if score #ct rpg_lufinal matches 720 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.325 ~154.315 ~88.811 160.00 58.52
+execute if score #ct rpg_lufinal matches 721 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.349 ~154.416 ~88.879 160.00 58.52
+execute if score #ct rpg_lufinal matches 722 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.374 ~154.517 ~88.946 160.00 58.51
+execute if score #ct rpg_lufinal matches 723 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.398 ~154.616 ~89.013 160.00 58.51
+execute if score #ct rpg_lufinal matches 724 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.422 ~154.714 ~89.079 160.00 58.51
+execute if score #ct rpg_lufinal matches 725 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.446 ~154.810 ~89.143 160.00 58.50
+execute if score #ct rpg_lufinal matches 726 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.469 ~154.906 ~89.208 160.00 58.50
+execute if score #ct rpg_lufinal matches 727 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.492 ~155.000 ~89.271 160.00 58.50
+execute if score #ct rpg_lufinal matches 728 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.515 ~155.094 ~89.334 160.00 58.49
+execute if score #ct rpg_lufinal matches 729 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~32.538 ~155.188 ~89.397 160.00 58.49

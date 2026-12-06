@@ -1,0 +1,5 @@
+execute if score #ct rpg_lufinal matches 420 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~1.494 ~17.012 -180.00 -14.72
+execute if score #ct rpg_lufinal matches 421 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~1.497 ~17.006 -180.00 -14.78
+execute if score #ct rpg_lufinal matches 422 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~1.500 ~17.000 -180.00 -14.83
+execute if score #ct rpg_lufinal matches 423 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~1.503 ~16.994 -180.00 -14.87
+execute if score #ct rpg_lufinal matches 424 at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[type=minecraft:item_display,tag=rpg.luf.cam,limit=1] ~0.000 ~1.506 ~16.989 -180.00 -14.92
