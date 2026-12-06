@@ -267,11 +267,10 @@ def build_core(wr):
     w("unit", [
         "execute if entity @s[tag=rpg.lub.paused] run function %s/cut/resume_one" % B,
         "execute if entity @s[tag=!rpg.lub.hp] run return run function %s/hp_init" % B,
-        "execute if score #tick %s matches 0 run function %s/read_hp" % (O, B),
-        "scoreboard players operation #m %s = #tick %s" % (O, O),
-        "scoreboard players set #k %s %d" % (O, STRIDE),
-        "scoreboard players operation #m %s %%= #k %s" % (O, O),
-        "execute if score #m %s matches 0 run function %s/read_hp" % (O, B),
+        # 2026-12-06（用户：BOSS 还是会被直接打死）：保命物只挡一次、血量 4 刻才读一次，
+        # 保命物刚用掉的那几刻里再挨一下就真死了。改成每刻补保命物、每刻读血量。
+        "execute unless items entity @s weapon.offhand minecraft:paper[minecraft:death_protection] run item replace entity @s weapon.offhand with %s" % GUARD,
+        "function %s/read_hp" % B,
         # 阶段底线检查（1..4 段）
         "execute if score @s %s matches 1 if score @s rpg_lub_h matches ..1 run return run function %s/stage/end1" % (O, B),
         "execute if score @s %s matches 2 if score @s rpg_lub_h matches ..1 run return run function %s/stage/end2" % (O, B),
@@ -312,11 +311,25 @@ def build_core(wr):
     w("refill", [
         "attribute @s minecraft:max_health base set %d" % MAX,
         "data merge entity @s {Health:%df}" % MAX,
+        "scoreboard players set @s rpg_lub_v %d" % (MAX * 10),
         "scoreboard players set @s rpg_lub_h %d" % MAX,
         "item replace entity @s weapon.offhand with %s" % GUARD,
     ])
+    # 2026-12-06（用户：BOSS 还是会被直接打死 →「做个虚拟血池，和达阿特一样」）：
+    # 载体的真血每刻补满，掉了多少就从虚拟血池 rpg_lub_v（0.1 血）里扣；增伤、减伤退还、米迦勒重击、末影螨回血
+    # 这些直接改 Health 的地方照旧，差值都会在这里结算。换段与血条只看虚拟血池，载体本身打不死。
     w("read_hp", [
-        "execute store result score @s rpg_lub_h run data get entity @s Health 1",
+        "# 老存档里正打着的载体还没有虚拟血池：按当前真血起算",
+        "execute unless score @s rpg_lub_v matches -2147483648.. store result score @s rpg_lub_v run data get entity @s Health 10",
+        "execute store result score #r %s run data get entity @s Health 10" % O,
+        "scoreboard players set #l %s %d" % (O, MAX * 10),
+        "scoreboard players operation #l %s -= #r %s" % (O, O),
+        "scoreboard players operation @s rpg_lub_v -= #l %s" % O,
+        "execute unless score #l %s matches 0 run data merge entity @s {Health:%df}" % (O, MAX),
+        "execute if score @s rpg_lub_v matches %d.. run scoreboard players set @s rpg_lub_v %d" % (MAX * 10 + 1, MAX * 10),
+        "scoreboard players operation @s rpg_lub_h = @s rpg_lub_v",
+        "scoreboard players set #k %s 10" % O,
+        "scoreboard players operation @s rpg_lub_h /= #k %s" % O,
         "function %s/bar" % B,
     ])
     w("bar", [
@@ -766,7 +779,10 @@ def build_core(wr):
     music = ["scoreboard players remove #bgm %s 1" % O]
     for s, v in STAGES_BAR.items():
         music.append("execute if score #bgm %s matches ..0 if score #stage %s matches %d run function %s/music/%d" % (O, O, s, B, s))
-        w("music/%d" % s, ["stopsound @a[distance=..%d] record %s" % (BAR_RANGE, m)
+        # 前端（lufinal_cut.py）在开场过场 10.5 秒起已经放了一阶段曲：接着放，不从头重来（#bgm_keep rpg_lufinal = 1）
+        keep = ["execute if score #bgm_keep rpg_lufinal matches 1.. run scoreboard players set #bgm %s %d" % (O, v[6] - 50),
+                "execute if score #bgm_keep rpg_lufinal matches 1.. run return run scoreboard players set #bgm_keep rpg_lufinal 0"] if s == 1 else []
+        w("music/%d" % s, keep + ["stopsound @a[distance=..%d] record %s" % (BAR_RANGE, m)
                            for m in sorted({x[5] for x in STAGES_BAR.values()})] + [
             "execute as @a[distance=..%d] at @s run playsound %s record @s ~ ~ ~ 1 1" % (BAR_RANGE, v[5]),
             "scoreboard players set #bgm %s %d" % (O, v[6]),
@@ -792,7 +808,8 @@ def build_debug():
         "function %s/summon" % B,
         "tag @e[%s,limit=1,sort=nearest] add rpg.lub.hp" % UNIT,
         "execute as @e[%s,limit=1,sort=nearest] run function %s/refill" % (UNIT, B),
-        "execute as @e[%s,limit=1,sort=nearest] run data merge entity @s {Health:1f}" % UNIT,
+        "scoreboard players set @e[%s,limit=1,sort=nearest] rpg_lub_v 10" % UNIT,
+        "execute as @e[%s,limit=1,sort=nearest] run function %s/read_hp" % (UNIT, B),
         "scoreboard players set @e[%s,limit=1,sort=nearest] rpg_lub_h 1" % UNIT,
     ])
     w("debug/stage3", [
@@ -811,7 +828,9 @@ def build_debug():
     ])
     w("debug/hp", [
         "# 宏参数：v（1..1000），立即改写当前 BOSS 血量并刷新血条。",
-        "$execute as @e[%s,limit=1] run data merge entity @s {Health:$(v)f}" % UNIT,
+        "# 虚拟血池（0.1 血）：真血保持满格",
+        "$scoreboard players set @e[%s,limit=1] rpg_lub_v $(v)0" % UNIT,
+        "execute as @e[%s,limit=1] run data merge entity @s {Health:%df}" % (UNIT, MAX),
         "$scoreboard players set @e[%s,limit=1] rpg_lub_h $(v)" % UNIT,
         "execute as @e[%s,limit=1] run function %s/bar" % (UNIT, B),
     ])
@@ -1113,7 +1132,17 @@ def hook():
     # 新约技能按最大生命百分比结算；Boss 血池大，改走末影之心那套固定伤害。
     for rel, target in (("divine/damage/new_target", "new_target"), ("divine/damage/old_target", "old_target"),
                         ("divine/damage/field_target", "field_target"), ("divine/judgment/strike", "judgment_target")):
-        prepend(rel, "execute if entity @s[tag=rpg.lub] run return run function rpg:pope_fight/heart/%s" % target)
+        prepend(rel, "execute if entity @s[tag=rpg.lub] run return run function %s/divine/%s" % (B, target))
+    # 2026-12-06（用户：BOSS 还是会被直接打死）：末影之心那套走 rpg:divine_light，它在 #bypasses_invulnerability 里，
+    # 保命物（death_protection）挡不住——残血时一记新约就真死了，一阶段死了整场直接结束。
+    # 路西法改吃同样数值的普通魔法伤害，归到施法者名下，保命物照常接住，换段由血量底线处理。
+    for target, amount in (("new_target", 120), ("old_target", 100), ("field_target", 80), ("judgment_target", 120)):
+        w("divine/%s" % target, [
+            "# 新约技能打到路西法：固定 %d 点魔法伤害（不绕过保命物）" % amount,
+            "execute if entity @a[tag=rpg.divine.cast,limit=1] run damage @s %d minecraft:magic by @a[tag=rpg.divine.cast,limit=1,sort=nearest]" % amount,
+            "execute unless entity @a[tag=rpg.divine.cast,limit=1] run damage @s %d minecraft:magic" % amount,
+            "particle minecraft:enchanted_hit ~ ~3 ~ 0.8 1.5 0.8 0.1 16 normal",
+        ])
     hook_tag(DP, "load", "%s/load" % B, False)
     hook_tag(DP, "tick", "%s/tick" % B, True)
 

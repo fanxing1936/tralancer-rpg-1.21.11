@@ -92,6 +92,7 @@ DUET_PAIRS = [
 
 # 所有新增计分项（在 lucifer_boss/load 里统一创建）
 EXTRA_OBJECTIVES = [
+    ("rpg_lub_v", "dummy"),       # 虚拟血池（单位 0.1 血）：载体真血每刻补满，掉的血从这里扣（同达阿特试炼）
     ("rpg_lub_b", "dummy"),       # 一阶段借权计数（每第 4 次出招）
     ("rpg_lub_t", "dummy"),       # 通用计时器（实体/招式）
     ("rpg_lub_st", "dummy"),      # 三四阶段状态机

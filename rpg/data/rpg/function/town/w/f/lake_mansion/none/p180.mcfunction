@@ -1,0 +1,26 @@
+fill ~32 ~-16 ~12 ~42 ~-31 ~29 minecraft:dripstone_block replace #rpg:town_soft
+fill ~47 ~0 ~12 ~47 ~-15 ~16 minecraft:dripstone_block replace #rpg:town_soft
+fill ~47 ~-16 ~12 ~47 ~-31 ~16 minecraft:dripstone_block replace #rpg:town_soft
+fill ~68 ~0 ~12 ~68 ~-15 ~31 minecraft:dripstone_block replace #rpg:town_soft
+fill ~68 ~-16 ~12 ~68 ~-31 ~31 minecraft:dripstone_block replace #rpg:town_soft
+fill ~96 ~0 ~12 ~96 ~-15 ~12 minecraft:dripstone_block replace #rpg:town_soft
+fill ~96 ~-16 ~12 ~96 ~-31 ~12 minecraft:dripstone_block replace #rpg:town_soft
+fill ~100 ~0 ~12 ~100 ~-15 ~12 minecraft:dripstone_block replace #rpg:town_soft
+fill ~100 ~-16 ~12 ~100 ~-31 ~12 minecraft:dripstone_block replace #rpg:town_soft
+fill ~122 ~0 ~12 ~125 ~-15 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~122 ~-16 ~12 ~125 ~-31 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~21 ~0 ~13 ~21 ~-15 ~13 minecraft:dripstone_block replace #rpg:town_soft
+fill ~21 ~-16 ~13 ~21 ~-31 ~13 minecraft:dripstone_block replace #rpg:town_soft
+fill ~24 ~0 ~13 ~24 ~-15 ~34 minecraft:dripstone_block replace #rpg:town_soft
+fill ~24 ~-16 ~13 ~24 ~-31 ~34 minecraft:dripstone_block replace #rpg:town_soft
+fill ~26 ~0 ~13 ~29 ~-15 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~26 ~-16 ~13 ~29 ~-31 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~31 ~0 ~13 ~31 ~-15 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~31 ~-16 ~13 ~31 ~-31 ~33 minecraft:dripstone_block replace #rpg:town_soft
+fill ~69 ~0 ~13 ~69 ~-15 ~30 minecraft:dripstone_block replace #rpg:town_soft
+fill ~69 ~-16 ~13 ~69 ~-31 ~30 minecraft:dripstone_block replace #rpg:town_soft
+fill ~71 ~0 ~13 ~71 ~-15 ~13 minecraft:dripstone_block replace #rpg:town_soft
+fill ~71 ~-16 ~13 ~71 ~-31 ~13 minecraft:dripstone_block replace #rpg:town_soft
+fill ~73 ~0 ~13 ~84 ~-15 ~13 minecraft:dripstone_block replace #rpg:town_soft
+fill ~73 ~-16 ~13 ~84 ~-31 ~13 minecraft:dripstone_block replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

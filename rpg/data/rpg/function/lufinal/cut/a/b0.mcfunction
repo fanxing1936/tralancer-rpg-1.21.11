@@ -5,3 +5,5 @@ execute as @a[tag=rpg.luf.cut] at @s run playsound minecraft:item.elytra.flying 
 execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] positioned ~0.000 ~0.000 ~0.000 run particle minecraft:white_ash ~ ~60 ~ 40 30 40 0 400 force @a[tag=rpg.luf.cut]
 function rpg:lufinal/vo/reset
 function rpg:lufinal/clear_all
+kill @e[tag=rpg.luf.spine]
+scoreboard players set #bgm_keep rpg_lufinal 0

@@ -1,3 +1,4 @@
-title @s times 10 50 20
-title @s subtitle ["",{"text":"非利士五城同盟 · 乡村","color":"#9C9A94","bold":false,"italic":false},{"text":"  𝔊𝔞𝔱𝔥","color":"#8F7430","bold":false,"italic":false}]
-title @s title ["",{"text":"迦特","color":"#E6DFCF","bold":true,"italic":false}]
+execute if score #ty6 rpg_tw matches 0 run return run function rpg:town/ti/6_wheat
+execute if score #ty6 rpg_tw matches 1 run return run function rpg:town/ti/6_fief
+execute if score #ty6 rpg_tw matches 2 run return run function rpg:town/ti/6_ferry
+function rpg:town/ti/6_wheat

@@ -802,7 +802,8 @@ def runtime():
         "execute if score #cut %s matches 1.. run function %s/cut/tick" % (O, P),
         "function %s/sub/tick" % P,
         "execute if score #bgm_n %s matches 3..4 run function %s/music/tick" % (O, P),
-        "execute unless score #on %s matches 1 run return 0" % LIFE,
+        "# 特效实体可能在区块卸载时躲过了清点（#on 被清成 0），区块再加载回来后要接着倒计时（2026-12-06：一根脊骨一直挂在天上）",
+        "execute unless score #on %s matches 1 unless entity @e[tag=%s,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] run return 0" % (LIFE, TAG),
         "execute unless entity @e[tag=%s,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] unless entity @e[tag=rpg.luf.fruit,limit=1] "
         "unless entity @e[tag=rpg.luf.mi,limit=1] unless score #bar %s matches 3..4 run return run scoreboard players set #on %s 0" % (TAG, O, LIFE),
         "execute as @e[tag=%s] at @s run function %s/fx/tick" % (TAG, P),

@@ -18,7 +18,3 @@ execute if score #w rpg_tw matches 17 run return run function rpg:town/ti/h17
 execute if score #w rpg_tw matches 18 run return run function rpg:town/ti/h18
 execute if score #w rpg_tw matches 19 run return run function rpg:town/ti/h19
 execute if score #w rpg_tw matches 20 run return run function rpg:town/ti/h20
-execute if score #w rpg_tw matches 21 run return run function rpg:town/ti/h21
-execute if score #w rpg_tw matches 22 run return run function rpg:town/ti/h22
-execute if score #w rpg_tw matches 23 run return run function rpg:town/ti/h23
-execute if score #w rpg_tw matches 24 run return run function rpg:town/ti/h24

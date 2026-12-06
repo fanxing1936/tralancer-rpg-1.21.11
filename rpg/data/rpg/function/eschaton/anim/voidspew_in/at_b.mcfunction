@@ -1,2 +1,4 @@
-execute if score @s rpg_lec_t matches ..10 run return run function rpg:eschaton/anim/voidspew_in/at_b_a
-function rpg:eschaton/anim/voidspew_in/at_b_b
+execute if score @s rpg_lec_t matches 7 run return run function rpg:eschaton/anim/voidspew_in/f6
+execute if score @s rpg_lec_t matches 9 run return run function rpg:eschaton/anim/voidspew_in/f8
+execute if score @s rpg_lec_t matches 11 run return run function rpg:eschaton/anim/voidspew_in/f10
+execute if score @s rpg_lec_t matches 13 run return run function rpg:eschaton/anim/voidspew_in/f12

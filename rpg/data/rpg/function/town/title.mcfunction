@@ -1,3 +1,4 @@
+execute if score #w rpg_tw matches -1 run return run function rpg:town/ti/empty
 execute if score #w rpg_tw matches 1 run return run function rpg:town/ti/1
 execute if score #w rpg_tw matches 2 run return run function rpg:town/ti/2
 execute if score #w rpg_tw matches 3 run return run function rpg:town/ti/3

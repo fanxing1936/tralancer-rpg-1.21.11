@@ -425,7 +425,9 @@
   "sounds": [
    {
     "name": "rpg:bgm/lucifer1",
-    "stream": true
+    "stream": true,
+    "attenuation_distance": 1024,
+    "volume": 1.0
    }
   ]
  },
@@ -433,7 +435,9 @@
   "sounds": [
    {
     "name": "rpg:bgm/lucifer2",
-    "stream": true
+    "stream": true,
+    "attenuation_distance": 1024,
+    "volume": 1.0
    }
   ]
  },

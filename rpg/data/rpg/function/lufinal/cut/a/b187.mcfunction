@@ -1,1 +1,1 @@
-execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[tag=rpg.luf.luc1] ~0.00 ~1.59 ~-3.02 0 0
+execute at @e[type=minecraft:marker,tag=rpg.luf.anchor,limit=1] run tp @e[tag=rpg.luf.luc1] ~0.00 ~3.47 ~-3.02 0 0

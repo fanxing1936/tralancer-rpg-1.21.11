@@ -1,0 +1,27 @@
+fill ~4 ~0 ~17 ~4 ~-15 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~4 ~-16 ~17 ~4 ~-31 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~16 ~0 ~17 ~17 ~-15 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~16 ~-16 ~17 ~17 ~-31 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~20 ~0 ~17 ~20 ~-15 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~20 ~-16 ~17 ~20 ~-31 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~22 ~0 ~17 ~23 ~-15 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~22 ~-16 ~17 ~23 ~-31 ~17 minecraft:tuff replace #rpg:town_soft
+fill ~25 ~0 ~19 ~25 ~-15 ~23 minecraft:tuff replace #rpg:town_soft
+fill ~25 ~-16 ~19 ~25 ~-31 ~23 minecraft:tuff replace #rpg:town_soft
+fill ~3 ~0 ~20 ~3 ~-15 ~23 minecraft:tuff replace #rpg:town_soft
+fill ~3 ~-16 ~20 ~3 ~-31 ~23 minecraft:tuff replace #rpg:town_soft
+fill ~25 ~0 ~25 ~25 ~-15 ~26 minecraft:tuff replace #rpg:town_soft
+fill ~25 ~-16 ~25 ~25 ~-31 ~26 minecraft:tuff replace #rpg:town_soft
+fill ~4 ~0 ~27 ~4 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~4 ~-16 ~27 ~4 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~6 ~0 ~27 ~9 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~6 ~-16 ~27 ~9 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~12 ~0 ~27 ~14 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~12 ~-16 ~27 ~14 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~16 ~0 ~27 ~18 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~16 ~-16 ~27 ~18 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~20 ~0 ~27 ~20 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~20 ~-16 ~27 ~20 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~22 ~0 ~27 ~22 ~-15 ~27 minecraft:tuff replace #rpg:town_soft
+fill ~22 ~-16 ~27 ~22 ~-31 ~27 minecraft:tuff replace #rpg:town_soft
+kill @s

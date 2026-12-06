@@ -1,0 +1,12 @@
+# 分 10 段，每刻一段（房子 marker 的 rpg_tw 分数记到第几段）
+scoreboard players set #did rpg_tw 1
+execute if score @s rpg_tw matches 0 run return run function rpg:town/w/f/tutorial_house/180/p0
+execute if score @s rpg_tw matches 1 run return run function rpg:town/w/f/tutorial_house/180/p1
+execute if score @s rpg_tw matches 2 run return run function rpg:town/w/f/tutorial_house/180/p2
+execute if score @s rpg_tw matches 3 run return run function rpg:town/w/f/tutorial_house/180/p3
+execute if score @s rpg_tw matches 4 run return run function rpg:town/w/f/tutorial_house/180/p4
+execute if score @s rpg_tw matches 5 run return run function rpg:town/w/f/tutorial_house/180/p5
+execute if score @s rpg_tw matches 6 run return run function rpg:town/w/f/tutorial_house/180/p6
+execute if score @s rpg_tw matches 7 run return run function rpg:town/w/f/tutorial_house/180/p7
+execute if score @s rpg_tw matches 8 run return run function rpg:town/w/f/tutorial_house/180/p8
+execute if score @s rpg_tw matches 9 run return run function rpg:town/w/f/tutorial_house/180/p9

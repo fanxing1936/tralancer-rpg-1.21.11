@@ -1,0 +1,24 @@
+fill ~-57 ~-23 ~-79 ~23 ~-23 ~23 minecraft:grass_block replace #rpg:town_soft
+fill ~-21 ~-1 ~-52 ~-19 ~-16 ~-40 minecraft:cobblestone replace #rpg:town_soft
+fill ~-21 ~-17 ~-52 ~-19 ~-32 ~-40 minecraft:cobblestone replace #rpg:town_soft
+fill ~-23 ~-1 ~-43 ~-22 ~-16 ~-43 minecraft:cobblestone replace #rpg:town_soft
+fill ~-23 ~-17 ~-43 ~-22 ~-32 ~-43 minecraft:cobblestone replace #rpg:town_soft
+fill ~-17 ~-1 ~-43 ~-11 ~-16 ~-43 minecraft:cobblestone replace #rpg:town_soft
+fill ~-17 ~-17 ~-43 ~-11 ~-32 ~-43 minecraft:cobblestone replace #rpg:town_soft
+fill ~-22 ~-1 ~-42 ~-22 ~-16 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-22 ~-17 ~-42 ~-22 ~-32 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-18 ~-1 ~-42 ~-16 ~-16 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-18 ~-17 ~-42 ~-16 ~-32 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-14 ~-1 ~-42 ~-12 ~-16 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-14 ~-17 ~-42 ~-12 ~-32 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-23 ~-1 ~-41 ~-23 ~-16 ~-40 minecraft:cobblestone replace #rpg:town_soft
+fill ~-23 ~-17 ~-41 ~-23 ~-32 ~-40 minecraft:cobblestone replace #rpg:town_soft
+fill ~-15 ~-1 ~-41 ~-15 ~-16 ~-29 minecraft:cobblestone replace #rpg:town_soft
+fill ~-15 ~-17 ~-41 ~-15 ~-32 ~-29 minecraft:cobblestone replace #rpg:town_soft
+fill ~-11 ~-1 ~-41 ~-11 ~-16 ~-24 minecraft:cobblestone replace #rpg:town_soft
+fill ~-11 ~-17 ~-41 ~-11 ~-32 ~-24 minecraft:cobblestone replace #rpg:town_soft
+fill ~-20 ~-1 ~-39 ~-19 ~-16 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-20 ~-17 ~-39 ~-19 ~-32 ~-39 minecraft:cobblestone replace #rpg:town_soft
+fill ~-16 ~-1 ~-38 ~-16 ~-16 ~-38 minecraft:cobblestone replace #rpg:town_soft
+fill ~-16 ~-17 ~-38 ~-16 ~-32 ~-38 minecraft:cobblestone replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

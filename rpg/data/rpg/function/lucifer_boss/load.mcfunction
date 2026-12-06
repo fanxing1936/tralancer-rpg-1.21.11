@@ -4,6 +4,7 @@ scoreboard objectives add rpg_lub_c dummy
 scoreboard objectives add rpg_lub_s dummy
 scoreboard objectives add rpg_lub_k dummy
 scoreboard objectives add rpg_lub_j dummy
+scoreboard objectives add rpg_lub_v dummy
 scoreboard objectives add rpg_lub_b dummy
 scoreboard objectives add rpg_lub_t dummy
 scoreboard objectives add rpg_lub_st dummy

@@ -26,6 +26,8 @@ RAMP = OW.AB_RAMP                     # 坑心指向坡道（西北）的单位�
 LORD = {p["n"]: p for p in ui.PILLARS}
 GREEN, RED, VIOLET, GOO, GOLD = LORD[1]["lit"], "#B8322A", "#A98BFF", "#E070FF", ui.HOLY
 CAM_LAG = 3
+TINY = 0.0625                 # 过场演员的载体缩到最小（旁观模式看得见隐身生物的半透明身形，同序章）
+LIFT = 2.0 * (1 - TINY)       # 卫道士乘客座位随体型变低多少：载体抬高这么多，模型位置不变
 
 
 def polar(r, deg, h):
@@ -159,26 +161,31 @@ def scene_a(FX):
     c.path([(10.5, polar(6, 180, 2.5), (0, 2.4, 0)), (12.5, polar(4, 180, 2.5), (0, 2.6, 0))])
     c.at(0, snd("minecraft:ambient.basalt_deltas.mood", 1.5, 0.6), snd("minecraft:item.elytra.flying", 0.4, 0.5),
          at_a("particle minecraft:white_ash ~ ~60 ~ 40 30 40 0 400 force @a[tag=rpg.luf.cut]"),
-         "function rpg:lufinal/vo/reset", "function rpg:lufinal/clear_all")
+         "function rpg:lufinal/vo/reset", "function rpg:lufinal/clear_all", "kill @e[tag=rpg.luf.spine]", "scoreboard players set #bgm_keep rpg_lufinal 0")
     c.at(3, at_a("function rpg:lufinal/pillars/raise"))
     order = [2, 3, 4, 5, 6, 7, 1]
     for i, n in enumerate(order):
         c.at(3.4 + i * 0.6, at_a("function rpg:lufinal/pillars/on/%d" % n))
     # 路西法（一阶段蛇形，lucifer_lord 网格）从傲慢柱顶落下
-    top = (0, 9.5, -18)
+    top = (0, 9.5 + LIFT, -18)
     c.at(7.4, at_a("function rpg:lucifer_lord/debug/summon", top),
          "tag @e[tag=rpg.lu.candidate,tag=!rpg.luf.actor] add rpg.luf.cuttmp",
          "tag @e[tag=rpg.lu.candidate,tag=!rpg.luf.actor] add rpg.luf.luc1",
          "tag @e[tag=rpg.luf.luc1] add rpg.luf.actor",
          "execute as @e[tag=rpg.luf.luc1,type=minecraft:vindicator] run data merge entity @s {NoGravity:1b}",
+         "execute as @e[tag=rpg.luf.luc1,type=minecraft:vindicator] run attribute @s minecraft:scale base set %g" % TINY,
          "execute as @e[tag=rpg.luf.luc1,type=minecraft:vindicator] run function rpg:lucifer_lord/anim/enter/descend",
          at_a("particle %s ~ ~10 ~-18 0.5 2 0.5 0 60 force @a[tag=rpg.luf.cut]" % dust(GREEN, 1.6)))
-    glide(c, "rpg.luf.luc1", 7.5, top, (0, 0, 0), 50, 0)
+    glide(c, "rpg.luf.luc1", 7.5, top, (0, LIFT, 0), 50, 0)
     c.at(7.6, sub("L01"))
     c.at(10.0, "execute as @e[tag=rpg.luf.luc1,type=minecraft:vindicator] run function rpg:lucifer_lord/anim/enter/spear_plant")
     c.at(10.5, at_a("function rpg:lufinal/cut/fx/root_ring"), snd("minecraft:entity.generic.explode", 0.8, 0.6))
     c.at(11.0, "execute as @e[tag=rpg.luf.luc1,type=minecraft:vindicator] run function rpg:lucifer_lord/anim/enter/look_up",
          *title("路西法", "The Morning Star", ui.pillar(1)["lit"]))
+    # 一阶段 BGM 从这一拍起（脚本书场 A 10.5–12.5）；BOSS 生成时逻辑的 music/1 见 #bgm_keep 就接着放
+    c.at(10.5, "stopsound @a[tag=rpg.luf.cut] record rpg:bgm.lucifer1",
+         "execute as @a[tag=rpg.luf.cut] at @s run playsound rpg:bgm.lucifer1 record @s ~ ~ ~ 1 1",
+         "scoreboard players set #bgm_keep rpg_lufinal 1")
     c.at(12.5, "effect give @a[tag=rpg.luf.cut] minecraft:blindness 1 0 true")
     return c
 
@@ -323,9 +330,9 @@ def scene_d(FX):
     c.at(1.2, *[at_a(ln) for ln in FX.glyph("sky_rift", 40, GOLD, pos="~ ~%g ~" % (TREE_H - 4), life=420, tags=("rpg.luf.rift_sky",), view=12)],
          at_a("function rpg:lufinal/cut/fx/holy_light"))
     # 米迦勒虚影在天缝里，举起巨型脊骨
-    mpos = (0, SPINE_Y - 6, -1)
+    mpos = (0, SPINE_Y - 6 + LIFT, -1)
     c.at(2.5, at_a("summon minecraft:vindicator ~ ~%g ~%g {Tags:[\"rpg.michael_spirit.carrier\",\"rpg.luf.actor\",\"rpg.luf.mic\",\"rpg.luf.cuttmp\"],"
-                   "NoAI:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,"
+                   "NoAI:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:scale\",base:0.0625}],"
                    "active_effects:[{id:\"minecraft:invisibility\",duration:-1,amplifier:0b,show_particles:0b}]}" % (mpos[1], mpos[2])),
          actor_tp("rpg.luf.mic", mpos, 0))
     c.at(2.7, "execute as @e[tag=rpg.luf.mic,type=minecraft:vindicator] run function rpg:michael_spirit/anim/enter/raise_spine",

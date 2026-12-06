@@ -59,21 +59,9 @@ execute if score @s rpg_tw_home matches 19 store result storage rpg:town h.z int
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.x int 1 run scoreboard players get #sx20 rpg_tw
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.y int 1 run scoreboard players get #sy20 rpg_tw
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.z int 1 run scoreboard players get #sz20 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.x int 1 run scoreboard players get #sx21 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.y int 1 run scoreboard players get #sy21 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.z int 1 run scoreboard players get #sz21 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.x int 1 run scoreboard players get #sx22 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.y int 1 run scoreboard players get #sy22 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.z int 1 run scoreboard players get #sz22 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.x int 1 run scoreboard players get #sx23 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.y int 1 run scoreboard players get #sy23 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.z int 1 run scoreboard players get #sz23 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.x int 1 run scoreboard players get #sx24 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.y int 1 run scoreboard players get #sy24 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.z int 1 run scoreboard players get #sz24 rpg_tw
 tag @s remove rpg.tw.pend
 function rpg:town/home/spawn with storage rpg:town h
 give @s minecraft:paper[minecraft:custom_name=["",{"text":"[城镇]","color":"#C9A646","bold":true,"italic":false},{"text":"余烬归途","color":"#FFFFFF","bold":false,"italic":false}],minecraft:lore=[{"text":"+------------------+","color":"#FFFFFF","bold":false,"italic":false},{"text":"手持右键，站着念 5 秒，回到故乡","color":"gray","bold":false,"italic":false},{"text":"挨打或走动会打断","color":"gray","bold":false,"italic":false},{"text":"+------------------+","color":"#FFFFFF","bold":false,"italic":false}],minecraft:custom_data={rpg_home:1b},minecraft:item_model="rpg:town/home_scroll",minecraft:consumable={consume_seconds:1234567.0f,animation:"none",sound:"minecraft:intentionally_empty",has_consume_particles:false},minecraft:max_stack_size=16]
 function #rpg:town_arrive
-tellraw @s ["",{"text":"〖故乡〗","color":"#C9A646","bold":true,"italic":false},{"text":"  你的故乡建好了。复活点已经挪到天使像前；手里那卷余烬归途，站着念 5 秒就能回去。","color":"#9C9A94","bold":false,"italic":false}]
+tellraw @s ["",{"text":"〖故乡〗","color":"#C9A646","bold":true,"italic":false},{"text":"  你的故乡亮起了灯火。复活点已经挪到天使像前；手里那卷余烬归途，站着念 5 秒就能回去。","color":"#9C9A94","bold":false,"italic":false}]
 playsound minecraft:block.bell.use master @s ~ ~ ~ 0.8 0.8

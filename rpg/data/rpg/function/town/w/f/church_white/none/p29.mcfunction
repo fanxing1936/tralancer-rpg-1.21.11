@@ -1,0 +1,23 @@
+fill ~-22 ~-23 ~-22 ~46 ~-23 ~55 minecraft:grass_block replace #rpg:town_soft
+fill ~-23 ~-24 ~-23 ~47 ~-24 ~56 minecraft:grass_block replace #rpg:town_soft
+fill ~22 ~-1 ~4 ~22 ~-16 ~5 minecraft:black_concrete replace #rpg:town_soft
+fill ~22 ~-17 ~4 ~22 ~-32 ~5 minecraft:black_concrete replace #rpg:town_soft
+fill ~22 ~-1 ~8 ~22 ~-16 ~9 minecraft:black_concrete replace #rpg:town_soft
+fill ~22 ~-17 ~8 ~22 ~-32 ~9 minecraft:black_concrete replace #rpg:town_soft
+fill ~22 ~-1 ~12 ~22 ~-16 ~13 minecraft:black_concrete replace #rpg:town_soft
+fill ~22 ~-17 ~12 ~22 ~-32 ~13 minecraft:black_concrete replace #rpg:town_soft
+fill ~13 ~-1 ~2 ~13 ~-16 ~2 minecraft:calcite replace #rpg:town_soft
+fill ~13 ~-17 ~2 ~13 ~-32 ~2 minecraft:calcite replace #rpg:town_soft
+fill ~14 ~-1 ~2 ~16 ~-16 ~2 minecraft:cobblestone replace #rpg:town_soft
+fill ~14 ~-17 ~2 ~16 ~-32 ~2 minecraft:cobblestone replace #rpg:town_soft
+fill ~17 ~-1 ~2 ~17 ~-16 ~2 minecraft:diorite replace #rpg:town_soft
+fill ~17 ~-17 ~2 ~17 ~-32 ~2 minecraft:diorite replace #rpg:town_soft
+fill ~13 ~-1 ~1 ~13 ~-16 ~1 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~13 ~-17 ~1 ~13 ~-32 ~1 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~17 ~-1 ~1 ~17 ~-16 ~1 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~17 ~-17 ~1 ~17 ~-32 ~1 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~6 ~-1 ~2 ~12 ~-16 ~2 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~6 ~-17 ~2 ~12 ~-32 ~2 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~18 ~-1 ~2 ~24 ~-16 ~2 minecraft:tuff_bricks replace #rpg:town_soft
+fill ~18 ~-17 ~2 ~24 ~-32 ~2 minecraft:tuff_bricks replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

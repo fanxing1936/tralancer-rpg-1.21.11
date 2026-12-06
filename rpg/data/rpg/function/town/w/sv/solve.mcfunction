@@ -1,0 +1,19 @@
+# (#px #pz #d0 #d1 #d2) → 估计的镇中心 #ex #ez
+scoreboard players operation #a rpg_tw = #d0 rpg_tw
+scoreboard players operation #a rpg_tw *= #d0 rpg_tw
+scoreboard players operation #t rpg_tw = #d1 rpg_tw
+scoreboard players operation #t rpg_tw *= #d1 rpg_tw
+scoreboard players operation #a rpg_tw -= #t rpg_tw
+scoreboard players operation #a rpg_tw += #c16384 rpg_tw
+scoreboard players operation #a rpg_tw /= #c256 rpg_tw
+scoreboard players operation #ex rpg_tw = #px rpg_tw
+scoreboard players operation #ex rpg_tw += #a rpg_tw
+scoreboard players operation #a rpg_tw = #d0 rpg_tw
+scoreboard players operation #a rpg_tw *= #d0 rpg_tw
+scoreboard players operation #t rpg_tw = #d2 rpg_tw
+scoreboard players operation #t rpg_tw *= #d2 rpg_tw
+scoreboard players operation #a rpg_tw -= #t rpg_tw
+scoreboard players operation #a rpg_tw += #c16384 rpg_tw
+scoreboard players operation #a rpg_tw /= #c256 rpg_tw
+scoreboard players operation #ez rpg_tw = #pz rpg_tw
+scoreboard players operation #ez rpg_tw += #a rpg_tw

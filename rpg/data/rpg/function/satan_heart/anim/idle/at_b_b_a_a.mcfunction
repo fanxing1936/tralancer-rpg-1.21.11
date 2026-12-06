@@ -1,2 +1,3 @@
-execute if score @s rpg_lsh_t matches ..70 run return run function rpg:satan_heart/anim/idle/at_b_b_a_a_a
-function rpg:satan_heart/anim/idle/at_b_b_a_a_b
+execute if score @s rpg_lsh_t matches 69 run return run function rpg:satan_heart/anim/idle/f68
+execute if score @s rpg_lsh_t matches 71 run return run function rpg:satan_heart/anim/idle/f70
+execute if score @s rpg_lsh_t matches 73 run return run function rpg:satan_heart/anim/idle/f72

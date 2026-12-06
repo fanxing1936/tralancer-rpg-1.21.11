@@ -1,0 +1,18 @@
+{
+ "structures": [
+  {
+   "structure": "rpg:site/castle_nicolae",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "salt": 7340103,
+  "spacing": 160,
+  "separation": 80,
+  "exclusion_zone": {
+   "other_set": "rpg:towns",
+   "chunk_count": 12
+  }
+ }
+}

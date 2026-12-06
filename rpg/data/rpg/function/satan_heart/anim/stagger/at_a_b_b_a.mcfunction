@@ -1,2 +1,2 @@
-execute if score @s rpg_lsh_t matches ..32 run return run function rpg:satan_heart/anim/stagger/at_a_b_b_a_a
-function rpg:satan_heart/anim/stagger/at_a_b_b_a_b
+execute if score @s rpg_lsh_t matches 31 run return run function rpg:satan_heart/anim/stagger/f30
+execute if score @s rpg_lsh_t matches 33 run return run function rpg:satan_heart/anim/stagger/f32

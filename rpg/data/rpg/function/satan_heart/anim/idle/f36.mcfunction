@@ -1,3 +1,2 @@
-# idle 第 36 刻的姿势（每 1 刻一帧，补间 1 刻）。由 add_lufinal_models.py 烘焙。
-data modify storage rpg:satan_heart pose set value {"j_spine_14":{translation:[0.18223f,1.45635f,-14.31421f],left_rotation:[0.66264f,0.01065f,-0.01345f,0.74874f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]},"j_spine_08":{translation:[-0.07017f,1.63865f,-8.68418f],left_rotation:[0.7045f,-0.10867f,-0.0429f,0.70002f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]},"j_spine_06":{translation:[-0.30649f,1.81278f,-6.50866f],left_rotation:[0.70459f,-0.01246f,0.01263f,0.7094f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]},"j_spine_16":{translation:[-0.05205f,0.96569f,-16.28095f],left_rotation:[0.64738f,0.02978f,-0.03528f,0.76076f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]}}
-execute on passengers if entity @s[type=minecraft:item_display,tag=rpg.lsh.part] run function rpg:satan_heart/anim/apply with entity @s item.components."minecraft:custom_data"
+# idle 第 36 刻的姿势（每 2 刻一帧，补间 2 刻）。由 add_lufinal_models.py 烘焙。
+execute on passengers if entity @s[type=minecraft:item_display] run function rpg:satan_heart/anim/idle/g36

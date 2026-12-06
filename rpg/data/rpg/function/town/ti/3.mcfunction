@@ -1,3 +1,4 @@
-title @s times 10 50 20
-title @s subtitle ["",{"text":"以东公国 · 渡口","color":"#9C9A94","bold":false,"italic":false},{"text":"  𝔅𝔬𝔷𝔯𝔞𝔥","color":"#8F7430","bold":false,"italic":false}]
-title @s title ["",{"text":"波斯拉","color":"#E6DFCF","bold":true,"italic":false}]
+execute if score #ty3 rpg_tw matches 0 run return run function rpg:town/ti/3_wheat
+execute if score #ty3 rpg_tw matches 1 run return run function rpg:town/ti/3_fief
+execute if score #ty3 rpg_tw matches 2 run return run function rpg:town/ti/3_ferry
+function rpg:town/ti/3_wheat

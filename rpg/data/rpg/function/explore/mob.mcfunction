@@ -18,26 +18,26 @@ execute if biome ~ ~ ~ #rpg:ex/cliffs run scoreboard players set #lv rpg_xb 2
 execute store result score #mx rpg_xb run data get entity @s Pos[0]
 execute store result score #mz rpg_xb run data get entity @s Pos[2]
 scoreboard players set #best rpg_xb 2147483647
-execute if score #s1 rpg_tw matches 3 run function rpg:explore/d2 {i:1}
-execute if score #s2 rpg_tw matches 3 run function rpg:explore/d2 {i:2}
-execute if score #s3 rpg_tw matches 3 run function rpg:explore/d2 {i:3}
-execute if score #s4 rpg_tw matches 3 run function rpg:explore/d2 {i:4}
-execute if score #s5 rpg_tw matches 3 run function rpg:explore/d2 {i:5}
-execute if score #s6 rpg_tw matches 3 run function rpg:explore/d2 {i:6}
-execute if score #s7 rpg_tw matches 3 run function rpg:explore/d2 {i:7}
-execute if score #s8 rpg_tw matches 3 run function rpg:explore/d2 {i:8}
-execute if score #s9 rpg_tw matches 3 run function rpg:explore/d2 {i:9}
-execute if score #s10 rpg_tw matches 3 run function rpg:explore/d2 {i:10}
-execute if score #s11 rpg_tw matches 3 run function rpg:explore/d2 {i:11}
-execute if score #s12 rpg_tw matches 3 run function rpg:explore/d2 {i:12}
-execute if score #s13 rpg_tw matches 3 run function rpg:explore/d2 {i:13}
-execute if score #s14 rpg_tw matches 3 run function rpg:explore/d2 {i:14}
-execute if score #s15 rpg_tw matches 3 run function rpg:explore/d2 {i:15}
-execute if score #s16 rpg_tw matches 3 run function rpg:explore/d2 {i:16}
-execute if score #s17 rpg_tw matches 3 run function rpg:explore/d2 {i:17}
-execute if score #s18 rpg_tw matches 3 run function rpg:explore/d2 {i:18}
-execute if score #s19 rpg_tw matches 3 run function rpg:explore/d2 {i:19}
-execute if score #s20 rpg_tw matches 3 run function rpg:explore/d2 {i:20}
+execute if score #s1 rpg_tw matches 1..3 run function rpg:explore/d2 {i:1}
+execute if score #s2 rpg_tw matches 1..3 run function rpg:explore/d2 {i:2}
+execute if score #s3 rpg_tw matches 1..3 run function rpg:explore/d2 {i:3}
+execute if score #s4 rpg_tw matches 1..3 run function rpg:explore/d2 {i:4}
+execute if score #s5 rpg_tw matches 1..3 run function rpg:explore/d2 {i:5}
+execute if score #s6 rpg_tw matches 1..3 run function rpg:explore/d2 {i:6}
+execute if score #s7 rpg_tw matches 1..3 run function rpg:explore/d2 {i:7}
+execute if score #s8 rpg_tw matches 1..3 run function rpg:explore/d2 {i:8}
+execute if score #s9 rpg_tw matches 1..3 run function rpg:explore/d2 {i:9}
+execute if score #s10 rpg_tw matches 1..3 run function rpg:explore/d2 {i:10}
+execute if score #s11 rpg_tw matches 1..3 run function rpg:explore/d2 {i:11}
+execute if score #s12 rpg_tw matches 1..3 run function rpg:explore/d2 {i:12}
+execute if score #s13 rpg_tw matches 1..3 run function rpg:explore/d2 {i:13}
+execute if score #s14 rpg_tw matches 1..3 run function rpg:explore/d2 {i:14}
+execute if score #s15 rpg_tw matches 1..3 run function rpg:explore/d2 {i:15}
+execute if score #s16 rpg_tw matches 1..3 run function rpg:explore/d2 {i:16}
+execute if score #s17 rpg_tw matches 1..3 run function rpg:explore/d2 {i:17}
+execute if score #s18 rpg_tw matches 1..3 run function rpg:explore/d2 {i:18}
+execute if score #s19 rpg_tw matches 1..3 run function rpg:explore/d2 {i:19}
+execute if score #s20 rpg_tw matches 1..3 run function rpg:explore/d2 {i:20}
 execute if score #best rpg_xb matches ..360000 if score #lv rpg_xb matches ..2 run return run function rpg:explore/weak
 execute if score #best rpg_xb matches 4000001.. run tag @s add rpg.ow.deep
 execute if score #lv rpg_xb matches 3 run function rpg:explore/lv3

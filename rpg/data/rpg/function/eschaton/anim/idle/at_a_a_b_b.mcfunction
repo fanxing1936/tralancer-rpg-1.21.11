@@ -1,2 +1,4 @@
-execute if score @s rpg_lec_t matches ..24 run return run function rpg:eschaton/anim/idle/at_a_a_b_b_a
-function rpg:eschaton/anim/idle/at_a_a_b_b_b
+execute if score @s rpg_lec_t matches 21 run return run function rpg:eschaton/anim/idle/f20
+execute if score @s rpg_lec_t matches 23 run return run function rpg:eschaton/anim/idle/f22
+execute if score @s rpg_lec_t matches 25 run return run function rpg:eschaton/anim/idle/f24
+execute if score @s rpg_lec_t matches 27 run return run function rpg:eschaton/anim/idle/f26

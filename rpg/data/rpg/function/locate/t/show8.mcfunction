@@ -1,13 +1,8 @@
-# 显示 西顿（建好的）：坐标装进 storage 再走宏
+# 显示 西顿：坐标装进 storage 再走宏
 execute store result storage rpg:locate m.x int 1 run scoreboard players get #x8 rpg_tw
 execute store result storage rpg:locate m.z int 1 run scoreboard players get #z8 rpg_tw
 data modify storage rpg:locate m.d set value ""
+data modify storage rpg:locate m.st set value "  还没有人去过"
+execute if score #s8 rpg_tw matches 3 run data modify storage rpg:locate m.st set value ""
 execute if score #mode rpg_loc matches 1 run function rpg:locate/dist
-scoreboard players operation #t rpg_loc = #x8 rpg_tw
-scoreboard players add #t rpg_loc 188
-execute store result storage rpg:locate m.cx int 1 run scoreboard players get #t rpg_loc
-scoreboard players operation #t rpg_loc = #z8 rpg_tw
-scoreboard players add #t rpg_loc 68
-execute store result storage rpg:locate m.cz int 1 run scoreboard players get #t rpg_loc
 function rpg:locate/t/line8 with storage rpg:locate m
-function rpg:locate/t/camp8 with storage rpg:locate m

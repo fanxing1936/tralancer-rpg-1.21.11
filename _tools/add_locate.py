@@ -4,8 +4,9 @@
 两类结构：
 * 世界生成的（树丛、失乐园黑石堡垒与遗骸、末日遗骸）：原版 /locate 本来就能找；这里补结构标签，
   一条 `/locate structure #rpg:groves` 就能找最近的任意树丛。
-* 运行时放的（城镇、地标、林中营地、伊甸之门、四座河庭）：/locate 找不到。
-  `rpg:locate/*` 从城镇的选址分数（#x<i>/#z<i> rpg_tw，#s<i>=3 建好）和失乐园的固定坐标里读出来。
+* 城镇、林中营地、地标（2026-12-06 起也是世界生成）：营地、地标直接给 /locate 链接；
+  城镇按国家列出来，坐标是开服普查算出的镇中心（#x<i>/#z<i> rpg_tw；#s<i> 1 有镇、3 有人住了、4 这个镇位没有镇）。
+* 伊甸之门、四座河庭（失乐园里的固定坐标）。
 
 入口：/function rpg:locate/help
 跑在 add_towns.py、add_paradise.py、add_overworld.py 之后（要读它们的表和结构目录）。
@@ -92,14 +93,17 @@ def structure_tags():
 
 
 # ============================================================================ 城镇、地标、营地
+SITES = [("rpg:site/orc_camp", "林中营地", "Forest Camp", "女巫、兜帽人与林中祭坛"), ("rpg:site/lone_fort", "孤堡", "Lone Fort", "教廷前哨 · 审判官驻地"),
+         ("rpg:site/castle_nicolae", "尼古拉城堡", "Castle Nicolae", "无人的古堡"), ("rpg:site/lake_mansion", "湖畔庄园", "Lake Mansion", "边缘者的网络藏在这里")]
+
+
 def towns():
-    out = []
-    for t in T.towns():
-        a = math.radians((t["i"] * 137.5) % 360)
-        camp = None if t.get("lm") else (round(T.CAMP_R[1] * math.cos(a)), round(T.CAMP_R[1] * math.sin(a)))
-        sub = t.get("sub") or "%s · %s" % (T.NATIONS[t["nation"]], T.KIND[t["type"]])
-        out.append(dict(i=t["i"], zh=t["zh"], en=t["en"], sub=sub, camp=camp, lm=bool(t.get("lm"))))
-    return out
+    return [dict(i=t["i"], zh=t["zh"], en=t["en"], sub=T.NATIONS[t["nation"]]) for t in T.towns() if not t.get("lm")]
+
+
+def site_line(sid, zh, en, sub):
+    return "tellraw @s " + J([TAG, seg(ui.GAP), seg(zh, ui.BROADCAST_NAME, True), seg(" " + ui.fraktur(en), ui.BROADCAST_GLOSS), seg("  " + sub + "  "),
+                              tp_link("[找最近的一处]", "/execute in minecraft:overworld run locate structure " + sid, "点一下把 /locate 填进聊天框")])
 
 
 def town_fns(ts):
@@ -113,37 +117,23 @@ def town_fns(ts):
                          "scoreboard players operation #dx %s += #dz %s" % (O, O),
                          "execute if score #dx %s < #best %s run scoreboard players set #bi %s %d" % (O, O, O, i),
                          "execute if score #dx %s < #best %s run scoreboard players operation #best %s = #dx %s" % (O, O, O, O)])
-        # 一行：名字、副标题、坐标（点击填传送指令）
+        # 一行：名字、国家、坐标（点击填传送指令）、距离、有没有人住
         line = ["$tellraw @s " + J([TAG, seg(ui.GAP), seg(t["zh"], ui.BROADCAST_NAME, True), seg(" " + ui.fraktur(t["en"]), ui.BROADCAST_GLOSS),
                                     seg("  " + t["sub"] + "  "), tp_link("$(x), $(z)", "/execute in minecraft:overworld run spreadplayers $(x) $(z) 0 1 false @s"),
-                                    seg("  $(d)")])]
+                                    seg("  $(d)"), seg("$(st)", ui.MUTED)])]
         fn("t/line%d" % i, line)
-        if t["camp"]:
-            fn("t/camp%d" % i, ["$tellraw @s " + J([TAG, seg(ui.GAP + "　└ "), seg("林中营地", ui.BROADCAST_NAME, True),
-                                                     seg("  约 "), tp_link("$(cx), $(cz)", "/execute in minecraft:overworld run spreadplayers $(cx) $(cz) 0 1 false @s"),
-                                                     seg("（±30 格）")])])
-        show = ["# 显示 %s（建好的）：坐标装进 storage 再走宏" % t["zh"],
-                "execute store result storage rpg:locate m.x int 1 run scoreboard players get #x%d %s" % (i, TW),
-                "execute store result storage rpg:locate m.z int 1 run scoreboard players get #z%d %s" % (i, TW),
-                'data modify storage rpg:locate m.d set value ""',
-                "execute if score #mode %s matches 1 run function %s/dist" % (O, P)]
-        if t["camp"]:
-            show += ["scoreboard players operation #t %s = #x%d %s" % (O, i, TW), "scoreboard players add #t %s %d" % (O, t["camp"][0]) if t["camp"][0] >= 0 else
-                     "scoreboard players remove #t %s %d" % (O, -t["camp"][0]),
-                     "execute store result storage rpg:locate m.cx int 1 run scoreboard players get #t %s" % O,
-                     "scoreboard players operation #t %s = #z%d %s" % (O, i, TW), "scoreboard players add #t %s %d" % (O, t["camp"][1]) if t["camp"][1] >= 0 else
-                     "scoreboard players remove #t %s %d" % (O, -t["camp"][1]),
-                     "execute store result storage rpg:locate m.cz int 1 run scoreboard players get #t %s" % O]
-        show += ["function %s/t/line%d with storage rpg:locate m" % (P, i)]
-        if t["camp"]:
-            show += ["function %s/t/camp%d with storage rpg:locate m" % (P, i)]
-        fn("t/show%d" % i, show)
-        st = {0: "还没选址（有人走近才会建）", 1: "排队中", 2: "正在建", 4: "附近找不到平地，放弃了", 5: "等着重修"}
-        fn("t/state%d" % i, ["execute if score #s%d %s matches 3 run return run function %s/t/show%d" % (i, TW, P, i)] +
-           ["execute if score #s%d %s matches %d run return run tellraw @s %s" % (i, TW, k, J([TAG, seg(ui.GAP), seg(t["zh"], ui.BROADCAST_NAME, True),
-                                                                                              seg("  " + t["sub"] + "  "), seg(v, ui.MUTED)]))
-            for k, v in st.items()] +
-           ["tellraw @s " + J([TAG, seg(ui.GAP), seg(t["zh"], ui.BROADCAST_NAME, True), seg("  " + t["sub"] + "  "), seg(st[0], ui.MUTED)])])
+        fn("t/show%d" % i, ["# 显示 %s：坐标装进 storage 再走宏" % t["zh"],
+                            "execute store result storage rpg:locate m.x int 1 run scoreboard players get #x%d %s" % (i, TW),
+                            "execute store result storage rpg:locate m.z int 1 run scoreboard players get #z%d %s" % (i, TW),
+                            'data modify storage rpg:locate m.d set value ""',
+                            'data modify storage rpg:locate m.st set value "  还没有人去过"',
+                            'execute if score #s%d %s matches 3 run data modify storage rpg:locate m.st set value ""' % (i, TW),
+                            "execute if score #mode %s matches 1 run function %s/dist" % (O, P),
+                            "function %s/t/line%d with storage rpg:locate m" % (P, i)])
+        fn("t/state%d" % i, ["execute if score #s%d %s matches 1..3 run return run function %s/t/show%d" % (i, TW, P, i),
+                             "execute if score #s%d %s matches 4 run return run tellraw @s %s" % (i, TW, J([TAG, seg(ui.GAP), seg(t["zh"], ui.BROADCAST_NAME, True),
+                                                                                                      seg("  " + t["sub"] + "  "), seg("这个世界里没有这座镇（镇位落在海里或崖上）", ui.MUTED)])),
+                             "tellraw @s " + J([TAG, seg(ui.GAP), seg(t["zh"], ui.BROADCAST_NAME, True), seg("  " + t["sub"] + "  "), seg("开服普查还没做完，等几秒再查", ui.MUTED)])])
 
 
 def common_head(need_ow=True):
@@ -174,21 +164,20 @@ def entry_fns(ts):
         "execute store result score #px %s run data get entity @s Pos[0]" % O,
         "execute store result score #pz %s run data get entity @s Pos[2]" % O,
         "scoreboard players set #best %s 2147483647" % O, "scoreboard players set #bi %s 0" % O, "scoreboard players set #mode %s 1" % O]
-    near += ["execute if score #s%d %s matches 3 run function %s/t/d%d" % (t["i"], TW, P, t["i"]) for t in ts]
-    near += ["execute if score #bi %s matches 0 run return run " % O + say("还没有建好的城镇或地标。城镇在有人走近时才选址建造，管理员可以用 rpg:town/admin/prebuild 一次排完。"),
+    near += ["execute if score #s%d %s matches 1..3 run function %s/t/d%d" % (t["i"], TW, P, t["i"]) for t in ts]
+    near += ["execute if score #bi %s matches 0 run return run " % O + say("开服普查还没做完（新世界开服后几秒），等一下再查。"),
              say("离你最近的：")]
     near += ["execute if score #bi %s matches %d run function %s/t/show%d" % (O, t["i"], P, t["i"]) for t in ts]
     fn("town", near)
     # 全部
     lst = common_head(False) + ["scoreboard players set #mode %s 0" % O,
                                 "tellraw @s " + J([TAG, seg(ui.GAP), seg("城镇", ui.BROADCAST_NAME, True), seg("（主世界；坐标是镇中心，点一下填传送指令）")])]
-    lst += ["function %s/t/state%d" % (P, t["i"]) for t in ts if not t["lm"]]
-    lst += ["tellraw @s " + J([TAG, seg(ui.GAP), seg("地标", ui.BROADCAST_NAME, True)])]
-    lst += ["function %s/t/state%d" % (P, t["i"]) for t in ts if t["lm"]]
+    lst += ["function %s/t/state%d" % (P, t["i"]) for t in ts]
+    lst += ["tellraw @s " + J([TAG, seg(ui.GAP), seg("营地与地标", ui.BROADCAST_NAME, True), seg("（世界生成，各有很多处；点一下填 /locate）")])]
+    lst += [site_line(*x) for x in SITES]
     fn("list", lst)
-    fn("landmark", common_head(False) + ["scoreboard players set #mode %s 0" % O,
-                                         "tellraw @s " + J([TAG, seg(ui.GAP), seg("地标", ui.BROADCAST_NAME, True), seg("（主世界）")])] +
-       ["function %s/t/state%d" % (P, t["i"]) for t in ts if t["lm"]])
+    fn("landmark", common_head(False) + ["tellraw @s " + J([TAG, seg(ui.GAP), seg("营地与地标", ui.BROADCAST_NAME, True), seg("（主世界，世界生成）")])] +
+       [site_line(*x) for x in SITES])
 
 
 def paradise_fns():
@@ -229,12 +218,13 @@ def abyss_fn():
 def help_fn(ids, groups):
     lines = ["scoreboard objectives add %s dummy" % O,
              "tellraw @s " + J([TAG, seg(ui.GAP), seg("查找结构", ui.BROADCAST_NAME, True), seg(" " + ui.fraktur("Locate"), ui.BROADCAST_GLOSS)]),
-             "tellraw @s " + J([TAG, seg(ui.GAP + "运行时建的（/locate 找不到）：")]),
+             "tellraw @s " + J([TAG, seg(ui.GAP + "城镇（按国家）、营地与地标、失乐园、无底坑：")]),
              "tellraw @s " + J([TAG, seg(ui.GAP + "　"), run_link("[最近的城镇]", "/function %s/town" % P), seg("  "),
                                 run_link("[全部城镇与营地]", "/function %s/list" % P), seg("  "), run_link("[地标]", "/function %s/landmark" % P), seg("  "),
                                 run_link("[失乐园]", "/function %s/paradise" % P), seg("  "), run_link("[无底坑]", "/function %s/abyss" % P)]),
              "tellraw @s " + J([TAG, seg(ui.GAP + "世界生成的（原版 /locate，在结构所在维度执行）：")])]
-    tags = [("#rpg:groves", "任意树丛"), ("#rpg:paradise", "失乐园结构"), ("#rpg:remains", "遗骸"), ("#rpg:all", "本包全部")]
+    tags = [("#rpg:towns", "任意城镇"), ("#rpg:sites", "任意营地或地标"), ("#rpg:groves", "任意树丛"), ("#rpg:paradise", "失乐园结构"),
+            ("#rpg:remains", "遗骸"), ("#rpg:all", "本包全部")]
     lines.append("tellraw @s " + J([TAG, seg(ui.GAP + "　")] + sum([[tp_link(label, "/locate structure " + tag, "点一下把 /locate 填进聊天框"), seg("  ")] for tag, label in tags], [])))
     lines.append("tellraw @s " + J([TAG, seg(ui.GAP + "　单个结构：/locate structure <id>，共 %d 个（%s 等）" % (len(ids), "、".join(ids[:3])))]))
     fn("help", lines)
@@ -249,7 +239,7 @@ def main():
     paradise_fns()
     abyss_fn()
     help_fn(ids, groups)
-    print("locate: %d functions, %d structures tagged, %d towns/landmarks" % (COUNT[0], len(ids), len(ts)))
+    print("locate: %d functions, %d structures tagged, %d towns" % (COUNT[0], len(ids), len(ts)))
 
 
 if __name__ == "__main__":

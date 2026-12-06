@@ -1,2 +1,3 @@
-execute if score @s rpg_lsh_t matches ..32 run return run function rpg:satan_heart/anim/emerge/at_b_b_a_a
-function rpg:satan_heart/anim/emerge/at_b_b_a_b
+execute if score @s rpg_lsh_t matches 31 run return run function rpg:satan_heart/anim/emerge/f30
+execute if score @s rpg_lsh_t matches 33 run return run function rpg:satan_heart/anim/emerge/f32
+execute if score @s rpg_lsh_t matches 35 run return run function rpg:satan_heart/anim/emerge/f34

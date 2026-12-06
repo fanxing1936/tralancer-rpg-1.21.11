@@ -1,2 +1,4 @@
-execute if score @s rpg_lec_t matches ..48 run return run function rpg:eschaton/anim/voidpool_exit/at_b_b_a_a
-function rpg:eschaton/anim/voidpool_exit/at_b_b_a_b
+execute if score @s rpg_lec_t matches 45 run return run function rpg:eschaton/anim/voidpool_exit/f44
+execute if score @s rpg_lec_t matches 47 run return run function rpg:eschaton/anim/voidpool_exit/f46
+execute if score @s rpg_lec_t matches 49 run return run function rpg:eschaton/anim/voidpool_exit/f48
+execute if score @s rpg_lec_t matches 51 run return run function rpg:eschaton/anim/voidpool_exit/f50

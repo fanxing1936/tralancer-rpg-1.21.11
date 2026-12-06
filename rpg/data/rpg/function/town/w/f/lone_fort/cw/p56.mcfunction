@@ -1,0 +1,2 @@
+fill ~-95 ~52 ~27 ~-64 ~61 ~58 minecraft:air replace #minecraft:leaves[persistent=false]
+scoreboard players add @s rpg_tw 1

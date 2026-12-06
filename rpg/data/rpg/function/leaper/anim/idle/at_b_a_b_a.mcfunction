@@ -1,2 +1,2 @@
-execute if score @s rpg_llp_t matches ..74 run return run function rpg:leaper/anim/idle/at_b_a_b_a_a
-function rpg:leaper/anim/idle/at_b_a_b_a_b
+execute if score @s rpg_llp_t matches 73 run return run function rpg:leaper/anim/idle/f72
+execute if score @s rpg_llp_t matches 76 run return run function rpg:leaper/anim/idle/f75

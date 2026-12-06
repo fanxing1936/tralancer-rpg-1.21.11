@@ -1,2 +1,2 @@
-execute if score @s rpg_lec_t matches ..69 run return run function rpg:eschaton/anim/death/at_b_b_b_a
+execute if score @s rpg_lec_t matches ..67 run return run function rpg:eschaton/anim/death/at_b_b_b_a
 function rpg:eschaton/anim/death/at_b_b_b_b

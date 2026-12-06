@@ -1,2 +1,2 @@
-execute if score @s rpg_lec_t matches ..22 run return run function rpg:eschaton/anim/voidpool_exit/at_a_b_a
+execute if score @s rpg_lec_t matches ..21 run return run function rpg:eschaton/anim/voidpool_exit/at_a_b_a
 function rpg:eschaton/anim/voidpool_exit/at_a_b_b

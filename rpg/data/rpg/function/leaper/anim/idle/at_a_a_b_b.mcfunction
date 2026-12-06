@@ -1,2 +1,3 @@
-execute if score @s rpg_llp_t matches ..24 run return run function rpg:leaper/anim/idle/at_a_a_b_b_a
-function rpg:leaper/anim/idle/at_a_a_b_b_b
+execute if score @s rpg_llp_t matches 19 run return run function rpg:leaper/anim/idle/f18
+execute if score @s rpg_llp_t matches 22 run return run function rpg:leaper/anim/idle/f21
+execute if score @s rpg_llp_t matches 25 run return run function rpg:leaper/anim/idle/f24

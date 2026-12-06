@@ -1,0 +1,33 @@
+# 分 31 段，每刻一段（房子 marker 的 rpg_tw 分数记到第几段）
+scoreboard players set #did rpg_tw 1
+execute if score @s rpg_tw matches 0 run return run function rpg:town/w/f/old_fiefdom/none/p0
+execute if score @s rpg_tw matches 1 run return run function rpg:town/w/f/old_fiefdom/none/p1
+execute if score @s rpg_tw matches 2 run return run function rpg:town/w/f/old_fiefdom/none/p2
+execute if score @s rpg_tw matches 3 run return run function rpg:town/w/f/old_fiefdom/none/p3
+execute if score @s rpg_tw matches 4 run return run function rpg:town/w/f/old_fiefdom/none/p4
+execute if score @s rpg_tw matches 5 run return run function rpg:town/w/f/old_fiefdom/none/p5
+execute if score @s rpg_tw matches 6 run return run function rpg:town/w/f/old_fiefdom/none/p6
+execute if score @s rpg_tw matches 7 run return run function rpg:town/w/f/old_fiefdom/none/p7
+execute if score @s rpg_tw matches 8 run return run function rpg:town/w/f/old_fiefdom/none/p8
+execute if score @s rpg_tw matches 9 run return run function rpg:town/w/f/old_fiefdom/none/p9
+execute if score @s rpg_tw matches 10 run return run function rpg:town/w/f/old_fiefdom/none/p10
+execute if score @s rpg_tw matches 11 run return run function rpg:town/w/f/old_fiefdom/none/p11
+execute if score @s rpg_tw matches 12 run return run function rpg:town/w/f/old_fiefdom/none/p12
+execute if score @s rpg_tw matches 13 run return run function rpg:town/w/f/old_fiefdom/none/p13
+execute if score @s rpg_tw matches 14 run return run function rpg:town/w/f/old_fiefdom/none/p14
+execute if score @s rpg_tw matches 15 run return run function rpg:town/w/f/old_fiefdom/none/p15
+execute if score @s rpg_tw matches 16 run return run function rpg:town/w/f/old_fiefdom/none/p16
+execute if score @s rpg_tw matches 17 run return run function rpg:town/w/f/old_fiefdom/none/p17
+execute if score @s rpg_tw matches 18 run return run function rpg:town/w/f/old_fiefdom/none/p18
+execute if score @s rpg_tw matches 19 run return run function rpg:town/w/f/old_fiefdom/none/p19
+execute if score @s rpg_tw matches 20 run return run function rpg:town/w/f/old_fiefdom/none/p20
+execute if score @s rpg_tw matches 21 run return run function rpg:town/w/f/old_fiefdom/none/p21
+execute if score @s rpg_tw matches 22 run return run function rpg:town/w/f/old_fiefdom/none/p22
+execute if score @s rpg_tw matches 23 run return run function rpg:town/w/f/old_fiefdom/none/p23
+execute if score @s rpg_tw matches 24 run return run function rpg:town/w/f/old_fiefdom/none/p24
+execute if score @s rpg_tw matches 25 run return run function rpg:town/w/f/old_fiefdom/none/p25
+execute if score @s rpg_tw matches 26 run return run function rpg:town/w/f/old_fiefdom/none/p26
+execute if score @s rpg_tw matches 27 run return run function rpg:town/w/f/old_fiefdom/none/p27
+execute if score @s rpg_tw matches 28 run return run function rpg:town/w/f/old_fiefdom/none/p28
+execute if score @s rpg_tw matches 29 run return run function rpg:town/w/f/old_fiefdom/none/p29
+execute if score @s rpg_tw matches 30 run return run function rpg:town/w/f/old_fiefdom/none/p30

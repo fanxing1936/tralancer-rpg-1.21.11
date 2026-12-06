@@ -28,7 +28,8 @@ TRACKS = ["michael1", "michael2", "saul1", "saul2", "jacques1", "jacques2",
           # 路西法终战三、四阶段与收尾（2026-12-05，原件在 lufinal_ref/bgm_src/，convert_lufinal_bgm.py 转码，add_lufinal_fx.py 播放）
           "lucifer3", "lucifer4", "lucifer_end"]
 # 终战后两段跨过场播放（镜头可能飞得很远）：不随距离变小；四阶段原曲比一阶段响约 3 dB，压到 0.7
-LUFINAL_VOLUME = {"lucifer3": 1.0, "lucifer4": 0.7, "lucifer_end": 0.8}
+# 一、二阶段也一样：开场过场里起播、玩家随后从坑沿跳下来，按默认 16 格衰减会听不见（用户 2026-12-05）
+LUFINAL_VOLUME = {"lucifer1": 1.0, "lucifer2": 1.0, "lucifer3": 1.0, "lucifer4": 0.7, "lucifer_end": 0.8}
 # 各曲原本的响度差很多（RMS −17 到 −24 dB），按量出来的 RMS 拉齐：主世界 −28，失乐园 −26，河庭与血月 −24
 WORLD_VOLUME = {"pl_gate": 0.76, "pl_hunt": 0.51, "pl_ash": 0.75, "pl_court": 0.65, "pl_moon": 0.61,
                 "ow_day1": 0.29, "ow_day2": 0.65, "ow_day3": 0.35, "ow_night1": 0.65, "ow_night2": 0.53}

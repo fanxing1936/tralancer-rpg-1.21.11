@@ -1,10 +1,7 @@
 execute if entity @s[tag=rpg.lub.paused] run function rpg:lucifer_boss/cut/resume_one
 execute if entity @s[tag=!rpg.lub.hp] run return run function rpg:lucifer_boss/hp_init
-execute if score #tick rpg_lub matches 0 run function rpg:lucifer_boss/read_hp
-scoreboard players operation #m rpg_lub = #tick rpg_lub
-scoreboard players set #k rpg_lub 4
-scoreboard players operation #m rpg_lub %= #k rpg_lub
-execute if score #m rpg_lub matches 0 run function rpg:lucifer_boss/read_hp
+execute unless items entity @s weapon.offhand minecraft:paper[minecraft:death_protection] run item replace entity @s weapon.offhand with minecraft:paper[minecraft:death_protection={},minecraft:item_model="rpg:empty"]
+function rpg:lucifer_boss/read_hp
 execute if score @s rpg_lub matches 1 if score @s rpg_lub_h matches ..1 run return run function rpg:lucifer_boss/stage/end1
 execute if score @s rpg_lub matches 2 if score @s rpg_lub_h matches ..1 run return run function rpg:lucifer_boss/stage/end2
 execute if score @s rpg_lub matches 3 if score @s rpg_lub_h matches ..1 run return run function rpg:lucifer_boss/stage/end3

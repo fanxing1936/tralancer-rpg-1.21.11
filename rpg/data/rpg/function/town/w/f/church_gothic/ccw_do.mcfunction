@@ -1,0 +1,29 @@
+# 分 27 段，每刻一段（房子 marker 的 rpg_tw 分数记到第几段）
+scoreboard players set #did rpg_tw 1
+execute if score @s rpg_tw matches 0 run return run function rpg:town/w/f/church_gothic/ccw/p0
+execute if score @s rpg_tw matches 1 run return run function rpg:town/w/f/church_gothic/ccw/p1
+execute if score @s rpg_tw matches 2 run return run function rpg:town/w/f/church_gothic/ccw/p2
+execute if score @s rpg_tw matches 3 run return run function rpg:town/w/f/church_gothic/ccw/p3
+execute if score @s rpg_tw matches 4 run return run function rpg:town/w/f/church_gothic/ccw/p4
+execute if score @s rpg_tw matches 5 run return run function rpg:town/w/f/church_gothic/ccw/p5
+execute if score @s rpg_tw matches 6 run return run function rpg:town/w/f/church_gothic/ccw/p6
+execute if score @s rpg_tw matches 7 run return run function rpg:town/w/f/church_gothic/ccw/p7
+execute if score @s rpg_tw matches 8 run return run function rpg:town/w/f/church_gothic/ccw/p8
+execute if score @s rpg_tw matches 9 run return run function rpg:town/w/f/church_gothic/ccw/p9
+execute if score @s rpg_tw matches 10 run return run function rpg:town/w/f/church_gothic/ccw/p10
+execute if score @s rpg_tw matches 11 run return run function rpg:town/w/f/church_gothic/ccw/p11
+execute if score @s rpg_tw matches 12 run return run function rpg:town/w/f/church_gothic/ccw/p12
+execute if score @s rpg_tw matches 13 run return run function rpg:town/w/f/church_gothic/ccw/p13
+execute if score @s rpg_tw matches 14 run return run function rpg:town/w/f/church_gothic/ccw/p14
+execute if score @s rpg_tw matches 15 run return run function rpg:town/w/f/church_gothic/ccw/p15
+execute if score @s rpg_tw matches 16 run return run function rpg:town/w/f/church_gothic/ccw/p16
+execute if score @s rpg_tw matches 17 run return run function rpg:town/w/f/church_gothic/ccw/p17
+execute if score @s rpg_tw matches 18 run return run function rpg:town/w/f/church_gothic/ccw/p18
+execute if score @s rpg_tw matches 19 run return run function rpg:town/w/f/church_gothic/ccw/p19
+execute if score @s rpg_tw matches 20 run return run function rpg:town/w/f/church_gothic/ccw/p20
+execute if score @s rpg_tw matches 21 run return run function rpg:town/w/f/church_gothic/ccw/p21
+execute if score @s rpg_tw matches 22 run return run function rpg:town/w/f/church_gothic/ccw/p22
+execute if score @s rpg_tw matches 23 run return run function rpg:town/w/f/church_gothic/ccw/p23
+execute if score @s rpg_tw matches 24 run return run function rpg:town/w/f/church_gothic/ccw/p24
+execute if score @s rpg_tw matches 25 run return run function rpg:town/w/f/church_gothic/ccw/p25
+execute if score @s rpg_tw matches 26 run return run function rpg:town/w/f/church_gothic/ccw/p26

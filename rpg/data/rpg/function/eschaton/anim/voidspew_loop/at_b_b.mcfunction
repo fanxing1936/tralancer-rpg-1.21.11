@@ -1,2 +1,3 @@
-execute if score @s rpg_lec_t matches ..18 run return run function rpg:eschaton/anim/voidspew_loop/at_b_b_a
-function rpg:eschaton/anim/voidspew_loop/at_b_b_b
+execute if score @s rpg_lec_t matches 17 run return run function rpg:eschaton/anim/voidspew_loop/f16
+execute if score @s rpg_lec_t matches 19 run return run function rpg:eschaton/anim/voidspew_loop/f18
+execute if score @s rpg_lec_t matches 21 run return run function rpg:eschaton/anim/voidspew_loop/f20

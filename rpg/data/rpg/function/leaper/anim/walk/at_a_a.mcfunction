@@ -1,2 +1,0 @@
-execute if score @s rpg_llp_t matches ..2 run return run function rpg:leaper/anim/walk/at_a_a_a
-function rpg:leaper/anim/walk/at_a_a_b

@@ -327,7 +327,9 @@ def write(g):
     for dens, structs in sets.items():
         sp, se, salt = DENSITY[dens]
         g.w("%s/worldgen/structure_set/ow/groves_%s.json" % (NS, dens), {
-            "placement": {"type": "minecraft:random_spread", "salt": salt, "spacing": sp, "separation": se}, "structures": structs})
+            "placement": {"type": "minecraft:random_spread", "salt": salt, "spacing": sp, "separation": se,
+                          # 避开城镇（城镇是同心环结构集 rpg:towns，半径约 128 格；2026-12-06 结构改世界生成）
+                          "exclusion_zone": {"other_set": "rpg:towns", "chunk_count": 9}}, "structures": structs})
     return n
 
 

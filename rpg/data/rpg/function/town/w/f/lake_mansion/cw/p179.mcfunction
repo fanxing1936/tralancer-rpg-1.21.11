@@ -1,0 +1,25 @@
+fill ~-15 ~0 ~109 ~-11 ~-15 ~110 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-15 ~-16 ~109 ~-11 ~-31 ~110 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-13 ~0 ~111 ~-13 ~-15 ~111 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-13 ~-16 ~111 ~-13 ~-31 ~111 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-47 ~0 ~112 ~-46 ~-15 ~112 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-47 ~-16 ~112 ~-46 ~-31 ~112 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-47 ~0 ~113 ~-47 ~-15 ~113 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-47 ~-16 ~113 ~-47 ~-31 ~113 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-57 ~0 ~122 ~-56 ~-15 ~122 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-57 ~-16 ~122 ~-56 ~-31 ~122 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-75 ~0 ~123 ~-75 ~-15 ~123 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-75 ~-16 ~123 ~-75 ~-31 ~123 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-58 ~0 ~123 ~-57 ~-15 ~123 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-58 ~-16 ~123 ~-57 ~-31 ~123 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-59 ~0 ~124 ~-58 ~-15 ~124 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-59 ~-16 ~124 ~-58 ~-31 ~124 minecraft:coarse_dirt replace #rpg:town_soft
+fill ~-72 ~0 ~122 ~-70 ~-15 ~123 minecraft:cobblestone replace #rpg:town_soft
+fill ~-72 ~-16 ~122 ~-70 ~-31 ~123 minecraft:cobblestone replace #rpg:town_soft
+fill ~-70 ~0 ~124 ~-70 ~-15 ~124 minecraft:cobblestone replace #rpg:town_soft
+fill ~-70 ~-16 ~124 ~-70 ~-31 ~124 minecraft:cobblestone replace #rpg:town_soft
+fill ~-80 ~0 ~6 ~-66 ~-15 ~6 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-80 ~-16 ~6 ~-66 ~-31 ~6 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-62 ~0 ~6 ~-45 ~-15 ~22 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-62 ~-16 ~6 ~-45 ~-31 ~22 minecraft:dripstone_block replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

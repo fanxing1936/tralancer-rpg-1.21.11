@@ -1,0 +1,4 @@
+scoreboard players operation #fx6 rpg_tw = #sx rpg_tw
+scoreboard players operation #fz6 rpg_tw = #sz rpg_tw
+scoreboard players set #on6 rpg_tw 1
+scoreboard players add #fn rpg_tw 1

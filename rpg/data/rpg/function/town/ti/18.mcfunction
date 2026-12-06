@@ -1,3 +1,4 @@
-title @s times 10 50 20
-title @s subtitle ["",{"text":"推罗海商共和国 · 渡口","color":"#9C9A94","bold":false,"italic":false},{"text":"  ℨ𝔞𝔯𝔢𝔭𝔥𝔞𝔱𝔥","color":"#8F7430","bold":false,"italic":false}]
-title @s title ["",{"text":"撒勒法","color":"#E6DFCF","bold":true,"italic":false}]
+execute if score #ty18 rpg_tw matches 0 run return run function rpg:town/ti/18_wheat
+execute if score #ty18 rpg_tw matches 1 run return run function rpg:town/ti/18_fief
+execute if score #ty18 rpg_tw matches 2 run return run function rpg:town/ti/18_ferry
+function rpg:town/ti/18_wheat

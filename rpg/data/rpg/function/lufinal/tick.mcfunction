@@ -2,7 +2,8 @@
 execute if score #cut rpg_lufinal matches 1.. run function rpg:lufinal/cut/tick
 function rpg:lufinal/sub/tick
 execute if score #bgm_n rpg_lufinal matches 3..4 run function rpg:lufinal/music/tick
-execute unless score #on rpg_luf_life matches 1 run return 0
+# 特效实体可能在区块卸载时躲过了清点（#on 被清成 0），区块再加载回来后要接着倒计时（2026-12-06：一根脊骨一直挂在天上）
+execute unless score #on rpg_luf_life matches 1 unless entity @e[tag=rpg.luf.fx,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] run return 0
 execute unless entity @e[tag=rpg.luf.fx,limit=1] unless entity @e[tag=rpg.luf.pil,limit=1] unless entity @e[tag=rpg.luf.fruit,limit=1] unless entity @e[tag=rpg.luf.mi,limit=1] unless score #bar rpg_lufinal matches 3..4 run return run scoreboard players set #on rpg_luf_life 0
 execute as @e[tag=rpg.luf.fx] at @s run function rpg:lufinal/fx/tick
 execute if entity @e[tag=rpg.luf.fruit,limit=1] at @e[type=minecraft:vindicator,tag=rpg.lub,limit=1] run function rpg:lufinal/fruit/follow

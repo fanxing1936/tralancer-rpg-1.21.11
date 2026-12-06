@@ -1,3 +1,4 @@
-title @s times 10 50 20
-title @s subtitle ["",{"text":"犹大王国 · 乡村","color":"#9C9A94","bold":false,"italic":false},{"text":"  𝔅𝔢𝔱𝔥𝔩𝔢𝔥𝔢𝔪","color":"#8F7430","bold":false,"italic":false}]
-title @s title ["",{"text":"伯利恒","color":"#E6DFCF","bold":true,"italic":false}]
+execute if score #ty1 rpg_tw matches 0 run return run function rpg:town/ti/1_wheat
+execute if score #ty1 rpg_tw matches 1 run return run function rpg:town/ti/1_fief
+execute if score #ty1 rpg_tw matches 2 run return run function rpg:town/ti/1_ferry
+function rpg:town/ti/1_wheat

@@ -1,0 +1,25 @@
+fill ~-75 ~-16 ~105 ~-66 ~-31 ~121 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-52 ~0 ~105 ~-52 ~-15 ~105 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-52 ~-16 ~105 ~-52 ~-31 ~105 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-76 ~0 ~106 ~-76 ~-15 ~122 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-76 ~-16 ~106 ~-76 ~-31 ~122 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-65 ~0 ~106 ~-60 ~-15 ~123 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-65 ~-16 ~106 ~-60 ~-31 ~123 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-56 ~0 ~106 ~-55 ~-15 ~106 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-56 ~-16 ~106 ~-55 ~-31 ~106 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-77 ~0 ~107 ~-77 ~-15 ~119 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-77 ~-16 ~107 ~-77 ~-31 ~119 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-59 ~0 ~107 ~-56 ~-15 ~119 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-59 ~-16 ~107 ~-56 ~-31 ~119 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-35 ~0 ~107 ~-32 ~-15 ~107 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-35 ~-16 ~107 ~-32 ~-31 ~107 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-79 ~0 ~108 ~-78 ~-15 ~114 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-79 ~-16 ~108 ~-78 ~-31 ~114 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-55 ~0 ~108 ~-53 ~-15 ~115 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-55 ~-16 ~108 ~-53 ~-31 ~115 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-80 ~0 ~109 ~-80 ~-15 ~111 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-80 ~-16 ~109 ~-80 ~-31 ~111 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-52 ~0 ~109 ~-50 ~-15 ~110 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-52 ~-16 ~109 ~-50 ~-31 ~110 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-19 ~0 ~109 ~-17 ~-15 ~126 minecraft:dripstone_block replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

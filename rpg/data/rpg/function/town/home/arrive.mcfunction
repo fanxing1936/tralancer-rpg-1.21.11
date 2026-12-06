@@ -59,18 +59,6 @@ execute if score @s rpg_tw_home matches 19 store result storage rpg:town h.z int
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.x int 1 run scoreboard players get #sx20 rpg_tw
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.y int 1 run scoreboard players get #sy20 rpg_tw
 execute if score @s rpg_tw_home matches 20 store result storage rpg:town h.z int 1 run scoreboard players get #sz20 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.x int 1 run scoreboard players get #sx21 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.y int 1 run scoreboard players get #sy21 rpg_tw
-execute if score @s rpg_tw_home matches 21 store result storage rpg:town h.z int 1 run scoreboard players get #sz21 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.x int 1 run scoreboard players get #sx22 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.y int 1 run scoreboard players get #sy22 rpg_tw
-execute if score @s rpg_tw_home matches 22 store result storage rpg:town h.z int 1 run scoreboard players get #sz22 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.x int 1 run scoreboard players get #sx23 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.y int 1 run scoreboard players get #sy23 rpg_tw
-execute if score @s rpg_tw_home matches 23 store result storage rpg:town h.z int 1 run scoreboard players get #sz23 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.x int 1 run scoreboard players get #sx24 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.y int 1 run scoreboard players get #sy24 rpg_tw
-execute if score @s rpg_tw_home matches 24 store result storage rpg:town h.z int 1 run scoreboard players get #sz24 rpg_tw
 function rpg:town/home/tp with storage rpg:town h
 execute if entity @s[tag=rpg.tw.wait] run function rpg:town/home/unhold
 scoreboard players operation @s rpg_tw_at = @s rpg_tw_home

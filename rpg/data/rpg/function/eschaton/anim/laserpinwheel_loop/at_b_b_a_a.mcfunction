@@ -1,2 +1,2 @@
-execute if score @s rpg_lec_t matches ..62 run return run function rpg:eschaton/anim/laserpinwheel_loop/at_b_b_a_a_a
-function rpg:eschaton/anim/laserpinwheel_loop/at_b_b_a_a_b
+execute if score @s rpg_lec_t matches 61 run return run function rpg:eschaton/anim/laserpinwheel_loop/f60
+execute if score @s rpg_lec_t matches 63 run return run function rpg:eschaton/anim/laserpinwheel_loop/f62

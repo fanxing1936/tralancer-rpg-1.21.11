@@ -3,7 +3,11 @@
   "type": "minecraft:random_spread",
   "salt": 718203,
   "spacing": 12,
-  "separation": 5
+  "separation": 5,
+  "exclusion_zone": {
+   "other_set": "rpg:towns",
+   "chunk_count": 9
+  }
  },
  "structures": [
   {

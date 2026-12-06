@@ -1,2 +1,2 @@
-execute if score @s rpg_lsh_t matches ..22 run return run function rpg:satan_heart/anim/emerge/at_b_a_a_a
-function rpg:satan_heart/anim/emerge/at_b_a_a_b
+execute if score @s rpg_lsh_t matches 21 run return run function rpg:satan_heart/anim/emerge/f20
+execute if score @s rpg_lsh_t matches 23 run return run function rpg:satan_heart/anim/emerge/f22

@@ -1,2 +1,3 @@
-execute if score @s rpg_lec_t matches ..35 run return run function rpg:eschaton/anim/intro/at_b_b_b_a
-function rpg:eschaton/anim/intro/at_b_b_b_b
+execute if score @s rpg_lec_t matches 33 run return run function rpg:eschaton/anim/intro/f32
+execute if score @s rpg_lec_t matches 35 run return run function rpg:eschaton/anim/intro/f34
+execute if score @s rpg_lec_t matches 37 run return run function rpg:eschaton/anim/intro/f36

@@ -1,2 +1,2 @@
-execute if score @s rpg_lec_t matches ..14 run return run function rpg:eschaton/anim/idle/at_a_a_a
+execute if score @s rpg_lec_t matches ..13 run return run function rpg:eschaton/anim/idle/at_a_a_a
 function rpg:eschaton/anim/idle/at_a_a_b

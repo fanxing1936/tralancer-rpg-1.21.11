@@ -1,2 +1,3 @@
-execute if score @s rpg_lsh_t matches ..6 run return run function rpg:satan_heart/anim/pounce/at_a_b_a
-function rpg:satan_heart/anim/pounce/at_a_b_b
+execute if score @s rpg_lsh_t matches 5 run return run function rpg:satan_heart/anim/pounce/f4
+execute if score @s rpg_lsh_t matches 7 run return run function rpg:satan_heart/anim/pounce/f6
+execute if score @s rpg_lsh_t matches 9 run return run function rpg:satan_heart/anim/pounce/f8

@@ -115,7 +115,14 @@ def read(rel):
 
 
 def write(rel, s):
-    io.open(os.path.join(FUNC, rel + ".mcfunction"), "w", encoding="utf-8", newline="\n").write(s)
+    # 写完读回来比一遍：这台机器的实时扫描撞上写操作时，重试后的文件可能是空的（2026-12-06 town/where 就这样空了）
+    path = os.path.join(FUNC, rel + ".mcfunction")
+    for _ in range(5):
+        with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(s)
+        if io.open(path, encoding="utf-8").read() == s:
+            return
+    raise SystemExit("explore: 写不进 " + path)
 
 
 def note(tagname, text, colour=GOLD, who="@s"):
@@ -365,7 +372,7 @@ def danger():
     mob += ["execute store result score #mx rpg_xb run data get entity @s Pos[0]", "execute store result score #mz rpg_xb run data get entity @s Pos[2]",
             "scoreboard players set #best rpg_xb 2147483647"]
     for i in sorted(int(k) for k in towns if not towns[k].get("lm")):
-        mob.append("execute if score #s%d rpg_tw matches 3 run function %s/d2 {i:%d}" % (i, X, i))
+        mob.append("execute if score #s%d rpg_tw matches 1..3 run function %s/d2 {i:%d}" % (i, X, i))
     mob += ["execute if score #best rpg_xb matches ..360000 if score #lv rpg_xb matches ..2 run return run function %s/weak" % X,
             "execute if score #best rpg_xb matches 4000001.. run tag @s add rpg.ow.deep"]
     for d, (hp, dmg) in SCALE.items():

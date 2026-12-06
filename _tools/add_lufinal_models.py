@@ -21,6 +21,7 @@
 """
 
 import io
+import re
 import json
 import os
 import sys
@@ -32,7 +33,7 @@ sys.path.insert(0, str(HERE))
 import dungeons_variant  # noqa: E402
 from display_mob import Mob, build, playsound, snbt_components, wf, wj, write_rig_runtime  # noqa: E402
 
-CARRIER_SCALE = 0.25        # 载体缩小：碰撞箱藏在逻辑的受击体里，挨打、挡箭的都是受击体
+CARRIER_SCALE = 0.0625      # 载体缩到最小：碰撞箱藏在受击体里；过场里玩家是旁观模式，看得见隐身生物的半透明身形（同序章演员）
 SEAT = 2.0 * CARRIER_SCALE  # 卫道士的乘客座位随体型缩放（add_lucifer_p2_model.py 实测 2.0 x 倍数）
 
 
@@ -44,7 +45,7 @@ SPECS = {
     "satan_heart": dict(
         label="撒旦", tag="rpg.lsh", size=1.8, turn=0,      # 原点在头上，身子往后拖约 16 格（turn 0 = 头朝载体前方 +z）
         rename={}, keep=["idle", "walk", "pounce", "burrow", "emerge", "stagger"],
-        hold={"burrow"}, bulk=True,
+        hold={"burrow"}, bulk=False,
         alias={c: c for c in ["idle", "walk", "pounce", "burrow", "emerge", "stagger"]},
         sounds={"step": (("撒旦：爬行", "Satan crawls"), ["D6_sfx_mob_imperfectFormSteps-00%d.ogg" % i for i in range(1, 5)]),
                 "whoosh": (("撒旦：扑击", "Satan lunges"), ["D6_sfx_mob_imperfectFormWhoosh-00%d.ogg" % i for i in range(1, 5)])},
@@ -55,7 +56,7 @@ SPECS = {
     "eschaton": dict(
         label="艾斯卡顿", tag="rpg.lec", size=None,   # 用 model_config 的 effective_model_scale（含原作 1.3 倍）
         rename={}, keep=None,                         # 原作 26 段全留
-        hold={"voidpool_enter", "death"}, bulk=True,
+        hold={"voidpool_enter", "death"}, bulk=False,
         alias={"spawn": "intro", "charge": "charge_in", "void_spew": "voidspew_in", "void_pool": "voidpool_enter",
                "void_pull": "voidpull_in", "laser_pinwheel": "laserpinwheel_in",
                "endermite_scatter": "endermitescatter_in", "endermite_feast": "endermitefeast_in", "death": "death"},
@@ -94,10 +95,10 @@ SPECS = {
               "teleport": [(0.1, "grapple", 1.0, 1.2)], "vines": [(0.5, "grapple", 1.0, 1.0)]},
     ),
     "leaper": dict(
-        label="跃叶", tag="rpg.llp", size=None,
+        label="跃叶", tag="rpg.llp", size=None, step=3,
         rename={"Leaper_Idle": "idle", "Leaper_Walk": "walk", "Leaper_basicAttack": "attack",
                 "Leaper_Leap": "leap", "Leaper_heavyAttack": "slam", "Leaper_Charge": "charge"},
-        keep=["idle", "walk", "attack", "leap", "slam", "charge"], hold=set(), bulk=True,
+        keep=["idle", "walk", "attack", "leap", "slam", "charge"], hold=set(), bulk=False,
         alias={c: c for c in ["idle", "walk", "attack", "leap", "slam"]},
         sounds={"step": (("跃叶：脚步", "Leapleaf steps"), steps("Walk1_Foley", "Walk2_Foley", "Walk3_Foley", "Walk4_Foley")),
                 "attack": (("跃叶：挥击", "Leapleaf swings"), steps("BasickAttack1_Vocal", "BasickAttack2_Vocal", "BasickAttack3_Vocal")),
@@ -142,7 +143,9 @@ def configured(key, spec, cache):
     cfg = json.loads((ref / "model_config.json").read_text(encoding="utf-8"))
     parts = json.loads((ref / "parts.json").read_text(encoding="utf-8"))
     path, clips = renamed_bbmodel(key, spec, cache)
-    step = 1 if spec["bulk"] else 2
+    # 2026-12-06 实测（用户：本地玩一卡一卡）：逐刻批量姿态每个部件 3 次 NBT 读写 + 一次宏解析，
+    # 艾斯卡顿一只 4.3 ms/刻、跃叶 3.9 ms。改成每 2 刻一帧（跃叶每 3 刻），见 compact_frames
+    step = spec.get("step", 2)
     scale = cfg.get("effective_model_scale", cfg["model_scale"]) * (spec["size"] or 1.0)
     mob = Mob(key=key, label=spec["label"], generator=Path(__file__).name, bbmodel=path, parts=[],
               glow=json.loads((ref / "glow_bones.json").read_text(encoding="utf-8")),
@@ -158,6 +161,40 @@ def configured(key, spec, cache):
     if len(mob.parts) > 100:
         raise SystemExit("%s: %d parts (> 100)" % (key, len(mob.parts)))
     return mob, cfg
+
+
+FRAME_LINE = re.compile(r'^execute on passengers if entity @s\[tag=([^\]]+)\] run (data merge entity @s .*)$')
+
+
+def compact_frames(mob):
+    """display_mob 的每帧是「每个部件一行 execute on passengers if entity @s[tag=…] run data merge …」：
+    N 个部件 × N 个乘客的遍历。改成一次 on passengers，每个乘客在一张表里按自己的标签找到那一行就返回：
+    每个部件只写一次 NBT、不走宏。帧文件 f<t> 留着声音提示等其它行，部件行挪到 g<t>。"""
+    n = 0
+    for clip, _, _ in mob.clips:
+        d = os.path.join(mob.anim, clip)
+        for name in os.listdir(d):
+            if not (name.startswith("f") and name.endswith(".mcfunction")):
+                continue
+            path = os.path.join(d, name)
+            with io.open(path, encoding="utf-8") as fh:
+                lines = fh.read().rstrip("\n").split("\n")
+            keep, table = [], []
+            for ln in lines:
+                m = FRAME_LINE.match(ln)
+                if m:
+                    table.append("execute if entity @s[tag=%s] run return run %s" % (m.group(1), m.group(2)))
+                else:
+                    keep.append(ln)
+            if not table:
+                continue
+            g = name.replace("f", "g", 1)
+            wf(os.path.join(d, g), table)
+            keep.append("execute on passengers if entity @s[type=minecraft:item_display] run function %s/anim/%s/%s"
+                        % (mob.fn, clip, g[:-len(".mcfunction")]))
+            wf(path, keep)
+            n += 1
+    return n
 
 
 def runtime(mob, spec, first, dp):
@@ -278,6 +315,8 @@ def main(rp, dp):
             mob, cfg = configured(key, spec, cache)
             baked, first = build(mob, rp, dp)
             runtime(mob, spec, first, dp)
+            if not mob.bulk_pose:
+                compact_frames(mob)
             extra = ""
             if key == "eschaton":
                 extra = ", starfield " + starfield(rp, key, cfg)

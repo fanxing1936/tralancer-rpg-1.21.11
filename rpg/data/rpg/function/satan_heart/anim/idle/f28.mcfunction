@@ -1,3 +1,2 @@
-# idle 第 28 刻的姿势（每 1 刻一帧，补间 1 刻）。由 add_lufinal_models.py 烘焙。
-data modify storage rpg:satan_heart pose set value {"j_spine_08":{translation:[-0.07462f,1.65559f,-8.68465f],left_rotation:[0.7045f,-0.10867f,-0.0429f,0.70002f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]},"j_spine_04":{translation:[-0.3828f,1.3671f,-4.46521f],left_rotation:[0.70667f,0.01186f,-0.01187f,0.70734f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]},"j_spine_16":{translation:[0.06567f,0.93651f,-16.28727f],left_rotation:[0.64738f,0.02978f,-0.03528f,0.76076f],scale:[12.95085f,12.95085f,12.95085f],right_rotation:[0f,0f,0f,1f]}}
-execute on passengers if entity @s[type=minecraft:item_display,tag=rpg.lsh.part] run function rpg:satan_heart/anim/apply with entity @s item.components."minecraft:custom_data"
+# idle 第 28 刻的姿势（每 2 刻一帧，补间 2 刻）。由 add_lufinal_models.py 烘焙。
+execute on passengers if entity @s[type=minecraft:item_display] run function rpg:satan_heart/anim/idle/g28

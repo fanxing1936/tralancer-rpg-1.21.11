@@ -1,2 +1,3 @@
-execute if score @s rpg_lsh_t matches ..13 run return run function rpg:satan_heart/anim/idle/at_a_a_b_a_a
-function rpg:satan_heart/anim/idle/at_a_a_b_a_b
+execute if score @s rpg_lsh_t matches 11 run return run function rpg:satan_heart/anim/idle/f10
+execute if score @s rpg_lsh_t matches 13 run return run function rpg:satan_heart/anim/idle/f12
+execute if score @s rpg_lsh_t matches 15 run return run function rpg:satan_heart/anim/idle/f14

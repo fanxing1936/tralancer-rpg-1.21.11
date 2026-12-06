@@ -1,2 +1,2 @@
-execute if score @s rpg_lec_t matches ..2 run return run function rpg:eschaton/anim/voidspew_loop/at_a_a_a
-function rpg:eschaton/anim/voidspew_loop/at_a_a_b
+execute if score @s rpg_lec_t matches 1 run return run function rpg:eschaton/anim/voidspew_loop/f0
+execute if score @s rpg_lec_t matches 3 run return run function rpg:eschaton/anim/voidspew_loop/f2

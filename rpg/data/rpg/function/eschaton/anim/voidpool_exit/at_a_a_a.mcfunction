@@ -1,2 +1,3 @@
-execute if score @s rpg_lec_t matches ..3 run return run function rpg:eschaton/anim/voidpool_exit/at_a_a_a_a
-function rpg:eschaton/anim/voidpool_exit/at_a_a_a_b
+execute if score @s rpg_lec_t matches 1 run return run function rpg:eschaton/anim/voidpool_exit/f0
+execute if score @s rpg_lec_t matches 3 run return run function rpg:eschaton/anim/voidpool_exit/f2
+execute if score @s rpg_lec_t matches 5 run return run function rpg:eschaton/anim/voidpool_exit/f4

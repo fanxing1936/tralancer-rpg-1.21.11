@@ -1,0 +1,23 @@
+fill ~-99 ~-16 ~-70 ~-94 ~-31 ~-45 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-92 ~0 ~-70 ~-92 ~-15 ~-46 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-92 ~-16 ~-70 ~-92 ~-31 ~-46 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-84 ~0 ~-70 ~-84 ~-15 ~-70 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-84 ~-16 ~-70 ~-84 ~-31 ~-70 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-59 ~0 ~-70 ~-59 ~-15 ~-70 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-59 ~-16 ~-70 ~-59 ~-31 ~-70 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-42 ~0 ~-70 ~-24 ~-15 ~-68 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-42 ~-16 ~-70 ~-24 ~-31 ~-68 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-19 ~0 ~-70 ~-19 ~-15 ~-43 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-19 ~-16 ~-70 ~-19 ~-31 ~-43 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-8 ~0 ~-70 ~-6 ~-15 ~-68 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-8 ~-16 ~-70 ~-6 ~-31 ~-68 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-123 ~0 ~-69 ~-122 ~-15 ~-60 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-123 ~-16 ~-69 ~-122 ~-31 ~-60 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-91 ~0 ~-69 ~-87 ~-15 ~-48 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-91 ~-16 ~-69 ~-87 ~-31 ~-48 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-82 ~0 ~-69 ~-81 ~-15 ~-69 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-82 ~-16 ~-69 ~-81 ~-31 ~-69 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-47 ~0 ~-69 ~-47 ~-15 ~-69 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-47 ~-16 ~-69 ~-47 ~-31 ~-69 minecraft:dripstone_block replace #rpg:town_soft
+fill ~-21 ~0 ~-69 ~-20 ~-15 ~-45 minecraft:dripstone_block replace #rpg:town_soft
+scoreboard players add @s rpg_tw 1

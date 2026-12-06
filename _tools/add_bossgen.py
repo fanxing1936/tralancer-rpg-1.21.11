@@ -616,7 +616,7 @@ def build_core():
     for c in ALL_CENTERS:
         excl.append("execute if entity @e[type=minecraft:marker,tag=%s,distance=..64] run return run scoreboard players set #ok %s 0" % (c, O))
     excl += [
-        "execute if score #chk_lair %s matches 0 if entity @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=1..20},distance=..112] run return run scoreboard players set #ok %s 0" % (O, O),
+        "execute if score #chk_lair %s matches 0 if function rpg:town/w/near run return run scoreboard players set #ok %s 0" % (O, O),
         "execute if score #chk_item %s matches 0 if score #active_nat %s matches 2.. run return run scoreboard players set #ok %s 0" % (O, O, O),
         "scoreboard players operation #min_tier %s = #chk_rec %s" % (O, O),
         "scoreboard players remove #min_tier %s 2" % O,
@@ -647,7 +647,7 @@ def build_core():
         "scoreboard players set #fmn %s 9999" % O,
         "scoreboard players set #fmx %s -9999" % O,
         "execute unless loaded ~ ~ ~ run return run scoreboard players set #fok %s 0" % O,
-        "execute if score #chk_lair %s matches 0 if entity @e[type=minecraft:marker,tag=rpg.tw.c,scores={rpg_tw_id=1..20},distance=..112] run return run scoreboard players set #fok %s 0" % (O, O),
+        "execute if score #chk_lair %s matches 0 if function rpg:town/w/near run return run scoreboard players set #fok %s 0" % (O, O),
     ]
     for c in ALL_CENTERS:
         eval_lines.append("execute if entity @e[type=minecraft:marker,tag=%s,distance=..64] run return run scoreboard players set #fok %s 0" % (c, O))

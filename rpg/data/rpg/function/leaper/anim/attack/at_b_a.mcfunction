@@ -1,2 +1,2 @@
-execute if score @s rpg_llp_t matches ..17 run return run function rpg:leaper/anim/attack/at_b_a_a
-function rpg:leaper/anim/attack/at_b_a_b
+execute if score @s rpg_llp_t matches 16 run return run function rpg:leaper/anim/attack/f15
+execute if score @s rpg_llp_t matches 19 run return run function rpg:leaper/anim/attack/f18

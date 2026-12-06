@@ -111,7 +111,35 @@ def main():
     # 演员图集（路西法虚影 / 凡人）：给过场里的序章路西法换图集用
     for name in ("lucifer_phantom", "lucifer_mortal"):
         shutil.copyfile(os.path.join(ART, name + ".png"), os.path.join(tex_dir, name + ".png"))
-    print("lufinal fx art: %d glyphs, %d item models, 2 actor atlases" % (len(providers), len(ITEMS)))
+    weapon = begin_end(rp)
+    print("lufinal fx art: %d glyphs, %d item models, 2 actor atlases%s" % (len(providers), len(ITEMS), weapon))
+
+
+BEGIN_END_CMD = 1110050      # lucifer_final_weapon.py：传说武器「始与终」（下界合金剑）
+
+
+def begin_end(rp):
+    """「始与终」的物品贴图（GPT，lufinal_ref/WEAPON-BRIEF.md）：图到了才接，没到时显示原版下界合金剑。
+    要排在 add_items.py 之后、add_arts_icons.py 之前（它会把剑的物品定义再包一层）。"""
+    src = os.path.join(ART, "begin_end.png")
+    if not os.path.isfile(src):
+        return "; 始与终 texture not delivered yet"
+    assets = os.path.join(rp, "assets")
+    shutil.copyfile(src, os.path.join(assets, "rpg", "textures", "item", KEY, "begin_end.png"))
+    wj(os.path.join(assets, "rpg", "models", "item", "begin_end.json"),
+       {"parent": "minecraft:item/handheld", "textures": {"layer0": "rpg:item/%s/begin_end" % KEY}})
+    path = os.path.join(assets, "minecraft", "items", "netherite_sword.json")
+    with io.open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    node = doc["model"]
+    if node.get("type") == "minecraft:select":       # 已被 add_arts_icons 包过一层（单独重跑本脚本时）
+        node = node["fallback"]
+    entries = node["entries"]
+    entries[:] = [e for e in entries if e["threshold"] != BEGIN_END_CMD]
+    entries.append({"threshold": BEGIN_END_CMD, "model": {"type": "minecraft:model", "model": "rpg:item/begin_end"}})
+    entries.sort(key=lambda e: e["threshold"])
+    wj(path, doc)
+    return "; 始与终 texture wired"
 
 
 if __name__ == "__main__":
